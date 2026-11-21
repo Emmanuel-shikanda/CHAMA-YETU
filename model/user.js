@@ -3,6 +3,8 @@ let mongoose = require('mongoose');
 
 let validator = require('validator');
 
+let bcrypt = require('bcrypt')
+
 const userSchema = new mongoose.Schema({
 
 fullname:{
@@ -67,6 +69,26 @@ role:{
 
 },
 {timestampsimestamp:true})
+
+userSchema.pre('save',async function(req,res){
+
+ this.password = bcrypt.hash(this.password,12);
+
+ console.log('ready to save user');
+
+
+})
+
+userSchema.post('save',async function(req,res){
+
+    console.log('user saved')
+
+})
+
+
+
+
+
 
 const user = mongoose.model('user',userSchema);
 

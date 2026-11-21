@@ -43,11 +43,6 @@ if(password !== confirmpassword){
     })
 }
 
-//pasword-hashed
-
-let hashedPassword = await bcrypt.hash(password, 12);
-
-
 
 //create user 
 
@@ -55,7 +50,7 @@ let newUser = new User({
     fullname:fullname,
     email:email,
     phonenumber:phonenumber,
-    password:hashedPassword
+    password:password
 })
 
 console.log('trying-to-save-data')
