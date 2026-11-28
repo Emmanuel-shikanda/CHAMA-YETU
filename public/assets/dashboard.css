@@ -15,6 +15,12 @@
   min-height: 100vh;
   background: #f8f7ff;
 }
+.greetings { 
+  font-size: 14px;
+   color: green;
+   }
+
+
 
 .dash-main {
   flex: 1;                       /* pushes the footer to the bottom */

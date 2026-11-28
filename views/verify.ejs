@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Set New Password | CHAMA-YETU</title>
+  <!-- Same fonts as the homepage -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Poppins:wght@600&display=swap" rel="stylesheet">
+  <!-- Homepage styles first, then the login/register styles -->
+  <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="stylesheet" href="/assets/auth.css">
+
+</head>
+<body>
+
+  <main class="auth">
+
+    <!-- ============ LEFT: IMAGE PANEL ============ -->
+    <section class="auth-visual">
+      <div class="auth-visual-top">
+        <!-- Same logo image as the homepage, inside a glass chip -->
+        <a href="/" class="logo auth-logo glass">
+          <img class="logo-icon" src="/assets/images/icons8-teamwork-100.png" alt="CHAMA-YETU Logo">
+          <span class="logo-name">CHAMA-YETU</span>
+        </a>
+      </div>
+
+      <div class="auth-visual-text">
+        <h2>Create a New Password</h2>
+        <p>Choose a strong password you haven't used before. Once it's saved, you can sign in and get back to your chama.</p>
+
+        <div class="auth-steps">
+          <!-- Card 1 -->
+          <div class="auth-step">
+            <div class="auth-step-top">
+              <span class="auth-step-num">1</span>
+              <img class="auth-step-icon" src="/assets/images/icons8-electricity-100.png" alt="">
+            </div>
+            <h4>Email Verified</h4>
+            <span>Your reset link is valid</span>
+          </div>
+          <!-- Card 2 -->
+          <div class="auth-step auth-step-active">
+            <div class="auth-step-top">
+              <span class="auth-step-num">2</span>
+              <img class="auth-step-icon" src="/assets/images/icons8-rotation-100.png" alt="">
+            </div>
+            <h4>Choose a Password</h4>
+            <span>At least 8 characters</span>
+          </div>
+          <!-- Card 3 -->
+          <div class="auth-step">
+            <div class="auth-step-top">
+              <span class="auth-step-num">3</span>
+              <img class="auth-step-icon" src="/assets/images/icons8-optimization-24.png" alt="">
+            </div>
+            <h4>Sign In Again</h4>
+            <span>Use your new password</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RIGHT: NEW PASSWORD FORM ============ -->
+    <section class="auth-form-side">
+
+      <div class="auth-topbar">
+        <a href="/login">← Back to Sign In</a>
+        <span>Need help? <a href="/support">Contact Support</a></span>
+      </div>
+
+      <div class="auth-box">
+        <h1>Set New Password</h1>
+
+        <form action="/verify" method="post" id="reset-form">
+<% if (typeof error !== 'undefined' ) { %>
+  <div class="error-message"><%= error %></div>
+<% } %>
+          <!-- Browser check message: shown when the passwords don't match or are too short -->
+          <div class="error-message" id="form-message" style="display:none;"></div>
+
+          <!-- Reset token from the email link (pass "token" from your route) -->
+          <input type="hidden" name="token" value="<%= typeof token !== 'undefined' ? token : '' %>">
+
+          <!-- New password -->
+          <div class="form-group">
+            <label class="form-label" for="new-password" id="password-label">New password</label>
+            <div class="password-wrap">
+              <input class="form-input" type="password" id="new-password" name="password" placeholder="Enter new password" minlength="8" required>
+              <button class="password-toggle" type="button" aria-label="Show password" data-target="new-password" id="eye-toggle">
+                <img src="/assets/images/icons8-closed-eye-100.png" alt="Show password" id="password-eye">
+              </button>
+            </div>
+            <span class="form-hint">Use at least 8 characters.</span>
+          </div>
+
+          <!-- Confirm password -->
+          <div class="form-group">
+            <label class="form-label" for="confirm-password" id="confirm-password-label">Confirm password</label>
+            <div class="password-wrap">
+              <input class="form-input" type="password" id="confirm-password" name="confirmpassword" placeholder="Re-enter new password" minlength="8" required>
+              <button class="password-toggle" type="button" aria-label="Show password" data-target="confirm-password" id="confirm-eye">
+                <img src="/assets/images/icons8-closed-eye-100.png" alt="Show password" id="confirm-img">
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-green btn-full">Save New Password →</button>
+        </form>
+
+        <p class="auth-switch">Remembered your password? <a href="/login">Sign in</a></p>
+      </div>
+
+      <div class="auth-footer">
+        <a href="#">Terms</a>
+        <a href="#">Privacy</a>
+        <a href="#">Cookies</a>
+        <span>© Chama-Yetu</span>
+      </div>
+
+    </section>
+  </main>
+
+<script src="/assets/verify.js"></script>
+</body>
+</html>

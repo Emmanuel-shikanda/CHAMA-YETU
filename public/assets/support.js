@@ -74,6 +74,6 @@ textAreaLabel.style.color='';
 
 
 
-
+form.submit()
 
 })

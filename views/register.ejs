@@ -90,12 +90,19 @@
           <!-- Email -->
           <div class="form-group">
             <label class="form-label" for="email" id="email-label">Email address</label>
+            <% if (typeof emailError !== 'undefined') { %>
+                <p class="error-message"><%= emailError %></p>
+            <% } %>
+
             <input class="form-input" type="email" id="email" name="email" placeholder="name@example.com" id="email-input" required>
           </div>
 
           <!-- Phone number (used for M-Pesa) -->
           <div class="form-group">
             <label class="form-label" for="phone" id="phone-label">Phone number</label>
+            <% if (typeof phoneError !== 'undefined') { %>
+                <p class="error-message"><%= phoneError %></p>
+            <% } %>
             <input class="form-input" type="tel" id="phone" name="phonenumber" placeholder="e.g. 0722 000 000" id="phone-input" required>
             <span class="form-hint" id="form-hint-id">Use your Safaricom number for M-Pesa.</span>
           </div>
@@ -103,6 +110,11 @@
           <!-- Password -->
           <div class="form-group">
             <label class="form-label" for="password" id="password-label">Password</label>
+           <% if (typeof errorpassword !== 'undefined') { %>
+                <p class="error-message"><%= errorpassword %></p>
+            <% } %>
+
+
             <div class="password-wrap">
               <input class="form-input" type="password" id="password" name="password" placeholder="Create a password" minlength="8" required>
               <!-- Show/hide button: add your own image and JavaScript later -->

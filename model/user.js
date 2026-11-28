@@ -39,11 +39,11 @@ validate:{
 phonenumber:{
 type:String,
 required:true,
-uniqe:true,
+unique:true,
 trim:true,
 validate:{
     validator:function(value){
-        return/^(\+254|0)[17]\d{8}$/.test(value)
+        return /^(?:\+254|254|0)[17]\d{8}$/ .test(value)
     },
     message:" enter valid kenyan mpesa number"
 }
@@ -65,14 +65,31 @@ role:{
  type:String,
  default:'member',
  enum:['admin','member','manager']
-}
+},
+
+resetPasswordToken:{
+type:String,
+default:null
+},
+
+resetPasswordExpires:{
+    type:Date,
+    default:null}
+
 
 },
+
+
 {timestampsimestamp:true})
 
 userSchema.pre('save',async function(req,res){
 
- this.password = bcrypt.hash(this.password,12);
+    if(!this.isModified('password')){
+   return;
+    }
+
+
+ this.password = await bcrypt.hash(this.password,12);
 
  console.log('ready to save user');
 
@@ -86,7 +103,25 @@ userSchema.post('save',async function(req,res){
 })
 
 
+userSchema.statics.login = async function(email,password){
 
+    let user = await this.findOne({email:email});
+
+    if(user){
+
+    let check = await bcrypt.compare(password,user.password);
+
+   if(check){
+
+    return user;
+    }
+
+  throw Error('invalid password')
+    }
+
+throw Error("incorrect email")
+    
+}
 
 
 

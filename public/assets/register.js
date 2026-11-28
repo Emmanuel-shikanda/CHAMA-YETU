@@ -171,10 +171,10 @@ let confrimpasslabel=document.getElementById('confirm-password-label');
 
 if( confirmuserpasswordValue !== userpasswordvalue  ){
 
-confrimpasslabel.textContent='passwordS do not match '
+confrimpasslabel.textContent='passwords do not match '
 confrimpasslabel.style.color='red';
 
-passwordLabel.textContent='passwordS do not match '
+passwordLabel.textContent='passwords do not match '
 passwordLabel.style.color='red';
 
 setTimeout(function(){
@@ -187,6 +187,7 @@ passwordLabel.style.color='';
 
 },5000)
 
+return;
 }else{
 
 
@@ -247,6 +248,18 @@ confirmimg.src='/assets/images/icons8-closed-eye-100.png';
 })
 
 
+//disapper-error-message
+
+setTimeout(function(){
+
+let errorMessage = document.querySelector('.error-message');
+
+if(errorMessage){
+errorMessage.remove();
+}
+
+
+},4000)
 
 
 

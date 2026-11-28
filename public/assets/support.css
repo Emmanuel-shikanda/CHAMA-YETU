@@ -11,6 +11,19 @@
 /* ---------- 1. IMAGE PANEL (left side) ---------- */
 /* Same background-image idea as the login page, with a dark overlay on top.
    To use a different photo, change the file name inside url(...) */
+
+
+.success-message { color: var(--green-dark); font-size: 13px; margin-bottom: 12px; background: var(--green-light); padding: 8px 12px; border-radius: 6px; }
+
+
+.error-message { color: var(--red); font-size: 13px; margin-bottom: 12px; background: var(--red-light); padding: 8px 12px; border-radius: 6px; }
+
+
+
+
+
+
+
 .contact .auth-visual {
   background:
     linear-gradient(180deg, rgba(15, 23, 42, 0.3) 0%, rgba(15, 23, 42, 0.85) 100%),

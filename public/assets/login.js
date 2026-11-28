@@ -12,7 +12,7 @@ form.addEventListener('submit',function(event){
 let userEmail = document.getElementById('login-email').value.trim();
 let emailLabel=document.getElementById('email-label');
 
-let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+let emailPattern =/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 if(!emailPattern.test(userEmail)){
 emailLabel.textContent="invalid email";
@@ -30,7 +30,7 @@ return;
 
 //password-validation
 
-
+form.submit();
 })
 
 
@@ -62,6 +62,16 @@ eyetoogleImg.src='/assets/images/icons8-closed-eye-100.png';
 
 
 
+setTimeout(function(){
+
+let errorMessage = document.querySelector('.error-message');
+
+if(errorMessage){
+errorMessage.remove();
+}
+
+
+},7000)
 
 
 

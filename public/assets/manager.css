@@ -1,0 +1,258 @@
+/* ==========================================================
+   CHAMA-YETU DASHBOARD STYLES
+   1. Variables  2. Base  3. Sidebar  4. Header  5. Profile card
+   6. Statistic cards  7. Progress ring  8. Cards & tables
+   9. Pills  10. Responsive
+   ========================================================== */
+
+/* ---------- 1. VARIABLES (change colors here) ---------- */
+:root {
+  --green: #16a34a;
+  --green-dark: #138a3e;
+  --green-light: #e6f6ec;
+  --orange: #e8890c;
+  --orange-light: #fff4dc;
+  --red: #dc2626;
+  --red-light: #fde8e8;
+  --text: #1f2937;
+  --muted: #8a919c;
+  --border: #eceff2;
+  --page-bg: #f3f4f6;
+  --white: #ffffff;
+  --shadow: 0 2.8px 14px rgba(0, 0, 0, 0.06);
+  --sidebar-width: 310px;
+}
+
+/* ---------- 2. BASE ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+  font-size: 16.8px;
+  color: var(--text);
+  background: var(--page-bg);
+}
+
+img { display: block; object-fit: contain; }
+a { color: inherit; text-decoration: none; }
+
+/* Page layout: sidebar on the left, main content on the right */
+/* Desktop: the app is exactly one screen tall. The sidebar and the main area
+   are two separate scroll areas, so the page itself never moves. */
+html, body { height: 100%; overflow-x: hidden; }
+.app { width: 100%; height: 100vh; height: 100dvh; display: flex; gap: 16px; padding: 12px; overflow: hidden; }
+.main { flex: 1; min-width: 0; height: 100%; overflow-y: auto; overflow-x: hidden; padding-right: 6px; }
+
+/* ---------- 3. SIDEBAR ---------- */
+.sidebar {
+  width: var(--sidebar-width);
+  flex-shrink: 0;
+  background: var(--green);
+  color: var(--white);
+  border-radius: 30.8px;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;   /* only the navigation list inside scrolls (see .sidebar-nav) */
+  z-index: 20;
+}
+.sidebar-brand { display: flex; align-items: center; gap: 11.2px; margin-bottom: 28px; }
+.brand-logo { width: 48px; height: 48px; }
+.brand-name { font-size: 25px; font-weight: 700; line-height: 1.1; }
+.brand-sub { font-size: 11.5px; letter-spacing: 0.7px; }
+.sidebar-heading { font-size: 14.5px; letter-spacing: 0.8px; margin: 0 5.6px 8.4px; opacity: 0.85; }
+
+/* The brand, heading and footer stay in place; only this list scrolls */
+.sidebar-brand, .sidebar-heading, .sidebar-footer { flex-shrink: 0; }
+.sidebar-nav {
+  display: flex; flex-direction: column; gap: 8px;
+  flex: 1; min-height: 0;       /* min-height: 0 lets a flex child shrink and scroll */
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  /* Hide the scrollbar but keep scrolling working (mouse wheel, touch, keyboard) */
+  scrollbar-width: none;          /* Firefox */
+  -ms-overflow-style: none;       /* old Edge */
+}
+.sidebar-nav::-webkit-scrollbar { display: none; }   /* Chrome, Edge, Safari */
+.nav-link { flex-shrink: 0; }   /* links keep their size instead of shrinking */
+.nav-link {
+  display: flex; align-items: center; gap: 11.2px;
+  padding: 15px 18px; border-radius: 14px;
+  font-size: 18px; font-weight: 500;
+}
+.nav-link img { width: 24px; height: 24px; }
+.nav-link span { flex: 1; }
+.nav-link .nav-arrow { width: 14px; height: 14px; flex: none; }
+.nav-link.active { background: var(--white); color: var(--green); }
+
+.sidebar-footer {
+  margin-top: auto;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 14.5px;
+  padding-top: 20px;
+}
+.footer-badge { background: #0f2f1c; padding: 2.8px 11.2px; border-radius: 8.4px; font-size: 13px; }
+
+/* ---------- 4. HEADER ---------- */
+.header {
+  display: flex; justify-content: flex-end; align-items: center;
+  gap: 25.2px; height: 72.8px; padding: 0 8.4px;
+}
+.language { display: flex; align-items: center; gap: 5.6px; font-size: 14px; color: var(--muted); }
+.language img, .user img:last-child { width: 14px; height: 14px; }
+.bell { position: relative; }
+.bell img { width: 22.4px; height: 22.4px; }
+.bell-dot {
+  position: absolute; top: -2.8px; right: -2.8px;
+  width: 8.4px; height: 8.4px; border-radius: 50%; background:red; border: 1.4px solid var(--white);
+}
+.user { display: flex; align-items: center; gap: 11.2px; background: var(--white); padding: 7px 14px; border-radius: 19.6px; box-shadow: var(--shadow); }
+.user-avatar { width: 36.4px; height: 36.4px; border-radius: 50%; object-fit: cover; }
+.user-name { font-size: 14px; font-weight: 600; }
+.user-role { font-size: 11px; color: var(--muted); }
+
+/* ---------- 5. PROFILE CARD ---------- */
+.dashboard { display: flex; flex-direction: column; gap: 19.6px; }
+.top-row { display: grid; grid-template-columns: 2fr 3fr; gap: 16.8px; }
+
+.profile-card {
+  position: relative; overflow: hidden;
+  border-radius: 19.6px; min-height: 266px;
+  color: var(--white); box-shadow: var(--shadow);
+}
+.profile-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.profile-card::after { /* dark fade so text is readable */
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.1) 30%, rgba(0,0,0,0.75));
+}
+.profile-card > * { position: absolute; z-index: 1; }
+.profile-location { top: 14px; left: 14px; font-size: 11.2px; }
+.profile-tag { background: var(--green); font-size: 11.2px; font-weight: 600; padding: 4.2px 11.2px; border-radius: 8.4px; }
+.profile-tag-top { top: 14px; right: 14px; }
+.profile-info { left: 14px; right: 14px; bottom: 14px; z-index: 1; }
+.profile-info h2 { font-size: clamp(14px, 1.2vw, 17px); font-weight: 700; }
+.profile-info p { font-size: clamp(10px, 0.8vw, 11px); }
+.profile-draw { margin-top: 2.8px; opacity: 0.8; }
+.profile-round { position: absolute; right: 0; top: 5.6px; }
+.profile-paid { position: absolute; right: 0; bottom: 0; font-size: 11.2px; }
+
+/* ---------- 6. STATISTIC CARDS ---------- */
+.stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.stat-card {
+  position: relative; background: var(--white);
+  border-radius: 19.6px; padding: 16.8px; box-shadow: var(--shadow);
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.stat-label { font-size: clamp(10.5px, 0.85vw, 12px); color: var(--muted); }
+.stat-value { font-size: clamp(23px, 1.6vw, 26px); font-weight: 700; line-height: 1.15; margin-top: 5.6px; }
+.stat-icon { position: absolute; top: 14px; right: 14px; width: clamp(28px, 2.4vw, 34px); height: clamp(28px, 2.4vw, 34px); }
+.stat-note { display: flex; align-items: center; gap: 5px; font-size: clamp(9.5px, 0.75vw, 11px); color: var(--muted); margin-top: 10px; }
+.stat-note img { width: 10px; height: 10px; }
+.stat-green { color: var(--green); }
+.stat-orange { color: var(--orange); }
+
+/* ---------- 7. CIRCULAR PROGRESS RING (CSS only) ---------- */
+/* Change the number in style="--percent: 83;" in the HTML to update it */
+.ring {
+  position: absolute; top: 17px; right: 16.8px;
+  width: 42px; height: 42px; border-radius: 50%;
+  background: conic-gradient(var(--green) calc(var(--percent) * 1%), #e5e7eb 0);
+  display: grid; place-items: center;
+}
+.ring span {
+  width: 30.8px; height: 30.8px; border-radius: 50%;
+  background: var(--white);
+  display: grid; place-items: center;
+  font-size: 9.8px; font-weight: 700; color: var(--green);
+}
+
+/* ---------- 8. CARDS & TABLES (Cycle Overview, Transactions) ---------- */
+.card { background: var(--white); border-radius: 19.6px; padding: 22.4px; box-shadow: var(--shadow); }
+.card-title { font-size: 18px; font-weight: 700; }
+.card-sub { font-size: 12px; color: var(--muted); margin-top: 2.8px; }
+
+.overview-top, .transactions-top { display: flex; justify-content: space-between; gap: 16.8px; align-items: flex-start; flex-wrap: wrap; }
+.overview-chips { display: flex; flex-wrap: wrap; gap: 8.4px; flex: 1; }
+.chip { font-size: 11px; padding: 5.6px 11.2px; border-radius: 14px; }
+.chip-green { background: var(--green-light); color: var(--green-dark); }
+
+.status-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 11.2px; margin: 19.6px 0 14px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+.status-label { font-size: 9.8px; color: var(--muted); }
+.status-hint { margin-left: auto; font-size: 9.8px; color: var(--muted); }
+.view-all { color: var(--green); font-size: 12.6px; font-weight: 600; }
+
+.table-wrap { overflow-x: auto; margin-top: 14px; }
+.table { width: 100%; border-collapse: collapse; min-width: 760px; }
+.table th { text-align: left; font-size: 9.8px; font-weight: 600; color: var(--muted); padding: 11.2px 8.4px; border-bottom: 1px solid var(--border); }
+.table td { font-size: 12px; padding: 9.8px 8.4px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.table small { color: var(--muted); font-size: 9.8px; }
+.table small.green { color: var(--green); }
+.row-pending { background: #fffdf3; }
+.row-current { background: #f6fcf8; }
+.ref { font-family: "Courier New", monospace; color: var(--muted); font-size: 11.2px; }
+.amount-in { color: var(--green); font-weight: 600; }
+.amount-out { color: var(--red); font-weight: 600; }
+.details-link { color: var(--green); font-size: 11.2px; margin-left: 8.4px; }
+
+/* ---------- 9. STATUS PILLS ---------- */
+.pill { display: inline-block; font-size: 11px; font-weight: 500; padding: 4.2px 11.2px; border-radius: 14px; }
+.pill-paid { background: var(--green-light); color: var(--green-dark); }
+.pill-done { background: var(--green-light); color: var(--green-dark); }
+.pill-receiving { background: var(--green); color: var(--white); }
+.pill-pending { background: var(--orange-light); color: var(--orange); }
+.pill-unpaid { background: var(--red-light); color: var(--red); }
+.pill-scheduled { background: #f0f1f3; color: var(--muted); }
+
+/* ---------- 10. RESPONSIVE ---------- */
+
+/* Menu button, close button and dark overlay are hidden on big screens */
+.menu-toggle { display: none; }          /* the hidden checkbox that remembers open/closed */
+.menu-button, .menu-close, .menu-overlay { display: none; }
+.menu-button img, .menu-close img { width: 28px; height: 28px; }
+
+/* Tablet and mobile: sidebar is hidden until the menu button is pressed */
+@media (max-width: 1024px) {
+  .top-row { grid-template-columns: 1fr; }
+  .profile-card { min-height: 308px; }
+
+  /* Smaller screens: the whole page scrolls naturally */
+  .app { height: auto; min-height: 100vh; overflow: visible; }
+  .main { height: auto; overflow: visible; padding-right: 0; }
+
+  /* Menu button sits at the left of the header */
+  .menu-button { display: flex; margin-right: auto; cursor: pointer; padding: 8px; }
+
+  /* Sidebar slides in over the page, looking just like the PC version */
+  .sidebar {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    height: calc(100vh - 24px);
+    height: calc(100dvh - 24px);
+    width: min(var(--sidebar-width), 85vw);
+    transform: translateX(-120%);
+    transition: transform 0.25s ease;
+  }
+  .menu-toggle:checked ~ .app .sidebar { transform: translateX(0); }
+
+  /* Close button inside the sidebar */
+  .menu-close { display: block; align-self: flex-end; cursor: pointer; margin-bottom: 8px; }
+
+  /* Dark area behind the sidebar; tapping it closes the menu */
+  .menu-toggle:checked ~ .menu-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 10;
+  }
+}
+
+/* Mobile: stats go two per row */
+@media (max-width: 700px) {
+  .app { padding: 11.2px; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .status-hint { margin-left: 0; }
+}

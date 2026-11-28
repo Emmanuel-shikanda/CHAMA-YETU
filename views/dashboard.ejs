@@ -35,10 +35,10 @@
 
         <!-- Clicking the profile or the arrow opens the menu -->
         <label for="dash-menu-toggle" class="dash-profile">
-          <span class="dash-avatar">W</span>
+          <span class="dash-avatar"><%= user.fullname.charAt(0) %></span>
           <span class="dash-user-text">
-            <span class="dash-user-name">Wanjiku</span>
-            <span class="dash-user-phone">+254 722 ••• 419</span>
+            <span class="dash-user-name"><%= user.fullname %></span>
+            <span class="dash-user-phone"><%= user.phonenumber%></span>
           </span>
           <span class="dash-arrow"></span>
         </label>
@@ -46,7 +46,7 @@
         <nav class="dash-menu" aria-label="Account menu">
           <a href="/dashboard" class="dash-menu-item">My chamas</a>
           <a href="/support" class="dash-menu-item">Help &amp; support</a>
-          <a href="/" class="dash-menu-item dash-menu-signout">Sign out</a>
+          <a href="/" class="dash-menu-item dash-menu-signout" id="sign-out">Sign out</a>
         </nav>
       </div>
 
@@ -59,9 +59,11 @@
     <!-- Introduction -->
     <section class="dash-intro">
       <div>
-        <span class="dash-eyebrow">YOUR GROUPS, ALL TOGETHER</span>
-        <h1>Hello, Wanjiku.</h1>
-        <p>Choose a chama to manage, open your member account, or create a new group.</p>
+        <div class="dash-intro-text">
+          <h1 class="greetings"></h1>
+          <h1 class="user"><%= user.fullname %></h1>
+            <span class="dash-eyebrow">YOUR GROUPS, ALL TOGETHER.</span>
+        </div>
       </div>
 
       <div class="dash-buttons">
@@ -136,7 +138,7 @@
         <p>Set up the basics now. You can change most of these later.</p>
       </header>
 
-      <form class="dash-form" action="/chamas" method="POST" id="creat-chama-form">
+      <form class="dash-form" action="/dashboard" method="POST" id="create-chama-form">
 
         <div class="dash-field">
           <label for="cc-name" id="cc-name-label">Chama name</label>
@@ -211,10 +213,7 @@
           </select>
         </div>
 
-        <label class="dash-check">
-          <input type="checkbox" name="separate_slots" value="1">
-          <span>Keep a member's slots apart in the payout order, so nobody is paid twice in a row.</span>
-        </label>
+        
 
         <div class="dash-field">
           <label for="cc-code" id="invite-Label">Invitation code</label>
@@ -250,7 +249,7 @@
         <p>Enter the code you received from a chama official.</p>
       </header>
 
-      <form class="dash-form" action="/chamas/join" method="POST">
+      <form class="dash-form" action="dashboard" method="POST">
 
         <div class="dash-field">
           <label for="jc-code">Invitation code</label>
@@ -272,10 +271,10 @@
         <div class="dash-identity">
           <span class="dash-identity-label">Verified identity</span>
           <div class="dash-identity-row">
-            <span class="dash-avatar">W</span>
+            <span class="dash-avatar"><%= user.fullname.charAt(0) %></span>
             <span class="dash-identity-text">
-              <span class="dash-identity-name">Wanjiku</span>
-              <span class="dash-identity-phone">+254 722 ••• 419</span>
+              <span class="dash-identity-name"><%= user.fullname %></span>
+              <span class="dash-identity-phone"><%= user.phonenumber %></span>
             </span>
             <span class="dash-badge dash-badge-pill">Verified</span>
           </div>

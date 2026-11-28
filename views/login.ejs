@@ -76,19 +76,21 @@
         <h1>Sign In</h1>
        
 
-        <form action="#" method="post" id="login-form">
-
+        <form action="/login" method="post" id="login-form">
+<% if (typeof error !== 'undefined' ) { %>
+  <div class="error-message"><%= error %></div>
+<% } %>
           <!-- Email -->
           <div class="form-group">
             <label class="form-label" for="login-id" id="email-label">Email address</label>
-            <input class="form-input" type="email" id="login-email" name="login-id" placeholder="name@example.com" >
+            <input class="form-input" type="email" id="login-email" name="email" placeholder="name@example.com" >
           </div>
 `
           <!-- Password -->
           <div class="form-group">
             <div class="form-label-row">
               <label class="form-label" for="login-password" id="password-label">Password</label>
-              <a href="#" class="form-link">Forgot password?</a>
+              <a href="/forgotpassword" class="form-link">Forgot password?</a>
             </div>
             <div class="password-wrap">
               <input class="form-input" type="password" id="login-password" name="password" placeholder="Enter your password" required>

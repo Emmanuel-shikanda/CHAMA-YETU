@@ -1,3 +1,63 @@
+
+let signoutBtn = document.getElementById('sign-out');
+
+signoutBtn.addEventListener('click',function(event){
+event.preventDefault();
+
+fetch('/signout',{method:"POST"})
+.then(function(){
+
+    window.location.href='/login'
+
+
+})
+
+
+})
+
+
+//time-greetings
+
+let greetings = document.getElementsByClassName("greetings")[0]
+
+
+let hour = new Date().getHours();
+
+if(hour<12){
+greetings.textContent='Good Morning';
+greetings.style.color="green"
+}
+else if(hour < 17){
+greetings.textContent='Good Afternoon'
+greetings.style.color="green"
+}
+
+else{
+
+greetings.textContent='Good evening'
+greetings.style.color="green"
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 let form =document.getElementById('creat-chama-form');
 
 form.addEventListener('submit',function(event){

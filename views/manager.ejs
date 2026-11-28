@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CHAMA-YETU | Chairman Dashboard</title>
+  <link rel="stylesheet" href="/assets/manager.css">
+</head>
+<body>
+<!-- Hidden checkbox: the menu button toggles it (this opens/closes the sidebar on small screens, no JavaScript needed) -->
+<input type="checkbox" id="menu-toggle" class="menu-toggle">
+<label for="menu-toggle" class="menu-overlay"></label>
+
+<div class="app">
+
+  <!-- ===== SIDEBAR ===== -->
+ <%-include('partials/side-bar')%>
+  <!-- ===== MAIN AREA ===== -->
+  <div class="main">
+
+    <!-- Header -->
+    <header class="header">
+      <label for="menu-toggle" class="menu-button"><img src="/assets/images/icons8-menu-100 (2).png" alt="Open menu"></label>
+      <div class="bell">
+        <img src="/assets/images/icons8-notification-100 (1).png" alt="Notifications">
+        <span class="bell-dot"></span>
+      </div>
+      <div class="user">
+        <img class="user-avatar" src="/assets/images/icons8-avatar-100.png" alt="David Kimani">
+        <div>
+          <p class="user-name">David Kimani</p>
+          <p class="user-role">Chairman</p>
+        </div>
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmI3MjgwIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTUgOWw3IDcgNy03Ii8+PC9zdmc+" alt="Open profile menu">
+      </div>
+    </header>
+
+    <main class="dashboard">
+
+      <!-- Top row: profile card + statistics -->
+      <section class="top-row">
+
+        <!-- Chama profile card -->
+        <article class="profile-card">
+          <img class="profile-photo" src="/assets/images/brooke-cagle--uHVRvDr7pg-unsplash.jpg" alt="Harambee Wealth Circle meeting">
+          <div class="profile-info">
+            <h2>Harambee Wealth Circle</h2>
+            <p>KES 15,000 / Member &bull; Monthly</p>
+            <p class="profile-draw">Next Draw: 28 Nov 2026</p>
+            <span class="profile-tag profile-round">ROUND 4 / 12</span>
+            <span class="profile-paid">10/12 Paid</span>
+          </div>
+        </article>
+
+        <!-- Statistic cards -->
+        <div class="stats-grid">
+
+          <article class="stat-card">
+            <div class="stat-text">
+              <p class="stat-label">Total Members</p>
+              <p class="stat-value">12</p>
+            </div>
+            <img class="stat-icon" src="/assets/images/icons8-people-100.png" alt="Members">
+            <p class="stat-note stat-green">100%  Verified</p>
+          </article>
+
+          <!-- Cash Collected card with CSS progress ring -->
+          <article class="stat-card">
+            <div class="stat-text">
+              <p class="stat-label">Collected </p>
+              <p class="stat-value">KES<br>150,000</p>
+            </div>
+            <div class="ring" style="--percent: 83;"><span>83%</span></div>
+            <p class="stat-note stat-green"><img src="/assets/images/icons8-payment-100.png" alt="Target"> Target: KES 180,000</p>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-text">
+              <p class="stat-label">Outstanding</p>
+              <p class="stat-value">30,000</p>
+            </div>
+            <img class="stat-icon" src="/assets/images/icons8-cash-100.png" alt="Outstanding">
+            <p class="stat-note stat-orange"> 2 Members Pending</p>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-text">
+              <p class="stat-label">Current Cycle</p>
+              <p class="stat-value">Round 4</p>
+            </div>
+            <img class="stat-icon" src="/assets/images/icons8-rotation-100.png" alt="Cycle">
+            <p class="stat-note">Target: KES 180,000</p>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-text">
+              <p class="stat-label">Next Payout</p>
+              <p class="stat-value">180,000</p>
+            </div>
+            <img class="stat-icon" src="/assets/images/icons8-next-100.png" alt="Payout">
+            <p class="stat-note">To: Grace Achieng</p>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-text">
+              <p class="stat-label">Pending</p>
+              <p class="stat-value">02</p>
+            </div>
+            <img class="stat-icon" src="/assets/images/icons8-pending-100.png" alt="Pending">
+            <p class="stat-note stat-orange">Awaiting Chairman Action</p>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- Cycle Overview -->
+      <section class="card cycle-overview">
+        <div class="overview-top">
+          <div>
+            <h2 class="card-title">Cycle Overview</h2>
+            <p class="card-sub">10 of 12 Members Contributed</p>
+          </div>
+          <div class="overview-chips">
+            <span class="chip chip-green">Cycle 4 of 12 &mdash; Active</span>
+            <span class="chip chip-green">Current Beneficiary: <strong>Grace Achieng (Round 4 &bull; KES 180,000)</strong></span>
+            <span class="chip chip-green">Next: Halima Omar (Round 5)</span>
+          </div>
+        </div>
+
+        <div class="status-bar">
+          <span class="status-label">CONTRIBUTION STATUS:</span>
+          <span class="pill pill-paid">Paid: 10</span>
+          <span class="pill pill-pending">Pending: 1</span>
+          <span class="pill pill-unpaid">Unpaid: 1</span>
+          <span class="status-hint">Click any member row for full round details</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>SLOT &amp; TURN</th>
+                <th>MEMBER NAME</th>
+                <th>CURRENT CYCLE CONTRIBUTION</th>
+                <th>PAYOUT STATUS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Slot #1 &bull; Turn 1</td><td>David Kimani <small>(Chairman)</small></td><td><span class="pill pill-paid">Paid (KES 15,000)</span></td><td><span class="pill pill-done">Done (Disbursed R1)</span></td></tr>
+              <tr><td>Slot #2 &bull; Turn 2</td><td>Kevin Odhiambo</td><td><span class="pill pill-paid">Paid (KES 15,000)</span></td><td><span class="pill pill-done">Done (Disbursed R2)</span></td></tr>
+              <tr><td>Slot #3 &bull; Turn 3</td><td>Peter Kamau <small>(Treasurer)</small></td><td><span class="pill pill-paid">Paid (KES 15,000)</span></td><td><span class="pill pill-done">Done (Disbursed R3)</span></td></tr>
+              <tr class="row-current"><td>Slot #4 &bull; Turn 4</td><td>Grace Achieng <small class="green">(Next Beneficiary)</small></td><td><span class="pill pill-paid">Paid (KES 15,000)</span></td><td><span class="pill pill-receiving">Receiving Now (R4 &bull; KES 180k)</span> <a href="#" class="details-link">Details &rarr;</a></td></tr>
+              <tr><td>Slot #5 &bull; Turn 5</td><td>Halima Omar</td><td><span class="pill pill-paid">Paid (KES 15,000)</span></td><td><span class="pill pill-scheduled">Scheduled (R5)</span></td></tr>
+              <tr><td>Slot #6 &bull; Turn 6</td><td>Mary Muthoni <small>(Secretary)</small></td><td><span class="pill pill-paid">Paid (KES 15,000)</span></td><td><span class="pill pill-scheduled">Scheduled (R6)</span></td></tr>
+              <tr><td>Slot #7 &bull; Turn 7</td><td>Emmanuel Onyango</td><td><span class="pill pill-paid">Paid (KES 15,000)</span></td><td><span class="pill pill-scheduled">Scheduled (R7)</span></td></tr>
+              <tr class="row-pending"><td>Slot #8 &bull; Turn 8</td><td>Faith Njeri</td><td><span class="pill pill-pending">Pending PIN</span></td><td><span class="pill pill-scheduled">Scheduled (R8)</span></td></tr>
+              <tr><td>Slot #9 &bull; Turn 9</td><td>Brian Kiprono</td><td><span class="pill pill-paid">Paid (KES 15,000)</span></td><td><span class="pill pill-scheduled">Scheduled (R9)</span></td></tr>
+              <tr><td>Slot #10 &bull; Turn 10</td><td>Wanjiku Kamau</td><td><span class="pill pill-paid">Paid (KES 15,000)</span></td><td><span class="pill pill-scheduled">Scheduled (R10)</span></td></tr>
+              <tr><td>Slot #11 &bull; Turn 11</td><td>John Karanja</td><td><span class="pill pill-unpaid">Unpaid (KES 15,000)</span></td><td><span class="pill pill-scheduled">Scheduled (R11)</span></td></tr>
+              <tr><td>Slot #12 &bull; Turn 12</td><td>Beatrice Chebet</td><td><span class="pill pill-paid">Paid (KES 15,000)</span></td><td><span class="pill pill-scheduled">Scheduled (R12)</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Recent Transactions -->
+      <section class="card transactions">
+        <div class="transactions-top">
+          <div>
+            <h2 class="card-title">Recent Transactions</h2>
+            <p class="card-sub">Latest financial activities for Harambee Wealth Circle</p>
+          </div>
+          <a href="#" class="view-all">View All Transactions &rarr;</a>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr><th>MEMBER</th><th>TRANSACTION REF</th><th>TYPE</th><th>AMOUNT</th><th>DATE</th><th>STATUS</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Grace Achieng</strong></td><td class="ref">TXN-04X-88X12</td><td>Contribution (Round 4)</td><td class="amount-in">+KES 15,000</td><td>Today, 10:14 AM</td><td><span class="pill pill-paid">Completed</span></td></tr>
+              <tr><td><strong>Beatrice Chebet</strong></td><td class="ref">TXN-04X-88X98</td><td>Contribution (Round 4)</td><td class="amount-in">+KES 15,000</td><td>Today, 09:42 AM</td><td><span class="pill pill-paid">Completed</span></td></tr>
+              <tr class="row-pending"><td><strong>Faith Njeri</strong></td><td class="ref">STK-REQ-RR128</td><td>STK Prompt (Round 4)</td><td><strong>KES 15,000</strong></td><td>Today, 09:15 AM</td><td><span class="pill pill-pending">Pending</span></td></tr>
+              <tr><td><strong>Peter Kamau</strong></td><td class="ref">TXN-04X-88X01</td><td>Contribution (Round 4)</td><td class="amount-in">+KES 15,000</td><td>Yesterday</td><td><span class="pill pill-paid">Completed</span></td></tr>
+              <tr><td><strong>David Kimani</strong></td><td class="ref">TXN-04X-88X00</td><td>Contribution (Round 4)</td><td class="amount-in">+KES 15,000</td><td>Yesterday</td><td><span class="pill pill-paid">Completed</span></td></tr>
+              <tr><td><strong>Peter Kamau</strong></td><td class="ref">0158-BJC-77102</td><td>Cycle Payout (Round 3)</td><td class="amount-out">-KES 180,000</td><td>28 Oct 2026</td><td><span class="pill pill-paid">Completed</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+</body>
+</html>

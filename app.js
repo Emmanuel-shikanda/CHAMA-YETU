@@ -1,9 +1,15 @@
 let express = require('express');
 
+let cookieParser = require('cookie-parser')
 
-let chamaController = require('./CHAMA-CONTROLLER/chamacontrolller');
+let {routerProtection,checkUser} = require('./middleware/routerprotection');
+
+let maincontroller= require('./CHAMA-CONTROLLER/maincontroller');
+
 
 require('dns').setServers(['8.8.8.8', '8.8.4.4']);
+
+
 
 //.env file connection
 
@@ -36,16 +42,16 @@ console.log(`mongodb connection failed :${err.message}`)
 
 
 
-
-
-
-
-
-
 //autentication-module
 
 
 let auth = require('./Authentication/user');
+
+let support=require('./Support/supportRoute');
+
+const chairMan = require('./CHAMA-ROUTES/chairmanRoutes');
+
+const dashboardrouter= require('./CHAMA-ROUTES/dashboardroute');
 
 //view-engines
 
@@ -63,10 +69,19 @@ app.use(express.urlencoded({extended:true}));
 
 app.use(express.json());
 
+app.use(cookieParser())
+
+app.use(checkUser)
 
 app.use(auth);
 
-chamaController(app);
+app.use(support);
+
+app.use(chairMan);
+
+app.use(dashboardrouter)
+
+maincontroller(app);
 
 
 
