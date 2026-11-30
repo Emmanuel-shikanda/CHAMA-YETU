@@ -41,24 +41,7 @@ greetings.style.color="green"
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-let form =document.getElementById('creat-chama-form');
+let form =document.getElementById('create-chama-form');
 
 form.addEventListener('submit',function(event){
 
@@ -162,25 +145,7 @@ return;
 }
 
 
-let inviteLabel=document.getElementById('invite-Label');
-let innviteInput = document.getElementById('cc-code').value;
-let codePatttern=/^[A-Za-z0-9]{4,16}$/;
 
-if(!codePatttern.test(innviteInput)){
-
-  inviteLabel.textContent='INVALID-CODE'
-     inviteLabel.style.color='red';
-
-    setTimeout(function(){
-    inviteLabel.textContent='Invitation code'
-    inviteLabel.style.color='';
-
-    },4000)
-
-return;
-
-
-}
 
 //-text-area
 
@@ -202,10 +167,9 @@ return;
 }
 
 
+//submit-the-form
 
-
-
-
+form.submit();
 
 
 })
@@ -232,6 +196,16 @@ userDate.setAttribute('min', todayD);
 
 
 
+setTimeout(function(){
+
+let errorMessage = document.querySelector('.error-message');
+
+if(errorMessage){
+errorMessage.remove();
+}
+
+
+},7000)
 
 
 

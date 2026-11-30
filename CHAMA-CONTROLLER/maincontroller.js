@@ -10,6 +10,20 @@ res.render('home');
 })
 
 
+app.get('/members',function(req,res){
+res.render('members');
+})
+
+
+
+
+
+
+
+
+
+
+
 }
 
 

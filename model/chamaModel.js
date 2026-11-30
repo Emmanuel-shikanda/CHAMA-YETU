@@ -3,7 +3,7 @@ let User = require('../model/user');
 
 const mongoose = require('mongoose');
 
-const validator = required('validator')
+const validator = require('validator');
 
 
 const chamaSchema = new mongoose.Schema({
@@ -67,7 +67,7 @@ required:true,
 payoutOrder:{
     type:String,
     required:true,
-    default:'joinig-order',
+    default:'joining-order',
     enum:['fixed','random','joining-order']
 },
 status:{
@@ -88,14 +88,10 @@ trim:true,
 },
 
 
-
-
-
 },{timestamps:true});
 
 
 const chamaModel = mongoose.model('chamaModel',chamaSchema);
-
 
 
 

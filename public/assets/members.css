@@ -1,0 +1,173 @@
+/* CHAMA-YETU · Members page (content area only).
+   Load AFTER /assets/manager.css. Everything is scoped to .members-page,
+   so it will not change your sidebar, navbar or dashboard. */
+
+   /* ===== Search button ===== */
+.members-page .search{padding-right:5px}
+.members-page .search-btn{flex:none;border:0;border-radius:99px;background:var(--g);color:#fff;font:600 12px inherit;font-family:inherit;padding:7px 16px;cursor:pointer;transition:background .15s}
+.members-page .search-btn:hover{background:var(--g-d)}
+.members-page .search-btn:focus-visible{outline:2px solid var(--g-d);outline-offset:2px}
+.members-page{--g:#16A34A;--g-d:#15803d;--g-l:#ecfdf3;--card:#fff;--ink:#0f172a;--mut:#64748b;--line:#eef0f4;--or:#d97706;--or-l:#fff4e0;--rd:#e11d48;--rd-l:#ffe9ee;--bl:#0284c7;--bl-l:#e6f4fd;
+  padding:28px 32px;font-size:13px;color:var(--ink);font-family:inherit}
+.members-page *{box-sizing:border-box}
+.members-page .head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.members-page h1{margin:0;font-size:22px;font-weight:700;letter-spacing:-.01em}
+.members-page .head p{margin:4px 0 0;color:var(--mut);font-size:12.5px}
+.members-page .btn-add{background:var(--g);color:#fff;border:0;border-radius:10px;padding:10px 16px;font:600 13px inherit;font-family:inherit;cursor:pointer;text-decoration:none;box-shadow:0 4px 12px rgba(22,163,74,.25)}
+.members-page .btn-add:hover{background:var(--g-d)}
+.members-page .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:22px 0 14px}
+.members-page .tabs{display:flex;gap:4px;flex-wrap:wrap}
+.members-page .tabs .n{font-size:10.5px;background:#e8ebf1;border-radius:99px;padding:1px 7px}
+.members-page .tabs .n.warn{background:var(--or-l);color:var(--or)}
+.members-page .tools{display:flex;gap:8px}
+.members-page .search{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:0 14px;width:290px;max-width:100%}
+.members-page .search:focus-within{border-color:var(--g);box-shadow:0 0 0 3px rgba(22,163,74,.15)}
+.members-page .search input{border:0;outline:0;background:none;font:12.5px inherit;font-family:inherit;padding:10px 0;width:100%;color:var(--ink)}
+.members-page .filter{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--mut)}
+.members-page .card{background:var(--card);border-radius:16px;border:1px solid var(--line);box-shadow:0 1px 3px rgba(15,23,42,.04);padding:6px 20px}
+.members-page .note{display:none;align-items:center;justify-content:space-between;gap:12px;margin:10px 0 4px;padding:11px 14px;border-radius:10px;font-weight:500}
+.members-page .note a{font-weight:600;text-decoration:none}
+.members-page .note-pending{background:var(--or-l);color:#92580a}.members-page .note-pending a{color:var(--or)}
+.members-page .note-invited{background:var(--bl-l);color:#0b5f8f}.members-page .note-invited a{color:var(--bl)}
+.members-page table{width:100%;border-collapse:collapse}
+.members-page th{text-align:left;font-size:10.5px;font-weight:600;color:#94a3b8;padding:14px 8px 10px;letter-spacing:.03em}
+.members-page td{padding:13px 8px;border-top:1px solid var(--line);vertical-align:middle}
+.members-page tbody tr{transition:background .15s}
+.members-page tbody tr:hover{background:var(--g-l)}
+.members-page .who{display:flex;gap:11px;align-items:center;text-decoration:none;color:inherit}
+.members-page .av{width:34px;height:34px;border-radius:50%;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;flex:none}
+.members-page .who b{display:block;font-weight:600;font-size:12.5px}
+.members-page .who:hover b{color:var(--g)}
+.members-page small{color:var(--mut);font-size:11px}
+.members-page .ph{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;color:#334155}
+.members-page .dt,.members-page .role-plain{color:var(--mut)}
+.members-page .dt{font-size:12px}
+.members-page .role{font-size:11px;font-weight:600;padding:3px 9px;border-radius:6px;border:1px solid}
+.members-page .role-chair{background:var(--g-l);color:var(--g);border-color:#bbf0cf}
+.members-page .role-backup{background:#eef2ff;color:#4f46e5;border-color:#dbe1ff}
+.members-page .st{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;padding:3px 10px;border-radius:99px}
+.members-page .st::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.members-page .st-active{background:var(--g-l);color:var(--g)}
+.members-page .st-pending,.members-page .st-exit{background:var(--or-l);color:var(--or)}
+.members-page .st-invited{background:var(--bl-l);color:var(--bl)}
+.members-page .st-suspended{background:var(--rd-l);color:var(--rd)}
+.members-page .st-exited{background:#f1f3f7;color:var(--mut)}
+.members-page .sub{display:none;margin-top:4px;font-size:10.5px;color:var(--mut)}
+.members-page .act{text-align:right;width:56px}
+.members-page .menu{position:relative;display:inline-block}
+.members-page .menu summary{list-style:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;cursor:pointer;color:var(--mut);font-size:17px}
+.members-page .menu summary::-webkit-details-marker{display:none}
+.members-page .menu summary:hover,.members-page .menu[open] summary{background:#fff;color:var(--ink)}
+.members-page .menu-list{position:absolute;right:0;top:34px;z-index:20;min-width:180px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 12px 28px rgba(15,23,42,.14);text-align:left}
+.members-page .menu-list a{display:block;padding:8px 10px;border-radius:8px;font-size:12.5px;font-weight:500;color:var(--ink);text-decoration:none}
+.members-page .menu-list a:hover{background:var(--g-l);color:var(--g)}
+.members-page .menu-list a.danger{color:var(--rd)}
+.members-page .menu-list a.danger:hover{background:var(--rd-l)}
+/* tab filtering, CSS only */
+.members-page .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding:14px 8px;color:var(--mut);font-size:12px}
+.members-page .foot b{color:var(--ink)}
+.members-page .pager{display:flex;gap:6px}
+.members-page .pager a{padding:6px 12px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink);font-weight:500}
+.members-page .pager a.on{background:var(--g);border-color:var(--g);color:#fff}
+.members-page .pager a.dis{color:#b6bdc9}
+.members-page .empty{padding:28px 8px;text-align:center;color:var(--mut)}
+/* member profile panel (opens when a member is clicked) */
+.members-page .profile{display:none;position:fixed;inset:0;z-index:50;background:rgba(15,23,42,.35);justify-content:flex-end}
+.members-page .profile:target{display:flex}
+.members-page .panel{width:min(460px,100%);height:100%;overflow:auto;background:#f3f5f9;padding:24px;box-shadow:-12px 0 32px rgba(15,23,42,.15)}
+.members-page .panel header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.members-page .panel header a{color:var(--mut);text-decoration:none;font-size:22px}
+.members-page .ident{display:flex;gap:12px;align-items:center}
+.members-page .ident .av{width:48px;height:48px;font-size:14px}
+.members-page .ident b{font-size:16px;display:block}
+.members-page .sec{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.members-page .sec h3{margin:0 0 8px;font-size:12.5px}
+.members-page .kv{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid var(--line);font-size:12px}
+.members-page .kv:first-of-type{border-top:0}
+.members-page .kv span{color:var(--mut)}
+.members-page .kv b{font-weight:600}
+@media(max-width:820px){
+ .members-page{padding:20px 14px}
+ .members-page th:nth-child(2),.members-page td:nth-child(2),.members-page th:nth-child(3),.members-page td:nth-child(3),.members-page th:nth-child(5),.members-page td:nth-child(5){display:none}
+ .members-page .search,.members-page .tools{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.members-page *{transition:none!important}}
+
+/* ===== Integration fixes: the page now reuses your .dashboard wrapper from manager.css ===== */
+/* .dashboard (your existing rule) keeps supplying the workspace padding and scrolling, so no extra outer padding here. */
+.members-page.dashboard{display:block;width:100%;min-width:0;max-width:none;margin:0;padding:var(--members-pad,24px 28px 28px);overflow-x:clip;grid-template-columns:none}
+.members-page .card{min-width:0}
+.members-page table{table-layout:auto}
+.members-page td,.members-page th{white-space:nowrap}
+.members-page .who b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
+@media(max-width:820px){.members-page.dashboard{--members-pad:16px 14px 24px}.members-page .card{overflow-x:auto}}
+
+
+/* ===== Tabs (buttons: only the selected tab gets the white background) ===== */
+.members-page [hidden]{display:none!important}
+
+/* ===== Add Member form ===== */
+.members-page .modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(15,23,42,.4)}
+.members-page .dialog{width:min(540px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:18px;padding:24px;box-shadow:0 24px 60px rgba(15,23,42,.25)}
+.members-page .dialog-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}
+.members-page .dialog h2{margin:0;font-size:18px}
+.members-page .dialog-head p{margin:4px 0 0;color:var(--mut);font-size:12.5px}
+.members-page .x{border:0;background:none;font-size:24px;line-height:1;color:var(--mut);cursor:pointer;border-radius:8px;padding:2px 8px}
+.members-page .x:hover{background:#f1f3f7;color:var(--ink)}
+.members-page .fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.members-page .field{display:flex;flex-direction:column;gap:6px}
+.members-page .field.full{grid-column:1/-1}
+.members-page .field label{font-size:12px;font-weight:600}
+.members-page .field label i{font-style:normal;font-weight:500;color:var(--mut)}
+.members-page .field input,.members-page .field select{width:100%;border:1px solid #dfe3ea;border-radius:10px;padding:10px 12px;font:13px inherit;font-family:inherit;color:var(--ink);background:#fff}
+.members-page .field input:focus,.members-page .field select:focus{outline:0;border-color:var(--g);box-shadow:0 0 0 3px rgba(22,163,74,.15)}
+.members-page .field input:user-invalid{border-color:var(--rd)}
+.members-page .field small{color:var(--mut)}
+.members-page .check{display:flex;gap:8px;align-items:center;font-size:12.5px;font-weight:500}
+.members-page .check input{width:auto;accent-color:var(--g)}
+.members-page .dialog-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+.members-page .btn-ghost{border:1px solid #dfe3ea;background:#fff;border-radius:10px;padding:10px 16px;font:600 13px inherit;font-family:inherit;cursor:pointer;color:var(--ink)}
+.members-page .btn-ghost:hover{background:#f6f7fa}
+@media(max-width:560px){.members-page .fields{grid-template-columns:1fr}}
+
+
+/* ===== CSS-only tabs (no JavaScript) ===== */
+.members-page input[type=radio]{position:absolute;width:0;height:0;opacity:0;pointer-events:none}
+.members-page .tabs label{display:flex;gap:6px;align-items:center;padding:7px 12px;border-radius:9px;font-weight:600;color:var(--mut);cursor:pointer}
+.members-page .tabs label:hover{color:var(--ink)}
+/* only the selected tab gets the white background */
+.members-page:has(#t-all:checked) .tabs label[for=t-all],
+.members-page:has(#t-active:checked) .tabs label[for=t-active],
+.members-page:has(#t-pending:checked) .tabs label[for=t-pending],
+.members-page:has(#t-invited:checked) .tabs label[for=t-invited],
+.members-page:has(#t-exited:checked) .tabs label[for=t-exited]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(15,23,42,.08)}
+.members-page:has(#t-all:checked) .tabs label[for=t-all] .n{background:var(--g-l);color:var(--g)}
+/* which rows show in each tab */
+.members-page:has(#t-active:checked) tbody tr[data-tabs]:not([data-tabs~=active]),
+.members-page:has(#t-pending:checked) tbody tr[data-tabs]:not([data-tabs~=pending]),
+.members-page:has(#t-invited:checked) tbody tr[data-tabs]:not([data-tabs~=invited]),
+.members-page:has(#t-exited:checked) tbody tr[data-tabs]:not([data-tabs~=exited]),
+.members-page:has(#t-all:checked) tbody tr.extra{display:none}
+/* banners and status sub-lines that belong to one tab */
+.members-page:has(#t-pending:checked) .note-pending,
+.members-page:has(#t-invited:checked) .note-invited{display:flex}
+.members-page:has(#t-pending:checked) .sub-pending,
+.members-page:has(#t-invited:checked) .sub-invited{display:block}
+/* the page numbers only make sense on the full list */
+.members-page:not(:has(#t-all:checked)) .foot{display:none}
+/* empty-tab message (only rendered when a tab has no members) */
+.members-page .empty-row{display:none}
+.members-page .empty-row td{border-top:1px solid var(--line);text-align:center;color:var(--mut);padding:34px 8px}
+.members-page:has(#t-active:checked) .empty-active,
+.members-page:has(#t-pending:checked) .empty-pending,
+.members-page:has(#t-invited:checked) .empty-invited,
+.members-page:has(#t-exited:checked) .empty-exited{display:table-row}
+
+/* ===== Add Member form opens with :target (no JavaScript) ===== */
+.members-page .modal{display:none}
+.members-page .modal:target{display:grid}
+.members-page .modal-bg{position:absolute;inset:0}
+.members-page .dialog{position:relative}
+.members-page a.btn-ghost,.members-page a.x,.members-page a.btn-add{text-decoration:none;display:inline-block}
+.members-page a.btn-add{color:#fff}
+.members-page input[type=radio]:focus-visible+input,.members-page .tabs label:focus-within{outline:0}

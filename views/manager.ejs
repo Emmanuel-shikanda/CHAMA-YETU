@@ -19,20 +19,9 @@
   <div class="main">
 
     <!-- Header -->
-    <header class="header">
-      <label for="menu-toggle" class="menu-button"><img src="/assets/images/icons8-menu-100 (2).png" alt="Open menu"></label>
-      <div class="bell">
-        <img src="/assets/images/icons8-notification-100 (1).png" alt="Notifications">
-        <span class="bell-dot"></span>
-      </div>
-      <div class="user">
-        <img class="user-avatar" src="/assets/images/icons8-avatar-100.png" alt="David Kimani">
-        <div>
-          <p class="user-name">David Kimani</p>
-          <p class="user-role">Chairman</p>
-        </div>
-        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmI3MjgwIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTUgOWw3IDcgNy03Ii8+PC9zdmc+" alt="Open profile menu">
-      </div>
+    <%-include('partials/navbar')%>
+      <!-- ===== END PROFILE DROPDOWN ===== -->
+
     </header>
 
     <main class="dashboard">
@@ -44,10 +33,10 @@
         <article class="profile-card">
           <img class="profile-photo" src="/assets/images/brooke-cagle--uHVRvDr7pg-unsplash.jpg" alt="Harambee Wealth Circle meeting">
           <div class="profile-info">
-            <h2>Harambee Wealth Circle</h2>
-            <p>KES 15,000 / Member &bull; Monthly</p>
+            <h2><%= chama.chamaName %></h2>
+            <p><%= chama.type %> / Member &bull; <%= chama.frequency %></p>
             <p class="profile-draw">Next Draw: 28 Nov 2026</p>
-            <span class="profile-tag profile-round">ROUND 4 / 12</span>
+            <span class="profile-tag profile-round">join code: <%= chama.joinCode %></span>
             <span class="profile-paid">10/12 Paid</span>
           </div>
         </article>
@@ -193,5 +182,22 @@
     </main>
   </div>
 </div>
+
+<!-- ===== LOGOUT CONFIRMATION (new, CSS-only via :target) ===== -->
+<div class="logout-modal" id="logout-confirm" role="dialog" aria-modal="true" aria-labelledby="logout-title">
+  <a href="#" class="logout-backdrop" aria-label="Cancel logout"></a>
+  <div class="logout-box">
+    <img src="/assets/images/logout.png" alt="Logout icon" class="logout-box-icon">
+    <h3 id="logout-title">Sign out?</h3>
+    <p>You will need to log in again to access your chama.</p>
+    <div class="logout-actions">
+      <a href="#" class="btn-cancel">Cancel</a>
+      <form action="/logout" method="POST">
+        <button type="submit" class="btn-confirm">Yes, log out</button>
+      </form>
+    </div>
+  </div>
+</div>
+
 </body>
 </html>

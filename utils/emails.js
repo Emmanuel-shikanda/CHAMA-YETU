@@ -1,5 +1,5 @@
 
-const {welcomeEmailTemplate,resetEmailTemplate,supportRequestEmailTemplate}  = require('../utils/emailMessages');
+const {welcomeEmailTemplate,resetEmailTemplate,supportRequestEmailTemplate,chamaCreatedEmailTemplate}  = require('../utils/emailMessages');
 
 //IMPORT ENV
 
@@ -98,13 +98,42 @@ return false;
 
 
 
+async function sendingCreateChamaEmail(email,name,chamaName,createdAt){
+
+try{
+ const {data,error} = await resend.emails.send({
+from:'CHAMA-YETU <onboarding@resend.dev>',
+to:email,
+subject:` your  ${chamaName} has been created`,
+html:chamaCreatedEmailTemplate(name,chamaName,createdAt) 
+})
+
+if(error){
+console.log('email not sent');
+return false
+}
+
+console.log('email sent')
+return true
+
+}
+ catch(err){
+      console.log('chama creation email failed ',err);
+      return false
+   }
+
+
+}
 
 
 
 
-module.exports={sendingWelcomeEmail,
+module.exports={
+   sendingWelcomeEmail,
    sendingResetEmail,
-   sendingSupportEmail};
+   sendingSupportEmail,
+   sendingCreateChamaEmail
+};
 
 
 

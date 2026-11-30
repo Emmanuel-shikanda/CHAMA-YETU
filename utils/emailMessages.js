@@ -189,8 +189,81 @@ function supportRequestEmailTemplate(name, phone, chamaName, category, message, 
 }
 
 
+function chamaCreatedEmailTemplate(name, chamaName, createdAt) {
+  const brand = 'CHAMA-YETU';
+  const green = '#00a859';
+  const dark = '#0f172a';
+  const bg = '#f5f4fd';
+  const imageUrl = `https://i.ibb.co/NqFvb0x/nattanan23-money-2724241-1920.jpg`;
+  const logoUrl = `https://i.ibb.co/RG5YNJvH/icons8-teamwork-100.png`;
 
-module.exports={welcomeEmailTemplate,resetEmailTemplate,supportRequestEmailTemplate};
+  return `
+  <div style="background:#e9e8f5;padding:16px 8px;font-family:Inter,Arial,Helvetica,sans-serif;">
+    <div style="max-width:680px;margin:0 auto;border-radius:16px;overflow:hidden;background:${bg};font-size:0;line-height:0;text-align:center;">
+
+      <!-- LEFT: photo panel -->
+      <div style="display:inline-block;width:100%;max-width:280px;min-height:360px;vertical-align:top;box-sizing:border-box;background-color:#1e3a34;background-image:linear-gradient(rgba(10,30,25,0.65),rgba(10,30,25,0.65)),url('${imageUrl}');background-size:cover;background-position:center;">
+        <div style="padding:28px;font-size:14px;line-height:1.5;text-align:left;">
+          <span style="display:inline-block;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:12px;padding:10px 16px;color:#ffffff;font-size:15px;font-weight:bold;letter-spacing:0.5px;">
+            <img src="${logoUrl}" height="28" alt="" style="height:28px;width:auto;vertical-align:middle;border:0;margin-right:8px;">
+            <span style="vertical-align:middle;">${brand}</span>
+          </span>
+          <div style="height:110px;font-size:1px;line-height:1px;">&nbsp;</div>
+          <div style="color:#ffffff;font-size:28px;font-weight:bold;line-height:1.2;text-shadow:0 1px 4px rgba(0,0,0,0.6);">
+            Your chama is ready!
+          </div>
+          <div style="color:#ffffff;font-size:14px;line-height:1.6;padding-top:10px;text-shadow:0 1px 4px rgba(0,0,0,0.6);">
+            Congratulations. Start inviting members and manage your group’s rotations and ledger with ease.
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: content -->
+      <div style="display:inline-block;width:100%;max-width:400px;vertical-align:top;box-sizing:border-box;background:${bg};">
+        <div style="padding:32px 24px;font-size:14px;line-height:1.5;text-align:left;">
+          <div style="font-size:28px;font-weight:bold;color:${dark};">Chama Created</div>
+
+          <div style="font-size:15px;line-height:1.7;color:${dark};padding-top:16px;">
+            Hi <b>${name || 'there'}</b>,<br><br>
+            Great news! Your chama <b style="color:${green};">${chamaName || 'your group'}</b> has been created successfully. You are now the chairman of this chama and can start inviting members and managing your group.
+          </div>
+
+          <div style="font-size:14px;font-weight:bold;color:${dark};padding:24px 0 8px;">Chama details</div>
+          <div style="display:block;background:#ffffff;border:1px solid #e5e7eb;border-radius:10px;padding:14px;font-size:14px;line-height:1.8;color:${dark};word-break:break-word;overflow-wrap:anywhere;">
+            <b>Chama name:</b> ${chamaName || 'N/A'}<br>
+            <b>Chairman:</b> ${name || 'N/A'}<br>
+           <b>Created:</b> ${
+    createdAt
+        ? new Date(createdAt).toLocaleString('en-KE', {
+            day: '2-digit',
+            month: 'long',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: true
+        })
+        : new Date().toLocaleString('en-KE')
+}
+          </div>
+
+          <div style="padding-top:20px;font-size:13px;line-height:1.6;color:#4b5563;">
+            Need help getting started? Just reach out to our support team.<br>
+            If you didn’t create this chama, please contact us right away.
+          </div>
+
+          <div style="padding-top:32px;font-size:12px;color:#6b7280;text-align:center;">
+            Terms &nbsp;&nbsp; Privacy &nbsp;&nbsp; Cookies &nbsp;&nbsp; © Chama-Yetu
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>`;
+}
+
+
+
+module.exports={welcomeEmailTemplate,resetEmailTemplate,supportRequestEmailTemplate,chamaCreatedEmailTemplate};
 
 
 

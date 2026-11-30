@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+        <!-- Header -->
+    <header class="header">
+      <label for="menu-toggle" class="menu-button"><img src="/assets/images/icons8-menu-100 (2).png" alt="Open menu"></label>
+
+      <!-- ===== LIVE CLOCK (new) ===== -->
+      <div class="clock" role="timer" aria-label="Current time">
+        <span class="clock-time" id="clock-time">--:--:--</span>
+        <span class="clock-date" id="clock-date">Loading date...</span>
+      </div>
+      <!-- ===== END LIVE CLOCK ===== -->
+
+      <div class="bell">
+        <img src="/assets/images/icons8-notification-100 (1).png" alt="Notifications">
+        <span class="bell-dot"></span>
+      </div>
+
+      <!-- ===== PROFILE DROPDOWN (new) ===== -->
+      <details class="profile-menu">
+        <summary class="user" aria-label="Open profile menu">
+          <img class="user-avatar"
+               src="<%= user.profilePicture || '/assets/images/icons8-avatar-100.png' %>"
+               alt="<%= user.fullname %>">
+          <div>
+            <p class="user-name"><%= user.fullname %></p>
+
+            <% if(String(chama.chairman) === String(user.id)) { %>
+              <p class="user-role">Chairman</p>
+            <% } else { %>
+              <p class="user-role">member</p>
+            <% } %>
+          </div>
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmI3MjgwIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTUgOWw3IDcgNy03Ii8+PC9zdmc+" alt="Open profile menu">
+        </summary>
+
+        <nav class="profile-panel" aria-label="Profile menu">
+          <div class="pm-head">
+            <img class="pm-avatar"
+                 src="<%= user.profilePicture || '/assets/images/icons8-avatar-100.png' %>"
+                 alt="<%= user.fullname %>">
+            <div class="pm-id">
+              <p class="pm-name"><%= user.fullname %></p>
+              <p class="pm-role"><%= String(chama.chairman) === String(user.id) ? 'Chairman' : 'Member' %></p>
+              <p class="pm-status"><span class="pm-dot"></span>Account active</p>
+            </div>
+          </div>
+
+          <ul class="pm-list">
+            <li><a class="pm-item" href="/profile">
+              <img src="/assets/images/icons8-avatar-100.png" alt="My profile icon"><span>My Profile</span></a></li>
+            <li><a class="pm-item" href="/account-settings">
+              <img src="/assets/images/icons8-settings-100 (1).png" alt="Account settings icon"><span>Account Settings</span></a></li>
+            <li><a class="pm-item" href="/security">
+              <img src="/assets/images/icons8-secure-100.png" alt="Security icon"><span>Security</span></a></li>
+            <li><a class="pm-item" href="/notifications">
+              <img src="/assets/images/icons8-notification-100 (1).png" alt="Notifications icon"><span>Notifications</span></a></li>
+            <li><a class="pm-item" href="/support">
+              <img src="/assets/images/icons8-support-100.png" alt="Help and support icon"><span>Help &amp; Support</span></a></li>
+          </ul>
+
+          <div class="pm-sep"></div>
+
+          <a class="pm-item pm-logout" href="#logout-confirm">
+            <img src="/assets/images/icons8-logout-100.png" alt="Logout icon"><span>Logout</span></a>
+        </nav>
+      </details>
+      <!-- ===== END PROFILE DROPDOWN ===== -->
+
+    </header>
+
+    <!-- ===== CLOCK SCRIPT (new) ===== -->
+    <script>
+      function updateClock() {
+        var now = new Date();
+
+        // Time, e.g. 02:45:09 PM
+        document.getElementById('clock-time').textContent =
+          now.toLocaleTimeString('en-KE', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+        // Date, e.g. Sunday, 29 Nov 2026
+        document.getElementById('clock-date').textContent =
+          now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' });
+      }
+
+      updateClock();                    // show immediately
+      setInterval(updateClock, 1000);   // then refresh every second
+    </script>
+    <!-- ===== END CLOCK SCRIPT ===== -->
+</body>
+</html>

@@ -2,10 +2,45 @@
    CHAMA-YETU DASHBOARD STYLES
    1. Variables  2. Base  3. Sidebar  4. Header  5. Profile card
    6. Statistic cards  7. Progress ring  8. Cards & tables
-   9. Pills  10. Responsive
+   9. Pills  10. Responsive  11. Profile dropdown  12. Logout modal
    ========================================================== */
 
 /* ---------- 1. VARIABLES (change colors here) ---------- */
+
+/* ===== Live clock ===== */
+.header .clock{
+  margin-left:auto;           /* pushes the clock, bell and profile to the right */
+  margin-right:18px;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  line-height:1.2;
+  padding:6px 14px;
+  background:#f3f5f9;
+  border:1px solid #eef0f4;
+  border-radius:12px;
+  white-space:nowrap;
+}
+.header .clock + .bell{margin-left:0}   /* avoids a double auto-margin if your bell already has one */
+.header .clock-time{
+  font-size:15px;
+  font-weight:700;
+  color:#0f172a;
+  letter-spacing:.02em;
+  font-variant-numeric:tabular-nums;  /* stops the digits from jittering each second */
+}
+.header .clock-date{
+  font-size:11px;
+  font-weight:500;
+  color:#64748b;
+}
+
+/* On small screens, keep only the time */
+@media (max-width:640px){
+  .header .clock{padding:4px 10px;margin-right:10px}
+  .header .clock-date{display:none}
+  .header .clock-time{font-size:13px}
+}
 :root {
   --green: #16a34a;
   --green-dark: #138a3e;
@@ -81,11 +116,31 @@ html, body { height: 100%; overflow-x: hidden; }
   display: flex; align-items: center; gap: 11.2px;
   padding: 15px 18px; border-radius: 14px;
   font-size: 18px; font-weight: 500;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background .2s ease, color .2s ease;
 }
 .nav-link img { width: 24px; height: 24px; }
 .nav-link span { flex: 1; }
 .nav-link .nav-arrow { width: 14px; height: 14px; flex: none; }
-.nav-link.active { background: var(--white); color: var(--green); }
+
+/* HOVER + CLICKED: every nav item behaves the same.
+   :hover  = mouse is over it
+   :focus  = it was clicked (stays highlighted until you click elsewhere)
+   :active = while the mouse button is held down
+   The old .nav-link.active rule is removed, so the "active" class on Dashboard does nothing.
+   Change #bfe6cf to #ffffff here if you want a pure white background. */
+.nav-link:hover,
+.nav-link:focus,
+.nav-link:active {
+  background: #bfe6cf;
+  color: var(--green-dark);
+  font-weight: 600;
+}
+/* multiply makes white icon backgrounds blend into the tint */
+.nav-link:hover img,
+.nav-link:focus img,
+.nav-link:active img { mix-blend-mode: multiply; }
 
 .sidebar-footer {
   margin-top: auto;
@@ -99,7 +154,9 @@ html, body { height: 100%; overflow-x: hidden; }
 .header {
   display: flex; justify-content: flex-end; align-items: center;
   gap: 25.2px; height: 72.8px; padding: 0 8.4px;
+  position: relative; z-index: 5;   /* keeps the dropdown above the cards */
 }
+.bell, .profile-menu { flex-shrink: 0; }
 .language { display: flex; align-items: center; gap: 5.6px; font-size: 14px; color: var(--muted); }
 .language img, .user img:last-child { width: 14px; height: 14px; }
 .bell { position: relative; }
@@ -131,12 +188,30 @@ html, body { height: 100%; overflow-x: hidden; }
 .profile-location { top: 14px; left: 14px; font-size: 11.2px; }
 .profile-tag { background: var(--green); font-size: 11.2px; font-weight: 600; padding: 4.2px 11.2px; border-radius: 8.4px; }
 .profile-tag-top { top: 14px; right: 14px; }
-.profile-info { left: 14px; right: 14px; bottom: 14px; z-index: 1; }
+
+/* Glassmorphism panel behind the text on the big image (text colours unchanged) */
+.profile-info {
+  left: 12px; right: 12px; bottom: 12px; z-index: 1;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,0) 55%),
+    rgba(8, 40, 22, .42);                       /* tint + semi-opaque fallback */
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  backdrop-filter: blur(14px) saturate(130%);
+  border: 1px solid rgba(255,255,255,.28);
+  box-shadow: 0 8px 24px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.22);
+  text-shadow: 0 1px 2px rgba(0,0,0,.35);       /* makes the same white text crisper */
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .profile-info { background: rgba(8, 40, 22, .70); }
+}
 .profile-info h2 { font-size: clamp(14px, 1.2vw, 17px); font-weight: 700; }
 .profile-info p { font-size: clamp(10px, 0.8vw, 11px); }
+.profile-info h2, .profile-info p { padding-right: 100px; }   /* keeps text clear of the join code and "Paid" label */
 .profile-draw { margin-top: 2.8px; opacity: 0.8; }
-.profile-round { position: absolute; right: 0; top: 5.6px; }
-.profile-paid { position: absolute; right: 0; bottom: 0; font-size: 11.2px; }
+.profile-round { position: absolute; right: 14px; top: 12px; text-shadow: none; }
+.profile-paid { position: absolute; right: 14px; bottom: 12px; font-size: 11.2px; }
 
 /* ---------- 6. STATISTIC CARDS ---------- */
 .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
@@ -174,8 +249,8 @@ html, body { height: 100%; overflow-x: hidden; }
 .card-sub { font-size: 12px; color: var(--muted); margin-top: 2.8px; }
 
 .overview-top, .transactions-top { display: flex; justify-content: space-between; gap: 16.8px; align-items: flex-start; flex-wrap: wrap; }
-.overview-chips { display: flex; flex-wrap: wrap; gap: 8.4px; flex: 1; }
-.chip { font-size: 11px; padding: 5.6px 11.2px; border-radius: 14px; }
+.overview-chips { display: flex; flex-wrap: wrap; gap: 8.4px; flex: 1 1 320px; min-width: 0; }
+.chip { font-size: 11px; padding: 5.6px 11.2px; border-radius: 14px; line-height: 1.4; }
 .chip-green { background: var(--green-light); color: var(--green-dark); }
 
 .status-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 11.2px; margin: 19.6px 0 14px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
@@ -221,10 +296,13 @@ html, body { height: 100%; overflow-x: hidden; }
   .app { height: auto; min-height: 100vh; overflow: visible; }
   .main { height: auto; overflow: visible; padding-right: 0; }
 
-  /* Menu button sits at the left of the header */
-  .menu-button { display: flex; margin-right: auto; cursor: pointer; padding: 8px; }
+  /* Header starts from the left so overflow can never hide the menu button */
+  .header { justify-content: flex-start; gap: 16px; }
 
-  /* Sidebar slides in over the page, looking just like the PC version */
+  /* Menu button sits at the left of the header */
+  .menu-button { display: flex; flex-shrink: 0; margin-right: auto; cursor: pointer; padding: 8px; }
+
+  /* Sidebar slides in over the page */
   .sidebar {
     position: fixed;
     top: 12px;
@@ -234,7 +312,23 @@ html, body { height: 100%; overflow-x: hidden; }
     width: min(var(--sidebar-width), 85vw);
     transform: translateX(-120%);
     transition: transform 0.25s ease;
+
+    /* Glassmorphism sidebar. Green tint is kept fairly strong so white text stays readable */
+    background:
+      linear-gradient(160deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,0) 40%),
+      rgba(17, 120, 55, .80);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, .30);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255, 255, 255, .25);
   }
+  /* Fallback for browsers without backdrop-filter: more solid so text stays clear */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .sidebar { background: rgba(17, 120, 55, .96); }
+  }
+  .sidebar .brand-name, .sidebar .nav-link, .sidebar-heading { text-shadow: 0 1px 2px rgba(0, 0, 0, .18); }
+  .sidebar .nav-link:hover, .sidebar .nav-link:focus, .sidebar .nav-link:active { text-shadow: none; }
+
   .menu-toggle:checked ~ .app .sidebar { transform: translateX(0); }
 
   /* Close button inside the sidebar */
@@ -248,6 +342,11 @@ html, body { height: 100%; overflow-x: hidden; }
     background: rgba(0, 0, 0, 0.4);
     z-index: 10;
   }
+
+  /* Cycle Overview + Transactions headers: stack neatly */
+  .overview-top, .transactions-top { flex-direction: column; align-items: stretch; gap: 12px; }
+  .overview-chips { flex: none; width: 100%; }
+  .status-bar { row-gap: 8px; }
 }
 
 /* Mobile: stats go two per row */
@@ -255,4 +354,105 @@ html, body { height: 100%; overflow-x: hidden; }
   .app { padding: 11.2px; }
   .stats-grid { grid-template-columns: repeat(2, 1fr); }
   .status-hint { margin-left: 0; }
+
+  /* Compact header: avatar + arrow only, so everything always fits */
+  .header { gap: 12px; padding: 0 4px; }
+  .user { padding: 6px 10px; gap: 8px; }
+  .user > div { display: none; }   /* name and role are shown inside the dropdown instead */
+
+  /* Chips become full-width rows on phones, so text is ordered and readable */
+  .overview-chips { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .chip { display: block; width: 100%; font-size: 11.5px; border-radius: 12px; }
+  .status-label { width: 100%; }   /* "CONTRIBUTION STATUS:" gets its own line above the pills */
+  .status-hint { width: 100%; }    /* hint text sits on its own line below the pills */
 }
+
+/* ---------- 11. PROFILE DROPDOWN (glassmorphism) ---------- */
+.profile-menu { position: relative; }
+.profile-menu > summary { list-style: none; cursor: pointer; position: relative; z-index: 1; }
+.profile-menu > summary::-webkit-details-marker { display: none; }
+.profile-menu > summary:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.profile-menu > summary img:last-child { transition: transform .2s ease; }
+.profile-menu[open] > summary img:last-child { transform: rotate(180deg); }
+
+/* Invisible click-outside layer.
+   position:absolute (inside the scrolling area) so scrolling still works while the dropdown is open. */
+.profile-menu[open] > summary::before {
+  content: ""; position: absolute; z-index: 0; cursor: default;
+  top: -40px; right: -12px;
+  width: 100vw; height: 100vh;
+}
+
+.profile-panel {
+  position: absolute; top: calc(100% + 10px); right: 0; z-index: 2;
+  width: min(300px, calc(100vw - 48px));
+  padding: 10px;
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(22,163,74,.14), transparent 55%),
+    rgba(255,255,255,.80);                      /* tint + semi-opaque fallback */
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,.55);
+  box-shadow: 0 12px 32px rgba(15,47,28,.18), 0 2px 6px rgba(0,0,0,.06);
+  animation: pm-in .18s ease-out;
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .profile-panel { background: rgba(255,255,255,.96); }
+}
+@keyframes pm-in {
+  from { opacity: 0; transform: translateY(-6px) scale(.98); }
+  to   { opacity: 1; transform: none; }
+}
+/* little pointer connecting the panel to the avatar */
+.profile-panel::before {
+  content: ""; position: absolute; top: -6px; right: 28px;
+  width: 12px; height: 12px; transform: rotate(45deg);
+  background: rgba(255,255,255,.85);
+  border-left: 1px solid rgba(255,255,255,.55);
+  border-top: 1px solid rgba(255,255,255,.55);
+}
+
+.pm-head { display: flex; align-items: center; gap: 12px; padding: 10px 10px 12px; }
+.pm-avatar { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 2px solid var(--green-light); }
+.pm-name { font-size: 14px; font-weight: 600; color: var(--text); }
+.pm-role { font-size: 12px; color: var(--green-dark); font-weight: 500; }
+.pm-status { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); margin-top: 2px; }
+.pm-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px rgba(22,163,74,.18); }
+
+.pm-list { list-style: none; border-top: 1px solid rgba(31,41,55,.08); padding-top: 6px; }
+.pm-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 12px; border-radius: 12px;
+  font-size: 13.5px; font-weight: 500; color: var(--text);
+  transition: background .15s ease, color .15s ease;
+}
+.pm-item img { width: 20px; height: 20px; flex: none; object-fit: contain; }
+.pm-item:hover { background: rgba(22,163,74,.10); color: var(--green-dark); }
+.pm-item:focus-visible { outline: 2px solid var(--green); outline-offset: -2px; background: rgba(22,163,74,.10); }
+
+.pm-sep { height: 1px; background: rgba(31,41,55,.10); margin: 6px 4px; }
+.pm-logout { color: var(--red); }
+.pm-logout:hover, .pm-logout:focus-visible { background: rgba(220,38,38,.09); color: var(--red); outline-color: var(--red); }
+
+/* ---------- 12. LOGOUT CONFIRMATION (CSS-only via :target) ---------- */
+.logout-modal { display: none; position: fixed; inset: 0; z-index: 50; place-items: center; padding: 16px; }
+.logout-modal:target { display: grid; }
+.logout-backdrop { position: absolute; inset: 0; background: rgba(15,23,42,.45); }
+.logout-box {
+  position: relative; width: min(340px, 100%); text-align: center;
+  background: var(--white); border-radius: 20px; padding: 24px 22px 20px;
+  box-shadow: 0 16px 40px rgba(0,0,0,.22); animation: pm-in .18s ease-out;
+}
+.logout-box-icon { width: 36px; height: 36px; margin: 0 auto 10px; object-fit: contain; }
+.logout-box h3 { font-size: 17px; margin-bottom: 6px; }
+.logout-box p { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+.logout-actions { display: flex; gap: 10px; }
+.logout-actions > *, .logout-actions form { flex: 1; }
+.btn-cancel, .btn-confirm {
+  display: block; width: 100%; padding: 10px 12px; border-radius: 12px;
+  font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; text-align: center;
+}
+.btn-cancel { background: #f0f1f3; color: var(--text); }
+.btn-confirm { background: var(--red); color: var(--white); border: 0; }
+.btn-cancel:focus-visible, .btn-confirm:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }

@@ -1,0 +1,23 @@
+let Routes = require('express');
+
+let chama = Routes();
+
+let chamacontroller = require('../CHAMA-CONTROLLER/chamaController');
+
+let {routerProtection,checkUser} = require('../middleware/routerprotection');
+
+
+chama.get('/manager/:id',routerProtection,checkUser,chamacontroller.chama_get);
+
+
+
+
+module.exports=chama;
+
+
+
+
+
+
+
+

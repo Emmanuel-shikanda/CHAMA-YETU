@@ -6,6 +6,10 @@ let {routerProtection,checkUser} = require('./middleware/routerprotection');
 
 let maincontroller= require('./CHAMA-CONTROLLER/maincontroller');
 
+let currentChama=require('./middleware/currentChama');
+
+let members = require('./CHAMA-ROUTES/member');
+
 
 require('dns').setServers(['8.8.8.8', '8.8.4.4']);
 
@@ -41,9 +45,7 @@ console.log(`mongodb connection failed :${err.message}`)
 })
 
 
-
 //autentication-module
-
 
 let auth = require('./Authentication/user');
 
@@ -52,6 +54,8 @@ let support=require('./Support/supportRoute');
 const chairMan = require('./CHAMA-ROUTES/chairmanRoutes');
 
 const dashboardrouter= require('./CHAMA-ROUTES/dashboardroute');
+
+const chamaroute = require('./CHAMA-ROUTES/chamaroute')
 
 //view-engines
 
@@ -73,13 +77,19 @@ app.use(cookieParser())
 
 app.use(checkUser)
 
+app.use(currentChama)
+
 app.use(auth);
 
 app.use(support);
 
 app.use(chairMan);
 
-app.use(dashboardrouter)
+app.use(dashboardrouter);
+
+app.use(chamaroute);
+
+app.use(members)
 
 maincontroller(app);
 

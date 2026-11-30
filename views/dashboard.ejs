@@ -77,26 +77,40 @@
     <!-- Three cards in one row -->
     <section class="dash-cards">
 
+      <% chamas.forEach(function(chama) { %>
+        <article class="dash-card">
+          <div class="dash-badges">
+            <span class="dash-badge"><%= chama.chamaName.substring(0, 2).toUpperCase() %></span>
+
+
+            <% if(String(chama.chairman) === String(user.id)) { %>
+              <span class="dash-badge dash-badge-pill">Chairman</span>
+            <% } else { %>
+              <span class="dash-badge dash-badge-pill">Member</span>
+            <% } %>
+
+          </div>
+
+          <h2><%= chama.chamaName %></h2>
+          <p class="dash-card-text"><%= chama.description %></p>
+
+          <div class="dash-pot">
+            <span>Pot Balance</span>
+            <strong>KES 0.00</strong>
+          </div>
+
+          <div class="dash-card-bottom">
+            <span>
+              <%= chama.type %>
+              <%=chama.frequency %>
+              <%=chama.status %>
+            </span>
+            <a href="/manager/<%= chama.id %>" class="dash-round-btn" aria-label="Open chama">↗</a>
+          </div>
+        </article>
+      <% }); %>
       <!-- Card 1: existing chama group -->
-      <article class="dash-card">
-        <div class="dash-badges">
-          <span class="dash-badge">HW</span>
-          <span class="dash-badge dash-badge-pill">Treasurer</span>
-        </div>
-
-        <h2>Harambee Women Club</h2>
-        <p class="dash-card-text">Manage records and rotation cycles for this group.</p>
-
-        <div class="dash-pot">
-          <span>Pot Balance</span>
-          <strong>KES 150,000</strong>
-        </div>
-
-        <div class="dash-card-bottom">
-          <span>Savings · Welfare · Investment · Rotation</span>
-          <a href="#" class="dash-round-btn" aria-label="Open chama">↗</a>
-        </div>
-      </article>
+    
 
       <!-- Card 2: create a chama (CHANGED: opens the Create modal) -->
       <a href="#create-chama" class="dash-card dash-card-action">
@@ -140,20 +154,21 @@
 
       <form class="dash-form" action="/dashboard" method="POST" id="create-chama-form">
 
+       <% if (typeof error !== 'undefined' ) { %>
+  <div class="error-message"><%= error %></div>
+         <% } %>
+
+
         <div class="dash-field">
           <label for="cc-name" id="cc-name-label">Chama name</label>
-          <input type="text" id="cc-name" name="name" placeholder="e.g. Harambee Women Club" maxlength="60" required>
+          <input type="text" id="cc-name" name="chamaName" placeholder="e.g. Harambee Women Club" maxlength="60" required>
         </div>
 
         <div class="dash-field">
           <label for="cc-type" id="cc-type-label">Chama type</label>
           <select id="cc-type" name="type" required>
             <option value="" selected disabled>Select a type</option>
-            <option value="rotation">Merry-go-round (rotation)</option>
-            <option value="savings">Savings</option>
-            <option value="welfare">Welfare</option>
-            <option value="investment">Investment</option>
-            <option value="mixed">Mixed</option>
+            <option value="merry-go-round">Merry-go-round (rotation)</option>
           </select>
         </div>
 
@@ -161,7 +176,7 @@
 
           <div class="dash-field">
             <label for="cc-amount" id="amount-label">Contribution amount (KES)</label>
-            <input type="number" id="cc-amount" name="contribution_amount" placeholder="e.g. 2000" min="1" step="1" inputmode="numeric"  id="amount-input" required>
+            <input type="number" id="cc-amount" name="contributionAmount" placeholder="e.g. 2000" min="1" step="1" inputmode="numeric"  id="amount-input" required>
           </div>
 
           <div class="dash-field">
@@ -183,17 +198,18 @@
         <div class="dash-field-row">
           <div class="dash-field">
             <label for="cc-members" id="slotsLabel">Number of slots</label>
-            <input type="number" id="cc-members" name="max_slots" placeholder="e.g. 12" min="3" step="1" inputmode="numeric" required>
+            <input type="number" id="cc-members" name="maxMembers" placeholder="e.g. 12" min="3" step="1" inputmode="numeric" required>
           </div>
+
           <div class="dash-field">
             <label for="cc-start">Start date</label>
-            <input type="date" id="cc-start" name="start_date" required>
+            <input type="date" id="cc-start" name="startDate" required>
           </div>
         </div>
 
         <div class="dash-field">
           <label for="cc-max-slots" >Max slots per member</label>
-          <select id="cc-max-slots" name="max_slots_per_member" required>
+          <select id="cc-max-slots" name="maxSlotsPerMember" required>
             <option value="1" selected>1 (one turn each)</option>
             <option value="2">2</option>
             <option value="3">3</option>
@@ -205,21 +221,14 @@
 
         <div class="dash-field">
           <label for="cc-order">Payout order</label>
-          <select id="cc-order" name="payout_order" required>
+          <select id="cc-order" name="payoutOrder" required>
             <option value="" selected disabled>Select how members are paid</option>
-            <option value="fixed">Fixed order (set by the group)</option>
-            <option value="random">Random draw</option>
-            <option value="joining">Order of joining</option>
+            <option value="fixed">Fixed order</option>
+            <option value="random">Random </option>
+            <option value="joining-order">Joining order</option>
           </select>
         </div>
 
-        
-
-        <div class="dash-field">
-          <label for="cc-code" id="invite-Label">Invitation code</label>
-          <input type="text" id="cc-code" name="invite_code" class="dash-code-input" placeholder="e.g. HWC-2026" minlength="4" maxlength="16" pattern="[A-Za-z0-9\-]{4,16}" title="4 to 16 letters, numbers or hyphens" autocomplete="off" autocapitalize="characters" required>
-          <span class="dash-hint">You choose this code. Members enter it with "Join with code" to join your chama. Use 4 to 16 letters, numbers or hyphens.</span>
-        </div>
 
         <div class="dash-field">
           <label for="cc-desc" id="msgLabel">Description <span class="dash-optional">(optional)</span></label>
@@ -249,7 +258,7 @@
         <p>Enter the code you received from a chama official.</p>
       </header>
 
-      <form class="dash-form" action="dashboard" method="POST">
+      <form class="dash-form" action="/dashboard" method="POST">
 
         <div class="dash-field">
           <label for="jc-code">Invitation code</label>

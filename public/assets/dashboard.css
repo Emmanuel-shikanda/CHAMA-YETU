@@ -9,6 +9,17 @@
 
 /* ---------- 1. PAGE ---------- */
 /* Thin purple border around the whole page, light lavender background */
+
+.error-message {
+  color: red;
+  font-size: 12px;
+  margin-bottom: 10px;
+  background-color: #f8d7da;
+  padding: 10px;
+  border: 1px solid #f5c6cb;
+}
+
+
 .dash-body {
   display: flex;
   flex-direction: column;
