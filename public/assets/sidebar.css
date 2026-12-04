@@ -1,0 +1,159 @@
+/* ==========================================================
+   CHAMA-YETU SIDEBAR (shared by every page)
+   Opened and closed by sidebar.js, which adds the word
+   "sidebar-open" to the <body>. No checkbox is needed.
+   ========================================================== */
+
+/* ---------- Variables (same values as before) ---------- */
+:root {
+  --green: #16a34a;
+  --green-dark: #138a3e;
+  --white: #ffffff;
+  --sidebar-width: 310px;
+}
+
+/* ---------- Hidden on desktop: hamburger, close button, overlay ---------- */
+.menu-button, .menu-close, .menu-overlay { display: none; }
+.menu-button img, .menu-close img { width: 28px; height: 28px; }
+
+/* Make the <button> elements look plain (no default button box) */
+.menu-button, .menu-close {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- Desktop sidebar ---------- */
+.sidebar {
+  width: var(--sidebar-width);
+  flex-shrink: 0;
+  background: var(--green);
+  color: var(--white);
+  border-radius: 30.8px;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;   /* only the navigation list inside scrolls */
+  z-index: 20;
+}
+.sidebar-brand { display: flex; align-items: center; gap: 11.2px; margin-bottom: 28px; }
+.brand-logo { width: 48px; height: 48px; }
+.brand-name { font-size: 25px; font-weight: 700; line-height: 1.1; }
+.brand-sub { font-size: 11.5px; letter-spacing: 0.7px; }
+.sidebar-heading { font-size: 14.5px; letter-spacing: 0.8px; margin: 0 5.6px 8.4px; opacity: 0.85; }
+
+/* The brand, heading and footer stay in place; only the nav list scrolls */
+.sidebar-brand, .sidebar-heading, .sidebar-footer { flex-shrink: 0; }
+.sidebar-nav {
+  display: flex; flex-direction: column; gap: 8px;
+  flex: 1; min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;          /* Firefox */
+  -ms-overflow-style: none;       /* old Edge */
+}
+.sidebar-nav::-webkit-scrollbar { display: none; }   /* Chrome, Edge, Safari */
+
+.nav-link {
+  flex-shrink: 0;
+  display: flex; align-items: center; gap: 11.2px;
+  padding: 15px 18px; border-radius: 14px;
+  font-size: 18px; font-weight: 500;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background .2s ease, color .2s ease;
+}
+.nav-link img { width: 26px; height: 26px; }
+#side-profile img { width: 28px; height: 28px; border-radius: 50%; object-fit:cover;  }
+.nav-link span { flex: 1; }
+.nav-link .nav-arrow { width: 14px; height: 14px; flex: none; }
+
+/* Hover, clicked (focus) and pressed (active) look the same for every item */
+.nav-link:hover,
+.nav-link:focus,
+.nav-link:active {
+  background: #bfe6cf;
+  color: var(--green-dark);
+  font-weight: 600;
+}
+.nav-link:hover img,
+.nav-link:focus img,
+.nav-link:active img { mix-blend-mode: multiply; }
+
+.sidebar-footer {
+  margin-top: auto;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 14.5px;
+  padding-top: 20px;
+}
+.footer-badge { background: #0f2f1c; padding: 2.8px 11.2px; border-radius: 8.4px; font-size: 13px; }
+
+/* ==========================================================
+   TABLET AND MOBILE (1024px and below)
+   The sidebar waits off-screen until body has "sidebar-open"
+   ========================================================== */
+@media (max-width: 1024px) {
+
+  /* Hamburger button in the navbar */
+  .menu-button { display: flex; flex-shrink: 0; margin-right: auto; padding: 8px; }
+
+  /* CLOSED: sidebar is off-screen to the left */
+  .sidebar {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    height: calc(100vh - 24px);
+    height: calc(100dvh - 24px);
+    width: min(var(--sidebar-width), 85vw);
+    transform: translateX(-120%);
+    visibility: hidden;
+    transition: transform 0.25s ease, visibility 0s linear 0.25s;
+    z-index: 30;
+
+    /* Glassmorphism sidebar. Green tint is kept fairly strong so white text stays readable */
+    background:
+      linear-gradient(160deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,0) 40%),
+      rgba(17, 120, 55, .80);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, .30);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255, 255, 255, .25);
+  }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .sidebar { background: rgba(17, 120, 55, .96); }
+  }
+  .sidebar .brand-name, .sidebar .nav-link, .sidebar-heading { text-shadow: 0 1px 2px rgba(0, 0, 0, .18); }
+  .sidebar .nav-link:hover, .sidebar .nav-link:focus, .sidebar .nav-link:active { text-shadow: none; }
+
+  /* OPEN: sidebar slides onto the screen */
+  body.sidebar-open .sidebar {
+    transform: translateX(0);
+    visibility: visible;
+    transition: transform 0.25s ease, visibility 0s;
+  }
+
+  /* X button inside the sidebar */
+  .menu-close { display: block; align-self: flex-end; margin-bottom: 8px; }
+
+  /* Dark area behind the sidebar (only while open) */
+  body.sidebar-open .menu-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 10;
+    cursor: pointer;
+  }
+
+  /* Stop the page behind from scrolling while the menu is open */
+  body.sidebar-open { overflow: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar, .nav-link { transition: none !important; }
+}

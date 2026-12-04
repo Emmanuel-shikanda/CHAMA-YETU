@@ -1,0 +1,59 @@
+.chama-alert {
+    display: none;
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 99999;
+
+    min-width: 300px;
+    max-width: 400px;
+    padding: 15px 22px;
+    border-radius: 15px;
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.chama-alert.success {
+    background: rgba(34, 197, 94, 0.575);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.34);
+}
+
+.chama-alert.error {
+    background: rgba(239, 68, 68, 0.598);
+    color: #ffffff;
+}
+
+.chama-alert.warning {
+    background: rgba(245, 158, 11, 0.95);
+    color: #ffffff;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Choose Your Portal | CHAMA-YETU</title>
+
+  <!-- Remove this font link if your project already loads Plus Jakarta Sans and Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+
+  <!-- Adjust the path to match your public/static folder -->
+  <link rel="stylesheet" href="/assets/portalSwitcher.css">
+</head>
+<body class="portal-page">
+  <main class="portal-wrap">
+
+    <!-- TODO: set to your existing "My Chamas" route -->
+    <a class="portal-back" href="/dashboard">
+      <img src="/assets/images/icons8-backdoor-100.png" alt="" class="portal-back__icon">
+      <span>Back to My Chamas</span>
+    </a>
+
+    <header class="portal-header">
+      <p class="portal-eyebrow"><%= chama.chamaName%></p>
+      <h1 class="portal-title">Choose Your Portal</h1>
+      <p class="portal-subtitle">
+        You hold both leadership governance and personal member rights in <%= chama.chamaName %> group.<br>
+        Select which dedicated workspace you would like to <span class="portal-subtitle__accent">open</span>.
+      </p>
+    </header>
+
+    <section class="portal-cards">
+
+      <article class="portal-card">
+        <div class="portal-card__icon">
+          <img src="/assets/images/icons8-manager-100.png" alt="Chairman portal icon">
+        </div>
+        <h2 class="portal-card__title">Chairman Portal</h2>
+        <p class="portal-card__text">Manage your Chama, members, contributions, rounds, and payouts.</p>
+        <!-- TODO: set to your existing Chairman dashboard route for the selected Chama -->
+        <a class="portal-btn portal-btn--primary" href="/manager/<%= chama.id %>">
+          <span>Enter Chairman Portal</span>
+          <img src="/assets/images/icons8-enter-100.png" alt="" class="portal-btn__icon">
+        </a>
+      </article>
+
+      <article class="portal-card">
+        <div class="portal-card__icon">
+          <img src="/assets/images/icons8-member-100 (1).png" alt="Member portal icon">
+        </div>
+        <h2 class="portal-card__title">Member Portal</h2>
+        <p class="portal-card__text">View your personal contributions, payout position, and payment history.</p>
+        <!-- TODO: set to your existing Member dashboard route for the selected Chama -->
+        <a class="portal-btn portal-btn--secondary" href="<%= locals.memberDashboardUrl || '#' %>">
+          <span>Enter Member Portal</span>
+          <img src="/assets/images/icons8-enter-100 (1).png" alt="" class="portal-btn__icon">
+        </a>
+      </article>
+
+    </section>
+
+    <footer class="portal-footer">
+      <span>Connected Group Vault: <strong> 0</strong></span>
+      <span class="portal-footer__dot" aria-hidden="true"></span>
+      <span>Total Members: <strong><%= totalMembers %></strong></span>
+    </footer>
+
+  </main>
+</body>
+</html>

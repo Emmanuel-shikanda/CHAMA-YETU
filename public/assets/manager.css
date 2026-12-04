@@ -1,11 +1,9 @@
 /* ==========================================================
-   CHAMA-YETU DASHBOARD STYLES
-   1. Variables  2. Base  3. Sidebar  4. Header  5. Profile card
+   CHAMA-YETU DASHBOARD STYLES (sidebar rules live in sidebar.css)
+   0. Live clock  1. Variables  2. Base  4. Header  5. Profile card
    6. Statistic cards  7. Progress ring  8. Cards & tables
    9. Pills  10. Responsive  11. Profile dropdown  12. Logout modal
    ========================================================== */
-
-/* ---------- 1. VARIABLES (change colors here) ---------- */
 
 /* ===== Live clock ===== */
 .header .clock{
@@ -21,13 +19,13 @@
   border-radius:12px;
   white-space:nowrap;
 }
-.header .clock + .bell{margin-left:0}   /* avoids a double auto-margin if your bell already has one */
+.header .clock + .bell{margin-left:0}
 .header .clock-time{
   font-size:15px;
   font-weight:700;
   color:#0f172a;
   letter-spacing:.02em;
-  font-variant-numeric:tabular-nums;  /* stops the digits from jittering each second */
+  font-variant-numeric:tabular-nums;
 }
 .header .clock-date{
   font-size:11px;
@@ -41,6 +39,8 @@
   .header .clock-date{display:none}
   .header .clock-time{font-size:13px}
 }
+
+/* ---------- 1. VARIABLES (change colors here) ---------- */
 :root {
   --green: #16a34a;
   --green-dark: #138a3e;
@@ -61,7 +61,13 @@
 /* ---------- 2. BASE ---------- */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
+/* FIX 1: "overflow-x: hidden" on html/body made the body its own scroll area
+   (a second scrollbar). "clip" hides sideways overflow without doing that. */
+html { height: 100%; }
 body {
+  min-height: 100%;
+  overflow-x: hidden;   /* fallback for very old browsers */
+  overflow-x: clip;
   font-family: "Poppins", "Segoe UI", Arial, sans-serif;
   font-size: 16.8px;
   color: var(--text);
@@ -74,81 +80,8 @@ a { color: inherit; text-decoration: none; }
 /* Page layout: sidebar on the left, main content on the right */
 /* Desktop: the app is exactly one screen tall. The sidebar and the main area
    are two separate scroll areas, so the page itself never moves. */
-html, body { height: 100%; overflow-x: hidden; }
 .app { width: 100%; height: 100vh; height: 100dvh; display: flex; gap: 16px; padding: 12px; overflow: hidden; }
 .main { flex: 1; min-width: 0; height: 100%; overflow-y: auto; overflow-x: hidden; padding-right: 6px; }
-
-/* ---------- 3. SIDEBAR ---------- */
-.sidebar {
-  width: var(--sidebar-width);
-  flex-shrink: 0;
-  background: var(--green);
-  color: var(--white);
-  border-radius: 30.8px;
-  padding: 30px 20px;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  overflow: hidden;   /* only the navigation list inside scrolls (see .sidebar-nav) */
-  z-index: 20;
-}
-.sidebar-brand { display: flex; align-items: center; gap: 11.2px; margin-bottom: 28px; }
-.brand-logo { width: 48px; height: 48px; }
-.brand-name { font-size: 25px; font-weight: 700; line-height: 1.1; }
-.brand-sub { font-size: 11.5px; letter-spacing: 0.7px; }
-.sidebar-heading { font-size: 14.5px; letter-spacing: 0.8px; margin: 0 5.6px 8.4px; opacity: 0.85; }
-
-/* The brand, heading and footer stay in place; only this list scrolls */
-.sidebar-brand, .sidebar-heading, .sidebar-footer { flex-shrink: 0; }
-.sidebar-nav {
-  display: flex; flex-direction: column; gap: 8px;
-  flex: 1; min-height: 0;       /* min-height: 0 lets a flex child shrink and scroll */
-  overflow-y: auto;
-  overscroll-behavior: contain;
-
-  /* Hide the scrollbar but keep scrolling working (mouse wheel, touch, keyboard) */
-  scrollbar-width: none;          /* Firefox */
-  -ms-overflow-style: none;       /* old Edge */
-}
-.sidebar-nav::-webkit-scrollbar { display: none; }   /* Chrome, Edge, Safari */
-.nav-link { flex-shrink: 0; }   /* links keep their size instead of shrinking */
-.nav-link {
-  display: flex; align-items: center; gap: 11.2px;
-  padding: 15px 18px; border-radius: 14px;
-  font-size: 18px; font-weight: 500;
-  outline: none;
-  -webkit-tap-highlight-color: transparent;
-  transition: background .2s ease, color .2s ease;
-}
-.nav-link img { width: 24px; height: 24px; }
-.nav-link span { flex: 1; }
-.nav-link .nav-arrow { width: 14px; height: 14px; flex: none; }
-
-/* HOVER + CLICKED: every nav item behaves the same.
-   :hover  = mouse is over it
-   :focus  = it was clicked (stays highlighted until you click elsewhere)
-   :active = while the mouse button is held down
-   The old .nav-link.active rule is removed, so the "active" class on Dashboard does nothing.
-   Change #bfe6cf to #ffffff here if you want a pure white background. */
-.nav-link:hover,
-.nav-link:focus,
-.nav-link:active {
-  background: #bfe6cf;
-  color: var(--green-dark);
-  font-weight: 600;
-}
-/* multiply makes white icon backgrounds blend into the tint */
-.nav-link:hover img,
-.nav-link:focus img,
-.nav-link:active img { mix-blend-mode: multiply; }
-
-.sidebar-footer {
-  margin-top: auto;
-  display: flex; justify-content: space-between; align-items: center;
-  font-size: 14.5px;
-  padding-top: 20px;
-}
-.footer-badge { background: #0f2f1c; padding: 2.8px 11.2px; border-radius: 8.4px; font-size: 13px; }
 
 /* ---------- 4. HEADER ---------- */
 .header {
@@ -189,26 +122,26 @@ html, body { height: 100%; overflow-x: hidden; }
 .profile-tag { background: var(--green); font-size: 11.2px; font-weight: 600; padding: 4.2px 11.2px; border-radius: 8.4px; }
 .profile-tag-top { top: 14px; right: 14px; }
 
-/* Glassmorphism panel behind the text on the big image (text colours unchanged) */
+/* Glassmorphism panel behind the text on the big image */
 .profile-info {
   left: 12px; right: 12px; bottom: 12px; z-index: 1;
   padding: 12px 14px;
   border-radius: 16px;
   background:
     linear-gradient(135deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,0) 55%),
-    rgba(8, 40, 22, .42);                       /* tint + semi-opaque fallback */
+    rgba(8, 40, 22, .42);
   -webkit-backdrop-filter: blur(14px) saturate(130%);
   backdrop-filter: blur(14px) saturate(130%);
   border: 1px solid rgba(255,255,255,.28);
   box-shadow: 0 8px 24px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.22);
-  text-shadow: 0 1px 2px rgba(0,0,0,.35);       /* makes the same white text crisper */
+  text-shadow: 0 1px 2px rgba(0,0,0,.35);
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .profile-info { background: rgba(8, 40, 22, .70); }
 }
 .profile-info h2 { font-size: clamp(14px, 1.2vw, 17px); font-weight: 700; }
 .profile-info p { font-size: clamp(10px, 0.8vw, 11px); }
-.profile-info h2, .profile-info p { padding-right: 100px; }   /* keeps text clear of the join code and "Paid" label */
+.profile-info h2, .profile-info p { padding-right: 100px; }
 .profile-draw { margin-top: 2.8px; opacity: 0.8; }
 .profile-round { position: absolute; right: 14px; top: 12px; text-shadow: none; }
 .profile-paid { position: absolute; right: 14px; bottom: 12px; font-size: 11.2px; }
@@ -282,66 +215,17 @@ html, body { height: 100%; overflow-x: hidden; }
 
 /* ---------- 10. RESPONSIVE ---------- */
 
-/* Menu button, close button and dark overlay are hidden on big screens */
-.menu-toggle { display: none; }          /* the hidden checkbox that remembers open/closed */
-.menu-button, .menu-close, .menu-overlay { display: none; }
-.menu-button img, .menu-close img { width: 28px; height: 28px; }
-
-/* Tablet and mobile: sidebar is hidden until the menu button is pressed */
+/* Tablet and mobile (sidebar behaviour is in sidebar.css) */
 @media (max-width: 1024px) {
   .top-row { grid-template-columns: 1fr; }
   .profile-card { min-height: 308px; }
 
-  /* Smaller screens: the whole page scrolls naturally */
+  /* Smaller screens: the whole page scrolls naturally (one scrollbar) */
   .app { height: auto; min-height: 100vh; overflow: visible; }
   .main { height: auto; overflow: visible; padding-right: 0; }
 
   /* Header starts from the left so overflow can never hide the menu button */
   .header { justify-content: flex-start; gap: 16px; }
-
-  /* Menu button sits at the left of the header */
-  .menu-button { display: flex; flex-shrink: 0; margin-right: auto; cursor: pointer; padding: 8px; }
-
-  /* Sidebar slides in over the page */
-  .sidebar {
-    position: fixed;
-    top: 12px;
-    left: 12px;
-    height: calc(100vh - 24px);
-    height: calc(100dvh - 24px);
-    width: min(var(--sidebar-width), 85vw);
-    transform: translateX(-120%);
-    transition: transform 0.25s ease;
-
-    /* Glassmorphism sidebar. Green tint is kept fairly strong so white text stays readable */
-    background:
-      linear-gradient(160deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,0) 40%),
-      rgba(17, 120, 55, .80);
-    -webkit-backdrop-filter: blur(16px) saturate(140%);
-    backdrop-filter: blur(16px) saturate(140%);
-    border: 1px solid rgba(255, 255, 255, .30);
-    box-shadow: 0 16px 40px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255, 255, 255, .25);
-  }
-  /* Fallback for browsers without backdrop-filter: more solid so text stays clear */
-  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .sidebar { background: rgba(17, 120, 55, .96); }
-  }
-  .sidebar .brand-name, .sidebar .nav-link, .sidebar-heading { text-shadow: 0 1px 2px rgba(0, 0, 0, .18); }
-  .sidebar .nav-link:hover, .sidebar .nav-link:focus, .sidebar .nav-link:active { text-shadow: none; }
-
-  .menu-toggle:checked ~ .app .sidebar { transform: translateX(0); }
-
-  /* Close button inside the sidebar */
-  .menu-close { display: block; align-self: flex-end; cursor: pointer; margin-bottom: 8px; }
-
-  /* Dark area behind the sidebar; tapping it closes the menu */
-  .menu-toggle:checked ~ .menu-overlay {
-    display: block;
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.4);
-    z-index: 10;
-  }
 
   /* Cycle Overview + Transactions headers: stack neatly */
   .overview-top, .transactions-top { flex-direction: column; align-items: stretch; gap: 12px; }
@@ -360,11 +244,11 @@ html, body { height: 100%; overflow-x: hidden; }
   .user { padding: 6px 10px; gap: 8px; }
   .user > div { display: none; }   /* name and role are shown inside the dropdown instead */
 
-  /* Chips become full-width rows on phones, so text is ordered and readable */
+  /* Chips become full-width rows on phones */
   .overview-chips { flex-direction: column; align-items: flex-start; gap: 8px; }
   .chip { display: block; width: 100%; font-size: 11.5px; border-radius: 12px; }
-  .status-label { width: 100%; }   /* "CONTRIBUTION STATUS:" gets its own line above the pills */
-  .status-hint { width: 100%; }    /* hint text sits on its own line below the pills */
+  .status-label { width: 100%; }
+  .status-hint { width: 100%; }
 }
 
 /* ---------- 11. PROFILE DROPDOWN (glassmorphism) ---------- */
@@ -375,12 +259,11 @@ html, body { height: 100%; overflow-x: hidden; }
 .profile-menu > summary img:last-child { transition: transform .2s ease; }
 .profile-menu[open] > summary img:last-child { transform: rotate(180deg); }
 
-/* Invisible click-outside layer.
-   position:absolute (inside the scrolling area) so scrolling still works while the dropdown is open. */
+/* FIX 2: invisible click-outside layer.
+   "fixed" covers the screen without adding extra scroll height to the page. */
 .profile-menu[open] > summary::before {
-  content: ""; position: absolute; z-index: 0; cursor: default;
-  top: -40px; right: -12px;
-  width: 100vw; height: 100vh;
+  content: ""; position: fixed; z-index: 0; cursor: default;
+  inset: 0;
 }
 
 .profile-panel {
@@ -390,7 +273,7 @@ html, body { height: 100%; overflow-x: hidden; }
   border-radius: 20px;
   background:
     radial-gradient(circle at 100% 0%, rgba(22,163,74,.14), transparent 55%),
-    rgba(255,255,255,.80);                      /* tint + semi-opaque fallback */
+    rgba(255,255,255,.80);
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
   border: 1px solid rgba(255,255,255,.55);

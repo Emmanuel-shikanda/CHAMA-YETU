@@ -10,6 +10,16 @@ let currentChama=require('./middleware/currentChama');
 
 let members = require('./CHAMA-ROUTES/member');
 
+let contributions = require('./CHAMA-ROUTES/contributions');
+
+let payouts = require('./CHAMA-ROUTES/payouts');
+
+let settings = require('./CHAMA-ROUTES/settings');
+
+let notifications = require('./CHAMA-ROUTES/notification');
+
+let transactions = require('./CHAMA-ROUTES/transactions')
+
 
 require('dns').setServers(['8.8.8.8', '8.8.4.4']);
 
@@ -55,7 +65,11 @@ const chairMan = require('./CHAMA-ROUTES/chairmanRoutes');
 
 const dashboardrouter= require('./CHAMA-ROUTES/dashboardroute');
 
-const chamaroute = require('./CHAMA-ROUTES/chamaroute')
+const chamaroute = require('./CHAMA-ROUTES/chamaroute');
+
+const Myprofile = require('./CHAMA-ROUTES/Myprofile');
+
+const rules = require('./CHAMA-ROUTES/rules')
 
 //view-engines
 
@@ -89,7 +103,21 @@ app.use(dashboardrouter);
 
 app.use(chamaroute);
 
-app.use(members)
+app.use(members);
+
+app.use(contributions);
+
+app.use(Myprofile);
+
+app.use(payouts);
+
+app.use(settings);
+
+app.use(rules);
+
+app.use(notifications);
+
+app.use(transactions);
 
 maincontroller(app);
 

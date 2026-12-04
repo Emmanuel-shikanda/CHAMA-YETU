@@ -26,14 +26,14 @@ description:{
 
 createdBy:{
 type:mongoose.Schema.Types.ObjectId,
-ref:'User',
+ref:'user',
 required:true
 
 },
 
 chairman:{
 type:mongoose.Schema.Types.ObjectId,
-ref:'User',
+ref:'user',
 required:true
 },
 
@@ -87,6 +87,20 @@ uppercase:true,
 trim:true,
 },
 
+
+
+
+
+
+
+
+
+
+
+
+coverImage:{
+type:String
+}
 
 },{timestamps:true});
 

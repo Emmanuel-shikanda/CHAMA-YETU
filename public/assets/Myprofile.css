@@ -1,0 +1,637 @@
+
+/* ==========================================================
+   CHAMA-YETU: MY PROFILE PAGE
+   ========================================================== */
+
+.pf-notification {
+    position: fixed;
+    top: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 30px);
+    max-width: 400px;
+    padding: 16px 20px;
+    border-radius: 14px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    z-index: 99999;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+    animation: notificationSlide 0.3s ease;
+}
+
+.pf-notification.error {
+    background: rgba(239, 68, 68, 0.12);
+    color: #dc2626;
+    border: 1px solid rgba(239, 68, 68, 0.35);
+}
+
+.pf-notification.success {
+    background: rgba(34, 197, 94, 0.12);
+    color: #15803d;
+    border: 1px solid rgba(34, 197, 94, 0.35);
+}
+
+@keyframes notificationSlide {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+.profile-page {
+    --pf-dark: var(--green);
+    --pf-pale: #eefaf2;
+    --pf-line: #dcefe3;
+    --pf-field: #ffffff;
+
+    font-family: "Plus Jakarta Sans", "Poppins", "Segoe UI", Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 0 0 24px;
+    min-width: 0;
+}
+
+.profile-page * {
+    box-sizing: border-box;
+}
+
+/* ---------- Heading ---------- */
+
+.profile-page .pf-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.profile-page .pf-head h1 {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--pf-dark);
+}
+
+.profile-page .pf-head p {
+    font-size: 14.5px;
+    color: var(--muted);
+    margin-top: 2px;
+}
+
+/* ---------- Cards ---------- */
+
+.profile-page .pf-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 19.6px;
+    box-shadow: var(--shadow);
+    padding: 20px 22px;
+    min-width: 0;
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+.profile-page .pf-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 32px rgba(22, 163, 74, .16), 0 4px 10px rgba(0, 0, 0, .06);
+    border-color: #cfe9d8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .profile-page .pf-card {
+        transition: none;
+    }
+
+    .profile-page .pf-card:hover {
+        transform: none;
+    }
+}
+
+.profile-page .pf-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.3fr);
+    gap: 14px;
+    align-items: stretch;
+}
+
+/* ---------- Image icons ---------- */
+
+.profile-page .pf-icon {
+    width: 15px;
+    height: 15px;
+    object-fit: contain;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+/* ---------- Overview card ---------- */
+
+.profile-page .pf-overview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.profile-page .pf-avatar-wrap {
+    position: relative;
+    margin: 6px 0 12px;
+}
+
+.profile-page .pf-avatar {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--white);
+    overflow: hidden;
+    object-fit: cover;
+    background: none;
+    border: 1px solid var(--pf-line);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .12);
+}
+
+.profile-page .pf-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.profile-page .pf-avatar-edit {
+    position: absolute;
+    right: -2px;
+    bottom: -2px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    background: var(--white);
+    color: var(--pf-dark);
+    border: 1px solid var(--pf-line);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .12);
+}
+
+.profile-page .pf-avatar-edit img {
+    width: 12px;
+    height: 12px;
+    object-fit: contain;
+}
+
+.profile-page .pf-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--pf-dark);
+}
+
+.profile-page .pf-badge {
+    display: inline-block;
+    margin-top: 8px;
+    background: #d6f1e0;
+    color: var(--green-dark);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 3px 12px;
+    border-radius: 12px;
+}
+
+.profile-page .pf-badge-left {
+    margin-top: 0;
+    justify-self: start;
+    width: fit-content;
+}
+
+.profile-page .pf-info {
+    list-style: none;
+    width: 100%;
+    text-align: left;
+    margin: 18px 0 16px;
+    padding-top: 16px;
+    border-top: 1px solid #dcefe3;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.profile-page .pf-info li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--text);
+    min-width: 0;
+}
+
+.profile-page .pf-info .pf-icon {
+    width: 15px;
+    height: 15px;
+    flex: none;
+    margin-top: 1px;
+}
+
+.profile-page .pf-info li > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.profile-page .pf-ellipsis {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow-wrap: normal;
+}
+
+.profile-page .pf-since em {
+    font-style: normal;
+    color: var(--muted);
+}
+
+.profile-page .pf-since b {
+    font-weight: 700;
+}
+
+/* ---------- Buttons ---------- */
+
+.profile-page .pf-btn-outline {
+    margin-top: auto;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: var(--white);
+    color: var(--pf-dark);
+    border: 1px solid var(--pf-line);
+    border-radius: 10px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 12px;
+    cursor: pointer;
+}
+
+.profile-page .pf-btn-outline img,
+.profile-page .pf-btn-dark img {
+    width: 14px;
+    height: 14px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+#deleteAccountBtn {
+    margin-top: 12px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: var(--white);
+    color: var(--red);
+    border: 1px solid var(--red);
+    border-radius: 10px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 12px;
+    cursor: pointer;
+}
+
+#deleteAccountBtn img {
+    width: 14px;
+    height: 14px;
+    object-fit: contain;
+}
+
+#deleteAccountBtn:hover {
+    background: var(--red);
+    color: var(--white);
+    border-color: var(--red);
+}
+
+.profile-page .pf-btn-outline:hover {
+    border-color: var(--green);
+}
+
+.profile-page .pf-btn-outline-remove {
+    background: var(--red);
+    color: var(--white);
+    border: 1px solid var(--red);
+}
+
+.profile-page .pf-btn-dark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    background: var(--green);
+    color: var(--white);
+    border: 0;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 18px;
+    cursor: pointer;
+}
+
+.profile-page .pf-btn-dark:hover {
+    background: var(--green-dark);
+}
+
+.profile-page .pf-btn-dark:focus-visible,
+.profile-page .pf-btn-outline:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 2px;
+}
+
+/* ---------- Personal details ---------- */
+
+.profile-page .pf-card-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--pf-dark);
+    margin-bottom: 14px;
+}
+
+.profile-page .pf-card-title img {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+}
+
+.profile-page .pf-details {
+    display: flex;
+    flex-direction: column;
+}
+
+.profile-page .pf-form {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.profile-page .pf-row {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.profile-page .pf-row label,
+.profile-page .pf-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+}
+
+.profile-page .pf-row input,
+.profile-page .pf-field input {
+    width: 100%;
+    font: inherit;
+    font-size: 13px;
+    color: var(--text);
+    background: var(--pf-field);
+    border: 1px solid var(--pf-line);
+    border-radius: 10px;
+    padding: 12px 14px;
+    outline: none;
+}
+
+.profile-page .pf-row input:focus,
+.profile-page .pf-field input:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, .12);
+    background: var(--white);
+}
+
+.profile-page .pf-actions {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--pf-line);
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* ---------- Security ---------- */
+
+.profile-page .pf-sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--pf-line);
+}
+
+.profile-page .pf-sec-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.profile-page .pf-shield {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: var(--white);
+    border: 1px solid var(--pf-line);
+    color: var(--green);
+    flex: none;
+}
+
+.profile-page .pf-shield img {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+}
+
+.profile-page .pf-sec-title h2 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--pf-dark);
+}
+
+.profile-page .pf-sec-title p {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 1px;
+}
+
+.profile-page .pf-sec-status {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.profile-page .pf-pass-form {
+    padding-top: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.profile-page .pf-pass-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.profile-page .pf-field label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 6px;
+}
+
+.profile-page .pf-input-icon {
+    position: relative;
+}
+
+.profile-page .pf-input-icon input {
+    padding-right: 42px;
+}
+
+/* Password image button */
+
+.profile-page .pf-password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.profile-page .pf-password-toggle img {
+    width: 17px;
+    height: 17px;
+    object-fit: contain;
+    display: block;
+}
+
+/* ---------- Activity summary ---------- */
+
+.profile-page .pf-act-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.profile-page .pf-act-head h2 {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--pf-dark);
+}
+
+.profile-page .pf-act-head p {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 2px;
+}
+
+.profile-page .pf-cycle {
+    background: var(--green-light);
+    color: var(--green-dark);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 12px;
+    border: 1px solid #cfe9d8;
+}
+
+.profile-page .pf-act-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.profile-page .pf-act-item {
+    background: var(--pf-pale);
+    border: 1px solid #e1f1e7;
+    border-radius: 14px;
+    padding: 12px 14px;
+}
+
+.profile-page .pf-act-item small {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.profile-page .pf-act-item b {
+    display: block;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--pf-dark);
+    margin-top: 4px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1100px) {
+    .profile-page .pf-act-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .profile-page .pf-top {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .profile-page .pf-pass-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 560px) {
+    .profile-page .pf-card {
+        padding: 16px;
+    }
+
+    .profile-page .pf-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 5px;
+    }
+
+    .profile-page .pf-actions {
+        justify-content: stretch;
+    }
+
+    .profile-page .pf-actions .pf-btn-dark {
+        width: 100%;
+    }
+
+    .profile-page .pf-act-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

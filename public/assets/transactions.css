@@ -1,0 +1,153 @@
+/* ==========================================================
+   CHAMA-YETU: TRANSACTIONS PAGE  (assets/transactions.css)
+   Scoped under .transactions-page. Uses variables from manager.css.
+   Sidebar / navbar styles are not touched. Page background stays white.
+   ========================================================== */
+
+.transactions-page{
+  --tx-ink:#0b3d1f;
+  --tx-line:#bfe6cd;
+  font-family:"Plus Jakarta Sans","Poppins","Segoe UI",Arial,sans-serif;
+  display:flex; flex-direction:column; gap:16px;
+  padding:0 0 24px; min-width:0;
+}
+.transactions-page *{ box-sizing:border-box; }
+
+/* ---------- Header card ---------- */
+.transactions-page .tx-head{
+  display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap;
+  background:var(--white); border:1px solid var(--border); border-left:5px solid var(--green);
+  border-radius:16px; box-shadow:var(--shadow); padding:16px 20px;
+}
+.transactions-page .tx-eyebrow{ display:block; font-size:11.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--green-dark); }
+.transactions-page .tx-head h1{ font-size:24px; font-weight:700; color:var(--tx-ink); line-height:1.2; margin-top:3px; }
+.transactions-page .tx-head p{ font-size:13.5px; color:var(--muted); margin-top:3px; }
+.transactions-page .tx-head-tools{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.transactions-page .tx-select select{
+  font:inherit; font-size:13px; font-weight:600; color:var(--tx-ink); cursor:pointer;
+  background:#f3fbf6; border:1.5px solid var(--tx-line); border-radius:10px; padding:9px 14px; outline:none;
+}
+.transactions-page .tx-select select:focus{ border-color:var(--green); box-shadow:0 0 0 3px rgba(22,163,74,.14); }
+.transactions-page .tx-export{
+  display:inline-flex; align-items:center; gap:7px; font-size:13px; font-weight:600; color:#fff;
+  background:var(--green); border-radius:10px; padding:10px 16px;
+  transition:background .2s ease, transform .2s ease;
+}
+.transactions-page .tx-export:hover{ background:var(--green-dark); transform:translateY(-1px); }
+
+/* ---------- Summary cards (four greens) ---------- */
+.transactions-page .tx-stats{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+.transactions-page .tx-stat{
+  --c-bg:#ecfdf3; --c-bd:#86d7a6; --c-ic:#d1f5df; --c-fg:#15803d; --c-ink:#0b3d1f;
+  position:relative; overflow:hidden; min-width:0;
+  background:var(--c-bg); border:1.5px solid var(--c-bd); border-radius:16px; padding:16px 18px 16px 20px;
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+.transactions-page .tx-stat::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:5px; background:var(--c-fg); }
+.transactions-page .tx-stat:hover{ transform:translateY(-3px); box-shadow:0 12px 26px rgba(22,163,74,.16); }
+.transactions-page .tx-stat-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+.transactions-page .tx-stat small{ font-size:11.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--c-fg); }
+.transactions-page .tx-stat-ic{ flex:none; width:32px; height:32px; border-radius:10px; background:var(--c-ic); color:var(--c-fg); display:grid; place-items:center; }
+.transactions-page .tx-stat b{ display:block; font-size:22px; font-weight:700; color:var(--c-ink); margin-top:8px; line-height:1.2; }
+.transactions-page .tx-stat em{ display:block; font-style:normal; font-size:12.5px; color:var(--c-fg); margin-top:3px; opacity:.9; }
+/* 1 emerald */
+.transactions-page .tx-s1{ --c-bg:#ecfdf3; --c-bd:#8adcab; --c-ic:#cdf3dc; --c-fg:#15803d; --c-ink:#0b3d1f; }
+/* 2 teal-green */
+.transactions-page .tx-s2{ --c-bg:#e8faf6; --c-bd:#84d9c8; --c-ic:#c6f1e8; --c-fg:#0f766e; --c-ink:#0a3b37; }
+/* 3 lime / olive-green (pending) */
+.transactions-page .tx-s3{ --c-bg:#f4fadf; --c-bd:#c5df7c; --c-ic:#e5f3b4; --c-fg:#4d7c0f; --c-ink:#2b4508; }
+/* 4 deep forest / sage */
+.transactions-page .tx-s4{ --c-bg:#eaf3ec; --c-bd:#9fc4a8; --c-ic:#cfe5d4; --c-fg:#14532d; --c-ink:#0b2f19; }
+
+/* ---------- Filter bar ---------- */
+.transactions-page input[type="radio"]{ position:absolute; opacity:0; width:0; height:0; pointer-events:none; }
+.transactions-page .tx-filter{
+  display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;
+  background:linear-gradient(180deg,#f6fcf8,#eef9f2); border:2px solid #6fcf97; border-radius:16px;
+  padding:10px 14px; box-shadow:0 4px 14px rgba(22,163,74,.10);
+}
+.transactions-page .tx-tabs{ display:flex; flex-wrap:wrap; gap:6px; }
+.transactions-page .tx-tabs label{
+  font-size:13px; font-weight:600; color:#2f5d43; cursor:pointer; white-space:nowrap;
+  padding:8px 14px; border-radius:10px; border:1.5px solid transparent;
+  transition:background .2s ease, color .2s ease, border-color .2s ease;
+}
+.transactions-page .tx-tabs label:hover{ background:#fff; border-color:var(--tx-line); color:var(--green-dark); }
+#tx-all:checked ~ .tx-filter label[for="tx-all"],
+#tx-contribution:checked ~ .tx-filter label[for="tx-contribution"],
+#tx-payout:checked ~ .tx-filter label[for="tx-payout"],
+#tx-completed:checked ~ .tx-filter label[for="tx-completed"],
+#tx-pending:checked ~ .tx-filter label[for="tx-pending"],
+#tx-failed:checked ~ .tx-filter label[for="tx-failed"]{
+  background:var(--green); color:#fff; border-color:var(--green); box-shadow:0 4px 10px rgba(22,163,74,.28);
+}
+#tx-all:focus-visible ~ .tx-filter label[for="tx-all"],
+#tx-contribution:focus-visible ~ .tx-filter label[for="tx-contribution"],
+#tx-payout:focus-visible ~ .tx-filter label[for="tx-payout"],
+#tx-completed:focus-visible ~ .tx-filter label[for="tx-completed"],
+#tx-pending:focus-visible ~ .tx-filter label[for="tx-pending"],
+#tx-failed:focus-visible ~ .tx-filter label[for="tx-failed"]{ outline:2px solid var(--green); outline-offset:2px; }
+
+/* row filtering without JavaScript */
+#tx-contribution:checked ~ .tx-card tbody tr:not([data-type="contribution"]),
+#tx-payout:checked ~ .tx-card tbody tr:not([data-type="payout"]),
+#tx-completed:checked ~ .tx-card tbody tr:not([data-status="completed"]),
+#tx-pending:checked ~ .tx-card tbody tr:not([data-status="pending"]),
+#tx-failed:checked ~ .tx-card tbody tr:not([data-status="failed"]){ display:none; }
+
+.transactions-page .tx-search{ display:flex; align-items:center; gap:8px; background:#fff; border:1.5px solid var(--tx-line); border-radius:10px; padding:0 12px; flex:0 1 270px; min-width:200px; transition:border-color .2s ease, box-shadow .2s ease; }
+.transactions-page .tx-search:focus-within{ border-color:var(--green); box-shadow:0 0 0 3px rgba(22,163,74,.14); }
+.transactions-page .tx-search input{ width:100%; border:0; outline:0; background:transparent; font:inherit; font-size:13px; color:var(--text); padding:9px 0; }
+
+/* ---------- Table card ---------- */
+.transactions-page .tx-card{ background:var(--white); border:1.5px solid var(--tx-line); border-radius:16px; box-shadow:var(--shadow); overflow:hidden; min-width:0; }
+.transactions-page .tx-table-wrap{ overflow-x:auto; }
+.transactions-page .tx-table{ width:100%; border-collapse:collapse; min-width:900px; }
+.transactions-page .tx-table th{
+  text-align:left; font-size:11.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--green-dark); background:#eef9f2; padding:14px 18px; border-bottom:1.5px solid var(--tx-line); white-space:nowrap;
+}
+.transactions-page .tx-table td{ font-size:13.5px; color:var(--text); padding:15px 18px; border-bottom:1px solid #e6f2ea; white-space:nowrap; }
+.transactions-page .tx-table tbody tr{ transition:background .2s ease; }
+.transactions-page .tx-table tbody tr:hover{ background:#f4fbf7; }
+.transactions-page .tx-table tbody tr:last-child td{ border-bottom:0; }
+.transactions-page .tx-table .r{ text-align:right; }
+.transactions-page .tx-table td b{ font-weight:600; }
+.transactions-page .tx-amt{ font-weight:700; color:var(--tx-ink); }
+.transactions-page .tx-ref{ font-family:"Courier New",monospace; font-size:12.5px; color:#5b7a69; }
+.transactions-page .tx-method{ font-size:12px; font-weight:600; color:#2f5d43; background:#f0f7f2; border:1px solid #d6eadd; border-radius:8px; padding:3px 10px; }
+
+.transactions-page .tx-type{ display:inline-flex; align-items:center; gap:8px; font-weight:600; }
+.transactions-page .tx-type svg{ width:24px; height:24px; padding:5px; border-radius:8px; }
+.transactions-page .tx-type-contribution svg{ background:#d8f5e3; color:#15803d; }
+.transactions-page .tx-type-payout svg{ background:#cdeee8; color:#0f766e; }
+
+.transactions-page .tx-pill{ display:inline-flex; align-items:center; gap:7px; font-size:12px; font-weight:600; border-radius:14px; padding:4px 12px; }
+.transactions-page .tx-pill i{ width:7px; height:7px; border-radius:50%; background:currentColor; }
+.transactions-page .tx-pill-completed{ background:var(--green-light); color:var(--green-dark); }
+.transactions-page .tx-pill-pending{ background:#fff4dc; color:#b45f06; }
+.transactions-page .tx-pill-failed{ background:#fde8e8; color:#c62828; }
+
+.transactions-page .tx-view{ font-size:13px; font-weight:700; color:var(--green); padding:5px 12px; border-radius:8px; border:1px solid transparent; transition:background .2s ease, border-color .2s ease; }
+.transactions-page .tx-view:hover{ background:var(--green-light); border-color:var(--tx-line); }
+
+.transactions-page .tx-foot{ display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; padding:14px 18px; border-top:1.5px solid var(--tx-line); background:#f6fcf8; font-size:13px; color:#4b6b58; }
+.transactions-page .tx-foot b{ color:var(--tx-ink); }
+.transactions-page .tx-pager{ display:flex; gap:6px; }
+.transactions-page .tx-pg{ font-size:13px; font-weight:600; color:var(--text); background:#fff; border:1.5px solid var(--tx-line); border-radius:8px; padding:6px 13px; transition:border-color .2s ease, color .2s ease; }
+.transactions-page .tx-pg:hover{ border-color:var(--green); color:var(--green-dark); }
+.transactions-page .tx-pg-on{ background:var(--green); border-color:var(--green); color:#fff; }
+.transactions-page .tx-pg-on:hover{ color:#fff; }
+.transactions-page .tx-pg-dis{ color:#9aaba1; background:transparent; pointer-events:none; }
+
+/* ---------- Responsive ---------- */
+@media (max-width:1100px){ .transactions-page .tx-stats{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:640px){
+  .transactions-page .tx-stats{ grid-template-columns:minmax(0,1fr); }
+  .transactions-page .tx-head h1{ font-size:21px; }
+  .transactions-page .tx-search{ flex:1 1 100%; }
+}
+@media (prefers-reduced-motion:reduce){
+  .transactions-page .tx-stat, .transactions-page .tx-export{ transition:none; }
+  .transactions-page .tx-stat:hover, .transactions-page .tx-export:hover{ transform:none; }
+}

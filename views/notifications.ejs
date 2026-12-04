@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHAMA-YETU | Notifications</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+ <link rel="stylesheet" href="/assets/manager.css">
+<link rel="stylesheet" href="/assets/sidebar.css">
+<link rel="stylesheet" href="/assets/notifications.css">
+<link rel="stylesheet" href="/assets/logout-modal.css">
+</head><body>
+<%
+  /* Sample data. Pass `notifications` from your route to replace it.
+     type: announcement | contribution | payout | system | dispute (dispute shows under System)
+     unread: true / false */
+  const list = (typeof notifications !== 'undefined') ? notifications : [
+    { type:'announcement', title:'Chama Announcement',     text:'Our next meeting is scheduled for Saturday, 13th December 2025 at 4:00 PM.', time:'2 hours ago', unread:true },
+    { type:'contribution', title:'Contribution Reminder',  text:'Kindly make your contribution of KES 1,000 before Friday this week.',        time:'4 hours ago', unread:true },
+    { type:'payout',       title:'Payout Update',          text:'The current round is complete. Next payout is on 20th December 2025.',       time:'1 day ago',   unread:false },
+    { type:'system',       title:'System Notification',    text:'Your chama details have been successfully updated.',                         time:'2 days ago',  unread:false },
+    { type:'dispute',      title:'Dispute Alert',          text:'A member has reported a late contribution. Please review the details.',      time:'3 days ago',  unread:false }
+  ];
+  const unreadCount = list.filter(n => n.unread).length;
+  /* Pass isAdmin (true for the Chairman / admin) from your route. Also check the role
+     again in the POST /notifications/send route, because hiding the form is not security. */
+  const canSend = (typeof isAdmin !== 'undefined') ? isAdmin : true;
+%>
+<div class="app">
+
+  <%-include('partials/side-bar')%>
+
+ <div class="main">
+
+  <%-include('partials/navbar')%>
+
+  <!-- MAIN CONTENT: NOTIFICATIONS -->
+  <main class="notifications-page">
+
+   <div class="nt-head">
+    <svg class="nt-head-ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>
+    <div>
+     <h1>Notifications</h1>
+     <p>Stay updated with the latest activities and announcements from your chama.</p>
+    </div>
+   </div>
+
+
+   <% if (canSend) { %>
+   <!-- ADMIN ONLY: send an announcement to members (CSS-only collapse, no JavaScript) -->
+   <details class="nt-compose">
+    <summary>
+     <span class="nt-compose-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3 10v4a1 1 0 001 1h2l4 4h2v-5l8 3V5l-8 3H4a1 1 0 00-1 1z"/></svg></span>
+     <span class="nt-compose-t"><b>Send Announcement</b><small>Notify your members about meetings, reminders and updates.</small></span>
+     <span class="nt-admin-tag">Admin only</span>
+     <svg class="nt-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+    </summary>
+    <form action="/notifications/send" method="POST" class="nt-compose-form">
+     <div class="nt-fg">
+      <div class="nt-field nt-span2">
+       <label for="nt-title">Title</label>
+       <input type="text" id="nt-title" name="title" maxlength="80" placeholder="e.g. Monthly meeting this Saturday" required>
+      </div>
+      <div class="nt-field">
+       <label for="nt-category">Category</label>
+       <select id="nt-category" name="category">
+        <option value="announcement" selected>Announcement</option>
+        <option value="contribution">Contribution Reminder</option>
+        <option value="payout">Payout Update</option>
+        <option value="system">System Notice</option>
+       </select>
+      </div>
+      <div class="nt-field">
+       <label for="nt-audience">Send to</label>
+       <select id="nt-audience" name="audience">
+        <option value="all" selected>All members</option>
+        <option value="active">Active members only</option>
+        <option value="pending">Members with pending contributions</option>
+       </select>
+      </div>
+      <div class="nt-field nt-span2">
+       <label for="nt-message">Message</label>
+       <textarea id="nt-message" name="message" rows="4" maxlength="500" placeholder="Write your announcement here..." required></textarea>
+      </div>
+     </div>
+     <div class="nt-compose-foot">
+      <label class="nt-check"><input type="checkbox" name="sendSms" value="1"> Also send as SMS</label>
+      <button type="submit" class="nt-send">
+       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>
+       Send Announcement
+      </button>
+     </div>
+    </form>
+   </details>
+   <% } %>
+
+   <!-- Filter radios (CSS-only tabs, no JavaScript). They must stay directly before .nt-bar and .nt-list -->
+   <input type="radio" name="nt-tab" id="nt-all" checked>
+   <input type="radio" name="nt-tab" id="nt-announcement">
+   <input type="radio" name="nt-tab" id="nt-contribution">
+   <input type="radio" name="nt-tab" id="nt-payout">
+   <input type="radio" name="nt-tab" id="nt-system">
+
+   <div class="nt-bar">
+    <div class="nt-tabs">
+     <label for="nt-all">All (<%= list.length %>)</label>
+     <label for="nt-announcement">Announcements</label>
+     <label for="nt-contribution">Contributions</label>
+     <label for="nt-payout">Payouts</label>
+     <label for="nt-system">System</label>
+    </div>
+    <form action="/notifications/read-all" method="POST">
+     <button type="submit" class="nt-markall">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>
+      Mark All as Read
+     </button>
+    </form>
+   </div>
+
+   <div class="nt-list">
+    <% list.forEach(function(n){
+         const group = (n.type === 'dispute') ? 'system' : n.type; %>
+     <article class="nt-item <%= n.unread ? 'nt-unread' : '' %>" data-type="<%= group %>">
+      <span class="nt-ic nt-ic-<%= n.type %>">
+       <% if (n.type === 'announcement') { %>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3 10v4a1 1 0 001 1h2l4 4h2v-5l8 3V5l-8 3H4a1 1 0 00-1 1z"/></svg>
+       <% } else if (n.type === 'contribution') { %>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.2a2.6 2 0 00-2.500-1.200c-1.400 0-2.500.7-2.500 1.700 0 2.400 5 1.100 5 3.600 0 1-1.100 1.700-2.500 1.700a2.700 2 0 01-2.700-1.300M12 6v2M12 16v2"/></svg>
+       <% } else if (n.type === 'payout') { %>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>
+       <% } else if (n.type === 'dispute') { %>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l10 18H2zm-1 7v5h2v-5zm0 7v2h2v-2z"/></svg>
+       <% } else { %>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm-1 5h2v2h-2zm0 4h2v6h-2z"/></svg>
+       <% } %>
+      </span>
+      <div class="nt-body">
+       <h2><%= n.title %></h2>
+       <p><%= n.text %></p>
+      </div>
+      <div class="nt-meta">
+       <time><%= n.time %></time>
+       <i class="nt-dot" title="<%= n.unread ? 'Unread' : 'Read' %>"></i>
+      </div>
+     </article>
+    <% }) %>
+   </div>
+
+   <nav class="nt-pager" aria-label="Pagination">
+    <a href="#" class="nt-pg nt-pg-dis">Previous</a>
+    <a href="#" class="nt-pg nt-pg-on">1</a>
+    <a href="#" class="nt-pg">Next</a>
+   </nav>
+
+  </main>
+ </div>
+</div>
+
+   <%- include('partials/logoout-modal') %>
+  <script src="/assets/logoutModal.js"></script>
+
+</body>
+</html>

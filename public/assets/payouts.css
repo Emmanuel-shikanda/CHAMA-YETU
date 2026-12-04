@@ -1,0 +1,131 @@
+/* ==========================================================
+   CHAMA-YETU: PAYOUTS PAGE  (assets/payouts.css)
+   Scoped under .payouts-page. Uses variables from manager.css.
+   Sidebar / navbar styles are not touched.
+   ========================================================== */
+
+.payouts-page{
+  font-family:"Plus Jakarta Sans","Poppins","Segoe UI",Arial,sans-serif;
+  display:flex; flex-direction:column; gap:18px;
+  padding:0 0 24px; min-width:0;
+}
+.payouts-page *{ box-sizing:border-box; }
+
+/* ---------- Heading ---------- */
+.payouts-page .po-head h1{ font-size:26px; font-weight:700; color:var(--green); }
+.payouts-page .po-head p{ font-size:14px; color:var(--muted); margin-top:2px; }
+
+/* ---------- Summary cards ---------- */
+.payouts-page .po-stats{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+.payouts-page .po-stat{
+  display:flex; align-items:center; gap:14px; min-width:0;
+  background:var(--white); border:1px solid var(--border); border-radius:16px;
+  box-shadow:var(--shadow); padding:16px 18px;
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+.payouts-page .po-stat:hover{ transform:translateY(-3px); box-shadow:0 12px 28px rgba(22,163,74,.16), 0 3px 8px rgba(0,0,0,.05); }
+.payouts-page .po-stat-ic{ flex:none; color:var(--green); display:grid; place-items:center; }
+.payouts-page .po-stat small{ display:block; font-size:12px; color:var(--muted); }
+.payouts-page .po-stat b{ display:block; font-size:19px; font-weight:700; color:var(--text); margin-top:2px; overflow-wrap:anywhere; line-height:1.2; }
+
+/* ---------- Cards ---------- */
+.payouts-page .po-card{
+  background:var(--white); border:1px solid var(--border); border-radius:19.6px;
+  box-shadow:var(--shadow); min-width:0;
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+.payouts-page .po-card:hover{ transform:translateY(-3px); box-shadow:0 14px 32px rgba(22,163,74,.16), 0 4px 10px rgba(0,0,0,.06); }
+
+/* ---------- Cycle progress ---------- */
+.payouts-page .po-progress{ padding:20px 22px; }
+.payouts-page .po-card-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; }
+.payouts-page .po-title{ display:flex; align-items:flex-start; gap:10px; color:var(--green); }
+.payouts-page .po-title svg{ margin-top:3px; flex:none; }
+.payouts-page .po-title h2{ font-size:17px; font-weight:700; color:var(--text); }
+.payouts-page .po-title p{ font-size:12.5px; color:var(--muted); margin-top:2px; }
+.payouts-page .po-chip{ background:var(--green-light); color:var(--green-dark); border:1px solid #cfe9d8; font-size:12.5px; font-weight:600; padding:4px 14px; border-radius:14px; }
+
+.payouts-page .po-track-wrap{ overflow-x:auto; padding:22px 4px 8px; margin:0 -4px; }
+.payouts-page .po-track{ display:grid; grid-template-columns:repeat(5,minmax(124px,1fr)); gap:14px; min-width:660px; position:relative; }
+/* thin connector line running behind the slot cards */
+.payouts-page .po-track::before{ content:""; position:absolute; left:8%; right:8%; top:50%; height:2px; background:#d9f0e1; }
+.payouts-page .po-slot{
+  position:relative; z-index:1; background:var(--white);
+  border:1px solid var(--border); border-radius:14px; box-shadow:0 1px 6px rgba(0,0,0,.05);
+  display:flex; flex-direction:column; align-items:center; text-align:center;
+  padding:14px 8px 14px; transition:transform .25s ease, box-shadow .25s ease;
+}
+.payouts-page .po-slot:hover{ transform:translateY(-3px); box-shadow:0 10px 22px rgba(22,163,74,.18); }
+.payouts-page .po-slot strong{ font-size:13.5px; font-weight:700; color:var(--text); margin-top:10px; }
+.payouts-page .po-slot small{ font-size:12px; color:var(--muted); margin:2px 0 10px; }
+.payouts-page .po-slot-current{ border:2px solid var(--green); box-shadow:0 8px 22px rgba(22,163,74,.22); padding-top:16px; padding-bottom:16px; }
+.payouts-page .po-slot-current small{ color:var(--green-dark); font-weight:600; }
+
+/* ---------- Avatars (initials, or an <img> from the backend) ---------- */
+.payouts-page .po-av{
+  position:relative; flex:none; display:grid; place-items:center;
+  border-radius:50%; background:var(--green); color:var(--white);
+  font-weight:700; box-shadow:0 0 0 2px var(--white), 0 0 0 4px #bfe6cd;
+}
+.payouts-page .po-av img{ width:100%; height:100%; object-fit:cover; border-radius:50%; }
+.payouts-page .po-av-lg{ width:50px; height:50px; font-size:16px; }
+.payouts-page .po-av-sm{ width:32px; height:32px; font-size:12px; box-shadow:0 0 0 1.5px #bfe6cd; }
+.payouts-page .po-av-play{ position:absolute; right:-3px; bottom:-3px; width:17px; height:17px; border-radius:50%; background:var(--green-dark); color:var(--white); display:grid; place-items:center; box-shadow:0 0 0 2px var(--white); }
+
+/* ---------- Status pills ---------- */
+.payouts-page .po-pill{ display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:600; padding:4px 12px; border-radius:14px; white-space:nowrap; }
+.payouts-page .po-pill-paid{ background:var(--green-light); color:var(--green-dark); }
+.payouts-page .po-pill-current{ background:var(--green); color:var(--white); }
+.payouts-page .po-pill-upcoming{ background:#e8f0fe; color:#2563eb; }
+/* table pills: no icon, orange upcoming like the design */
+.payouts-page .po-pill-t.po-pill-upcoming{ background:var(--orange-light); color:var(--orange); border:1px solid #f6dca3; }
+
+/* ---------- Pager (links, no JavaScript) ---------- */
+.payouts-page .po-pager{ display:flex; justify-content:flex-end; align-items:center; gap:10px; margin-top:10px; font-size:12.5px; color:var(--muted); }
+.payouts-page .po-pg{ width:26px; height:26px; display:grid; place-items:center; border-radius:8px; border:1px solid var(--border); color:var(--green); background:var(--white); }
+.payouts-page .po-pg:hover{ border-color:var(--green); background:var(--green-light); }
+
+/* ---------- Payout order table ---------- */
+.payouts-page .po-order{ overflow:hidden; }
+.payouts-page .po-order-head{
+  display:flex; justify-content:space-between; align-items:center; gap:12px;
+  padding:14px 22px; color:var(--white);
+  background:linear-gradient(90deg, var(--green-dark), #0b5a2d);
+}
+.payouts-page .po-order-head h2{ display:flex; align-items:center; gap:10px; font-size:16px; font-weight:700; }
+.payouts-page .po-download{
+  display:inline-flex; align-items:center; gap:7px; background:var(--white); color:var(--text);
+  font-size:12.5px; font-weight:600; padding:7px 16px; border-radius:20px;
+}
+.payouts-page .po-download:hover{ background:var(--green-light); color:var(--green-dark); }
+.payouts-page .po-table-wrap{ overflow-x:auto; }
+.payouts-page .po-table{ width:100%; border-collapse:collapse; min-width:620px; }
+.payouts-page .po-table th{
+  text-align:left; font-size:11.5px; font-weight:600; letter-spacing:.03em; color:var(--text);
+  background:#f1faf4; padding:13px 22px;
+}
+.payouts-page .po-table td{ font-size:13px; padding:14px 22px; border-bottom:1px solid var(--border); white-space:nowrap; color:var(--text); }
+.payouts-page .po-table tbody tr:last-child td{ border-bottom:0; }
+.payouts-page .po-table tbody tr{ transition:background .2s ease; }
+.payouts-page .po-table tbody tr:hover{ background:#f6fcf8; }
+.payouts-page .po-table .c{ text-align:center; }
+.payouts-page .po-table .r{ text-align:right; }
+.payouts-page .po-row-current{ background:#e9f7ee; }
+.payouts-page .po-row-current td{ font-weight:600; }
+.payouts-page .po-who{ display:inline-flex; align-items:center; gap:12px; }
+.payouts-page .po-view{ color:var(--green); font-weight:700; font-size:13px; }
+.payouts-page .po-view:hover{ text-decoration:underline; }
+
+/* ---------- Responsive ---------- */
+@media (max-width:1100px){
+  .payouts-page .po-stats{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:560px){
+  .payouts-page .po-stats{ grid-template-columns:minmax(0,1fr); }
+  .payouts-page .po-progress{ padding:16px; }
+  .payouts-page .po-order-head{ padding:12px 16px; }
+}
+@media (prefers-reduced-motion:reduce){
+  .payouts-page .po-stat, .payouts-page .po-card, .payouts-page .po-slot{ transition:none; }
+  .payouts-page .po-stat:hover, .payouts-page .po-card:hover, .payouts-page .po-slot:hover{ transform:none; }
+}

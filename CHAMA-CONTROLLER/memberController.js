@@ -1,5 +1,7 @@
 
-const chamaModel = require('../model/chamaModel')
+const chamaModel = require('../model/chamaModel');
+
+
 
 
 
@@ -12,7 +14,7 @@ module.exports.dashboard_get = async function(req, res) {
         let selectedChama = await chamaModel.findById(chamaId);
 
         if(!selectedChama) {
-            return res.status(404).render('404');
+            return res.status(404).send('chama-not-found');
         }
 
         return res.status(200).render('members', {

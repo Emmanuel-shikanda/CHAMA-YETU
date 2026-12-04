@@ -2,6 +2,8 @@
 
 let crypto= require('crypto');
 
+let chamaMember = require('../model/chamaMemberModel');
+
 //import-chama
 
 let chama = require('../model/chamaModel');
@@ -83,6 +85,12 @@ let joinCode = crypto.randomBytes(3).toString('hex').toUpperCase();
 
 let userId = res.locals.user._id;
 
+//check if user uploaded image
+
+console.log(req.file)
+
+let coverImage = req.file ? '/uploads/chamaCovers/' + req.file.filename : null;
+
 
 //chama-data
 
@@ -98,12 +106,20 @@ let chamaData = {
   description,
   joinCode,
   createdBy:userId,
-  chairman:userId
+  chairman:userId,
+  coverImage:coverImage
 }
 
 let newChama = new chama(chamaData);
 
 await newChama.save();
+
+await chamaMember.create({
+user:userId,
+chama:newChama._id,
+status:'active',
+memberNumber:1
+})
 
 await sendingCreateChamaEmail(
   res.locals.user.email,

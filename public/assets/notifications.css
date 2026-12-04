@@ -1,0 +1,164 @@
+/* ==========================================================
+   CHAMA-YETU: NOTIFICATIONS PAGE  (assets/notifications.css)
+   Scoped under .notifications-page. Uses variables from manager.css.
+   Sidebar / navbar styles are not touched.
+   ========================================================== */
+
+.notifications-page{
+  font-family:"Plus Jakarta Sans","Poppins","Segoe UI",Arial,sans-serif;
+  display:flex; flex-direction:column; gap:16px;
+  padding:0 0 24px; min-width:0;
+}
+.notifications-page *{ box-sizing:border-box; }
+
+/* ---------- Heading ---------- */
+.notifications-page .nt-head{ display:flex; align-items:center; gap:12px; }
+.notifications-page .nt-head-ic{ color:var(--green); flex:none; }
+.notifications-page .nt-head h1{ font-size:26px; font-weight:700; color:var(--green); line-height:1.15; }
+.notifications-page .nt-head p{ font-size:14px; color:var(--muted); margin-top:3px; }
+
+/* ---------- Filter tabs (radio + label, no JavaScript) ---------- */
+.notifications-page input[type="radio"]{ position:absolute; opacity:0; width:0; height:0; pointer-events:none; }
+.notifications-page .nt-bar{ display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+.notifications-page .nt-tabs{ display:flex; flex-wrap:wrap; gap:8px; }
+.notifications-page .nt-tabs label{
+  font-size:13px; font-weight:600; color:var(--text); cursor:pointer;
+  background:var(--white); border:1px solid var(--border); border-radius:20px;
+  padding:7px 16px; transition:background .2s ease, color .2s ease, border-color .2s ease;
+}
+.notifications-page .nt-tabs label:hover{ border-color:var(--green); color:var(--green-dark); }
+#nt-all:checked ~ .nt-bar label[for="nt-all"],
+#nt-announcement:checked ~ .nt-bar label[for="nt-announcement"],
+#nt-contribution:checked ~ .nt-bar label[for="nt-contribution"],
+#nt-payout:checked ~ .nt-bar label[for="nt-payout"],
+#nt-system:checked ~ .nt-bar label[for="nt-system"]{
+  background:var(--green); border-color:var(--green); color:var(--white);
+}
+#nt-all:focus-visible ~ .nt-bar label[for="nt-all"],
+#nt-announcement:focus-visible ~ .nt-bar label[for="nt-announcement"],
+#nt-contribution:focus-visible ~ .nt-bar label[for="nt-contribution"],
+#nt-payout:focus-visible ~ .nt-bar label[for="nt-payout"],
+#nt-system:focus-visible ~ .nt-bar label[for="nt-system"]{ outline:2px solid var(--green); outline-offset:2px; }
+
+/* filtering: hide cards that don't belong to the chosen tab */
+#nt-announcement:checked ~ .nt-list .nt-item:not([data-type="announcement"]),
+#nt-contribution:checked ~ .nt-list .nt-item:not([data-type="contribution"]),
+#nt-payout:checked ~ .nt-list .nt-item:not([data-type="payout"]),
+#nt-system:checked ~ .nt-list .nt-item:not([data-type="system"]){ display:none; }
+
+.notifications-page .nt-markall{
+  display:inline-flex; align-items:center; gap:7px; cursor:pointer;
+  font:inherit; font-size:13px; font-weight:600; color:var(--text);
+  background:var(--white); border:1px solid var(--border); border-radius:20px; padding:7px 16px;
+  transition:border-color .2s ease, color .2s ease;
+}
+.notifications-page .nt-markall:hover{ border-color:var(--green); color:var(--green-dark); }
+.notifications-page .nt-markall svg{ color:var(--green); }
+.notifications-page .nt-markall:focus-visible{ outline:2px solid var(--green); outline-offset:2px; }
+
+/* ---------- Notification cards ---------- */
+.notifications-page .nt-list{ display:flex; flex-direction:column; gap:12px; }
+.notifications-page .nt-item{
+  display:flex; align-items:center; gap:14px; min-width:0;
+  background:var(--white); border:1px solid var(--border); border-radius:14px;
+  box-shadow:var(--shadow); padding:16px 18px;
+  transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.notifications-page .nt-item:hover{ transform:translateY(-3px); box-shadow:0 12px 28px rgba(22,163,74,.16), 0 3px 8px rgba(0,0,0,.05); border-color:#cfe9d8; }
+.notifications-page .nt-unread{ background:#e9f7ee; border-color:#cfe9d8; }
+
+.notifications-page .nt-ic{
+  flex:none; width:40px; height:40px; border-radius:50%;
+  display:grid; place-items:center; background:#eef0f4; color:#374151;
+}
+.notifications-page .nt-unread .nt-ic{ background:#cfeedb; color:var(--green); }
+.notifications-page .nt-ic-payout{ background:#dff5e7; color:var(--green-dark); }
+.notifications-page .nt-ic-dispute{ background:#eef0f4; color:#374151; }
+
+.notifications-page .nt-body{ flex:1; min-width:0; }
+.notifications-page .nt-body h2{ font-size:15px; font-weight:700; color:var(--text); }
+.notifications-page .nt-body p{ font-size:13px; color:#6b7280; margin-top:3px; overflow-wrap:anywhere; }
+
+.notifications-page .nt-meta{ flex:none; display:flex; align-items:center; gap:12px; }
+.notifications-page .nt-meta time{ font-size:12px; color:var(--muted); white-space:nowrap; }
+.notifications-page .nt-dot{ width:9px; height:9px; border-radius:50%; background:#cfd4da; }
+.notifications-page .nt-unread .nt-dot{ background:var(--green); box-shadow:0 0 0 3px rgba(22,163,74,.18); }
+
+/* ---------- Pagination (links, no JavaScript) ---------- */
+.notifications-page .nt-pager{ display:flex; justify-content:center; align-items:center; gap:8px; margin-top:6px; }
+.notifications-page .nt-pg{
+  font-size:13px; font-weight:600; color:var(--text);
+  background:var(--white); border:1px solid var(--border); border-radius:10px; padding:8px 16px;
+  transition:border-color .2s ease, color .2s ease;
+}
+.notifications-page .nt-pg:hover{ border-color:var(--green); color:var(--green-dark); }
+.notifications-page .nt-pg-on{ background:var(--green); border-color:var(--green); color:var(--white); padding:8px 14px; }
+.notifications-page .nt-pg-on:hover{ color:var(--white); }
+.notifications-page .nt-pg-dis{ color:var(--muted); background:#eef0f4; pointer-events:none; }
+
+/* ---------- Responsive ---------- */
+@media (max-width:640px){
+  .notifications-page .nt-item{ flex-wrap:wrap; padding:14px; }
+  .notifications-page .nt-body{ flex:1 1 calc(100% - 60px); }
+  .notifications-page .nt-meta{ width:100%; justify-content:flex-end; }
+  .notifications-page .nt-head h1{ font-size:22px; }
+}
+@media (prefers-reduced-motion:reduce){
+  .notifications-page .nt-item{ transition:none; }
+  .notifications-page .nt-item:hover{ transform:none; }
+}
+
+/* ---------- Admin: send announcement form ---------- */
+.notifications-page .nt-compose{
+  background:var(--white); border:1px solid var(--border); border-radius:16px;
+  box-shadow:var(--shadow); overflow:hidden;
+  transition:box-shadow .25s ease, border-color .25s ease;
+}
+.notifications-page .nt-compose:hover,
+.notifications-page .nt-compose[open]{ box-shadow:0 12px 28px rgba(22,163,74,.14), 0 3px 8px rgba(0,0,0,.05); border-color:#cfe9d8; }
+.notifications-page .nt-compose > summary{ list-style:none; cursor:pointer; display:flex; align-items:center; gap:14px; padding:16px 18px; }
+.notifications-page .nt-compose > summary::-webkit-details-marker{ display:none; }
+.notifications-page .nt-compose > summary:focus-visible{ outline:2px solid var(--green); outline-offset:-2px; border-radius:16px; }
+.notifications-page .nt-compose-ic{ flex:none; width:40px; height:40px; border-radius:50%; display:grid; place-items:center; background:#cfeedb; color:var(--green); }
+.notifications-page .nt-compose-t{ flex:1; min-width:0; }
+.notifications-page .nt-compose-t b{ display:block; font-size:15px; font-weight:700; color:var(--text); }
+.notifications-page .nt-compose-t small{ display:block; font-size:12.5px; color:var(--muted); margin-top:2px; }
+.notifications-page .nt-admin-tag{ flex:none; font-size:11.5px; font-weight:700; color:var(--green-dark); background:var(--green-light); border:1px solid #cfe9d8; border-radius:12px; padding:3px 10px; }
+.notifications-page .nt-chev{ flex:none; color:var(--green); transition:transform .25s ease; }
+.notifications-page .nt-compose[open] .nt-chev{ transform:rotate(180deg); }
+
+.notifications-page .nt-compose-form{ padding:4px 18px 18px; border-top:1px solid var(--border); margin-top:0; padding-top:16px; animation:nt-in .22s ease-out; }
+@keyframes nt-in{ from{ opacity:0; transform:translateY(-6px); } to{ opacity:1; transform:none; } }
+.notifications-page .nt-fg{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.notifications-page .nt-span2{ grid-column:1 / -1; }
+.notifications-page .nt-field label{ display:block; font-size:12.5px; font-weight:600; color:var(--text); margin-bottom:6px; }
+.notifications-page .nt-field input,
+.notifications-page .nt-field select,
+.notifications-page .nt-field textarea{
+  width:100%; font:inherit; font-size:13.5px; color:var(--text);
+  background:#f7faf8; border:1px solid var(--border); border-radius:10px; padding:11px 14px; outline:none;
+}
+.notifications-page .nt-field textarea{ resize:vertical; min-height:96px; }
+.notifications-page .nt-field input:focus,
+.notifications-page .nt-field select:focus,
+.notifications-page .nt-field textarea:focus{ border-color:var(--green); background:var(--white); box-shadow:0 0 0 3px rgba(22,163,74,.12); }
+.notifications-page .nt-compose-foot{ display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-top:16px; }
+.notifications-page .nt-check{ display:inline-flex; align-items:center; gap:8px; font-size:13px; color:var(--text); cursor:pointer; }
+.notifications-page .nt-check input{ width:16px; height:16px; accent-color:var(--green); }
+.notifications-page .nt-send{
+  display:inline-flex; align-items:center; gap:8px; cursor:pointer; border:0; border-radius:10px;
+  background:var(--green); color:var(--white); font:inherit; font-size:13.5px; font-weight:600; padding:11px 20px;
+  transition:background .2s ease, transform .2s ease;
+}
+.notifications-page .nt-send:hover{ background:var(--green-dark); transform:translateY(-1px); }
+.notifications-page .nt-send:focus-visible{ outline:2px solid var(--green); outline-offset:2px; }
+
+@media (max-width:640px){
+  .notifications-page .nt-fg{ grid-template-columns:minmax(0,1fr); }
+  .notifications-page .nt-admin-tag{ display:none; }
+  .notifications-page .nt-compose-foot .nt-send{ width:100%; justify-content:center; }
+}
+@media (prefers-reduced-motion:reduce){
+  .notifications-page .nt-compose, .notifications-page .nt-chev, .notifications-page .nt-send{ transition:none; }
+  .notifications-page .nt-compose-form{ animation:none; }
+}

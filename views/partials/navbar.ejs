@@ -18,20 +18,22 @@
       <!-- ===== END LIVE CLOCK ===== -->
 
       <div class="bell">
-        <img src="/assets/images/icons8-notification-100 (1).png" alt="Notifications">
-        <span class="bell-dot"></span>
+        <a href="/manager/<%= chama.id %>/notification">
+          <img src="/assets/images/icons8-notification-100 (1).png" alt="Notifications">
+          <span class="bell-dot"></span>
+        </a>
       </div>
 
       <!-- ===== PROFILE DROPDOWN (new) ===== -->
       <details class="profile-menu">
         <summary class="user" aria-label="Open profile menu">
           <img class="user-avatar"
-               src="<%= user.profilePicture || '/assets/images/icons8-avatar-100.png' %>"
+                 src="<%= user.profilePicture ? user.profilePicture :'/assets/images/icons8-avatar-100.png' %>"
                alt="<%= user.fullname %>">
           <div>
             <p class="user-name"><%= user.fullname %></p>
 
-            <% if(String(chama.chairman) === String(user.id)) { %>
+            <% if(String(chama.chairman._id) === String(user.id)) { %>
               <p class="user-role">Chairman</p>
             <% } else { %>
               <p class="user-role">member</p>
@@ -53,12 +55,8 @@
           </div>
 
           <ul class="pm-list">
-            <li><a class="pm-item" href="/profile">
+            <li><a class="pm-item" href="/manager/<%= chama.id %>/profile">
               <img src="/assets/images/icons8-avatar-100.png" alt="My profile icon"><span>My Profile</span></a></li>
-            <li><a class="pm-item" href="/account-settings">
-              <img src="/assets/images/icons8-settings-100 (1).png" alt="Account settings icon"><span>Account Settings</span></a></li>
-            <li><a class="pm-item" href="/security">
-              <img src="/assets/images/icons8-secure-100.png" alt="Security icon"><span>Security</span></a></li>
             <li><a class="pm-item" href="/notifications">
               <img src="/assets/images/icons8-notification-100 (1).png" alt="Notifications icon"><span>Notifications</span></a></li>
             <li><a class="pm-item" href="/support">
@@ -67,8 +65,7 @@
 
           <div class="pm-sep"></div>
 
-          <a class="pm-item pm-logout" href="#logout-confirm">
-            <img src="/assets/images/icons8-logout-100.png" alt="Logout icon"><span>Logout</span></a>
+      
         </nav>
       </details>
       <!-- ===== END PROFILE DROPDOWN ===== -->
@@ -93,5 +90,6 @@
       setInterval(updateClock, 1000);   // then refresh every second
     </script>
     <!-- ===== END CLOCK SCRIPT ===== -->
+     
 </body>
 </html>

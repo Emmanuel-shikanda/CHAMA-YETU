@@ -1,43 +1,52 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="/assets/manager.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="/assets/sidebar.css">
 </head>
 <body>
-    
- <aside class="sidebar">
-    <label for="menu-toggle" class="menu-close"><img src="/assets/images/icons8-close-100 (1).png" alt="Close menu"></label>
-    <div class="sidebar-brand">
-      <img class="brand-logo" src="/assets/images/icons8-teamwork-100.png "alt="Chama-Yetu logo">
-      <div>
-        <p class="brand-name">CHAMA-YETU</p>
-        <p class="brand-sub">CHAIRMAN PORTAL</p>
-      </div>
+  <aside class="sidebar">
+  <button type="button" class="menu-close" aria-label="Close menu">
+    <img src="/assets/images/icons8-close-100 (1).png" alt="">
+  </button>
+
+  <div class="sidebar-brand">
+    <img class="brand-logo" src="/assets/images/icons8-teamwork-100.png" alt="Chama-Yetu logo">
+    <div>
+      <p class="brand-name">CHAMA-YETU</p>
+      <p class="brand-sub">CHAIRMAN PORTAL</p>
     </div>
+  </div>
 
-    <p class="sidebar-heading">MANAGEMENT</p>
-    <nav class="sidebar-nav">
-      <a href="/manager/<%= chama.id %>" class="nav-link active"><img src="/assets/images/icons8-overview-100.png" alt="Dashboard icon"><span>Dashboard</span></a>
-      <a href="/manager/<%= chama.id %>/members" class="nav-link"><img src="/assets/images/icons8-management-100 (1).png" alt="Members icon"><span>Members</span></a>
-      <a href="/manager/<%= chama.id %>/contributions" class="nav-link"><img src="/assets/images/icons8-payment-100.png" alt="Contributions icon"><span>Contributions</span></a>
-      <a href="/manager/<%= chama.id %>/payouts" class="nav-link"><img src="/assets/images/icons8-payout-100.png" alt="Payouts icon"><span>Payouts</span></a>
-      <a href="/manager/<%= chama.id %>/chama-rules" class="nav-link"><img src="/assets/images/icons8-constitution-64.png" alt="Chama rules icon"><span>Chama Rules</span></a>
-      <a href="/manager/<%= chama.id %>/disputes" class="nav-link"><img src="/assets/images/icons8-law-100.png" alt="Disputes icon"><span>Disputes</span></a>
-      <a href="#" class="nav-link"><img src="/assets/images/icons8-notification-100.png" alt="Notifications icon"><span>Notifications</span></a>
-      <a href="#" class="nav-link"><img src="/assets/images/icons8-transaction-100.png" alt="Reports icon"><span>transactions</span></a>
-      <a href="#" class="nav-link"><img src="/assets/images/icons8-settings-100.png" alt="Settings icon"><span>Settings</span></a>
-      <p class="sidebar-heading">ACCOUNT</p>
-      <a href="#" class="nav-link"><img src="/assets/images/icons8-sign-out-100.png" alt="Logout icon"><span>Logout</span></a>
-    </nav>
+  <p class="sidebar-heading">MANAGEMENT</p>
+  <nav class="sidebar-nav">
+    <a href="/manager/<%= chama.id %>" class="nav-link"><img src="/assets/images/icons8-overview-100.png" alt=""><span>Dashboard</span></a>
+    <a href="/manager/<%= chama.id %>/members" class="nav-link"><img src="/assets/images/icons8-management-100 (1).png" alt=""><span>Members</span></a>
+    <a href="/manager/<%= chama.id %>/contributions" class="nav-link"><img src="/assets/images/icons8-payment-100.png" alt=""><span>Contributions</span></a>
+    <a href="/manager/<%= chama.id %>/payouts" class="nav-link"><img src="/assets/images/icons8-payout-100.png" alt=""><span>Payouts</span></a>
+    <a href="/manager/<%= chama.id %>/rules" class="nav-link"><img src="/assets/images/icons8-constitution-64.png" alt=""><span>Chama Rules</span></a>
+    <a href="/manager/<%= chama.id %>/disputes" class="nav-link"><img src="/assets/images/icons8-law-100.png" alt=""><span>Disputes</span></a>
+    <a href="/manager/<%= chama.id %>/notification" class="nav-link"><img src="/assets/images/icons8-notification-100.png" alt=""><span>Notifications</span></a>
+    <a href="/manager/<%= chama.id %>/transactions" class="nav-link"><img src="/assets/images/icons8-transaction-100.png" alt=""><span>Transactions</span></a>
+    <a href="/manager/<%= chama.id %>/settings" class="nav-link"><img src="/assets/images/icons8-settings-100.png" alt=""><span>Settings</span></a>
+    <p class="sidebar-heading">ACCOUNT</p>
+    <a href="/manager/<%= chama.id %>/profile" class="nav-link" id="side-profile"><img src="<%= user.profilePicture ||'/assets/images/icons8-profile-100.png' %>" alt="My Profile"><span>My Profile</span></a>
+    <a href="#" class="nav-link"id="side-logout"><img src="/assets/images/icons8-sign-out-100.png" alt="Logout"><span>Logout</span></a>
+    <a href="/dashboard" class="nav-link"><img src="/assets/images/icons8-back-100.png" alt=""><span>Back</span></a>
+  </nav>
 
-    <div class="sidebar-footer">
-      <span>Cycle Auto-Debit</span>
-      <span class="footer-badge">Active</span>
-    </div>
-  </aside>
+  <div class="sidebar-footer">
+    <span>Cycle Auto-Debit</span>
+    <span class="footer-badge">Active</span>
+  </div>
+</aside>
 
+<!-- Dark area behind the menu on small screens. Tapping it closes the menu. -->
+<div class="menu-overlay"></div>
+
+<!-- The JavaScript that opens and closes the menu -->
+<script src="/assets/sidebar.js"></script>
 </body>
 </html>

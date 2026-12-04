@@ -4,11 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CHAMA-YETU | Chairman Dashboard</title>
-  <link rel="stylesheet" href="/assets/manager.css">
+<link rel="stylesheet" href="/assets/manager.css">
+<link rel="stylesheet" href="/assets/sidebar.css">
+<link rel="stylesheet" href="/assets/logout-modal.css">
+
 </head>
 <body>
 <!-- Hidden checkbox: the menu button toggles it (this opens/closes the sidebar on small screens, no JavaScript needed) -->
-<input type="checkbox" id="menu-toggle" class="menu-toggle">
 <label for="menu-toggle" class="menu-overlay"></label>
 
 <div class="app">
@@ -31,7 +33,7 @@
 
         <!-- Chama profile card -->
         <article class="profile-card">
-          <img class="profile-photo" src="/assets/images/brooke-cagle--uHVRvDr7pg-unsplash.jpg" alt="Harambee Wealth Circle meeting">
+        <img class="profile-photo" src="<%= chama.coverImage || '/assets/images/brooke-cagle--uHVRvDr7pg-unsplash.jpg' %>" alt="Harambee Wealth Circle meeting">
           <div class="profile-info">
             <h2><%= chama.chamaName %></h2>
             <p><%= chama.type %> / Member &bull; <%= chama.frequency %></p>
@@ -47,7 +49,7 @@
           <article class="stat-card">
             <div class="stat-text">
               <p class="stat-label">Total Members</p>
-              <p class="stat-value">12</p>
+              <p class="stat-value"><%= totalMembers %></p>
             </div>
             <img class="stat-icon" src="/assets/images/icons8-people-100.png" alt="Members">
             <p class="stat-note stat-green">100%  Verified</p>
@@ -198,6 +200,7 @@
     </div>
   </div>
 </div>
-
+ <%- include('partials/logoout-modal') %>
+<script src="/assets/logoutModal.js"></script>
 </body>
 </html>

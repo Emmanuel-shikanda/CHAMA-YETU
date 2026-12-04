@@ -74,7 +74,12 @@ default:null
 
 resetPasswordExpires:{
     type:Date,
-    default:null}
+    default:null
+},
+profilePicture:{
+    type:String,
+    default:''
+}
 
 
 },

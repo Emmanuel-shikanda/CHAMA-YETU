@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHAMA-YETU | Payouts</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+ <link rel="stylesheet" href="/assets/manager.css">
+<link rel="stylesheet" href="/assets/sidebar.css">
+<link rel="stylesheet" href="/assets/payouts.css">
+<link rel="stylesheet" href="/assets/logout-modal.css">
+</head><body>
+<%
+  /* Sample data. Pass `slots`, `pot`, `round`, `totalRounds`, `nextRecipient`, `payoutDate`
+     from your route to replace these. status: paid | current | upcoming */
+  const slotList = (typeof slots !== 'undefined') ? slots : [
+    { slot:1, name:'David Kamau',   status:'paid',     amount:'KES 180,000', photo:'' },
+    { slot:2, name:'Grace Achieng', status:'paid',     amount:'KES 180,000', photo:'' },
+    { slot:3, name:'Halima Omar',   status:'current',  amount:'KES 180,000', photo:'' },
+    { slot:4, name:'Brian Mwangi',  status:'upcoming', amount:'KES 180,000', photo:'' },
+    { slot:5, name:'Faith Wanjiru', status:'upcoming', amount:'KES 180,000', photo:'' }
+  ];
+  const label = { paid:'Paid', current:'Current', upcoming:'Upcoming' };
+  const initials = n => n.split(' ').map(w => w[0]).join('').slice(0,2).toUpperCase();
+%>
+<div class="app">
+
+  <%-include('partials/side-bar')%>
+
+ <div class="main">
+
+  <%-include('partials/navbar')%>
+
+  <!-- MAIN CONTENT: PAYOUTS -->
+  <main class="payouts-page">
+
+   <div class="po-head">
+    <h1>Payouts</h1>
+    <p>Manage and track member payouts throughout the merry-go-round cycle.</p>
+   </div>
+
+   <!-- Summary cards -->
+   <div class="po-stats">
+    <div class="po-stat">
+     <span class="po-stat-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M9 3a2 2 0 00-2 2v1H4a2 2 0 00-2 2v11a2 2 0 002 2h16a2 2 0 002-2V8a2 2 0 00-2-2h-3V5a2 2 0 00-2-2zm0 2h6v1H9zm3 7a1.5 1.5 0 110 3 1.5 1.5 0 010-3z"/></svg></span>
+     <div><small>Current Pot</small><b><%= typeof pot !== 'undefined' ? pot : 'KES 150,000' %></b></div>
+    </div>
+    <div class="po-stat">
+     <span class="po-stat-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 00-14-4L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0014 4l2-2"/><path d="M20 20v-5h-5"/></svg></span>
+     <div><small>Current Round</small><b>Round <%= typeof round !== 'undefined' ? round : 3 %> of <%= typeof totalRounds !== 'undefined' ? totalRounds : 5 %></b></div>
+    </div>
+    <div class="po-stat">
+     <span class="po-stat-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="3.5"/><circle cx="4.5" cy="10" r="2.5"/><circle cx="19.5" cy="10" r="2.5"/><path d="M12 13c-3.5 0-6 2-6 4.5V19h12v-1.5c0-2.5-2.5-4.5-6-4.5zM4.5 13.5C2.5 13.5 1 15 1 16.7V18h3.5v-.5c0-1.4.5-2.6 1.4-3.6-.4-.2-.9-.4-1.4-.4zm15 0c-.5 0-1 .2-1.4.4.9 1 1.4 2.2 1.4 3.6v.5H23v-1.3c0-1.7-1.5-3.2-3.5-3.2z"/></svg></span>
+     <div><small>Next Recipient</small><b><%= typeof nextRecipient !== 'undefined' ? nextRecipient : 'Halima Omar' %></b></div>
+    </div>
+    <div class="po-stat">
+     <span class="po-stat-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M16 3v4M8 3v4M3 11h18"/><path d="M9 16l2 2 4-4"/></svg></span>
+     <div><small>Payout Date</small><b><%= typeof payoutDate !== 'undefined' ? payoutDate : 'Dec 15, 2026' %></b></div>
+    </div>
+   </div>
+
+   <!-- Cycle progress -->
+   <section class="po-card po-progress">
+    <div class="po-card-top">
+     <div class="po-title">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 00-14-4L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0014 4l2-2"/><path d="M20 20v-5h-5"/></svg>
+      <div>
+       <h2>Cycle Progress</h2>
+       <p>Track the current merry-go-round cycle and see who has received their payout.</p>
+      </div>
+     </div>
+     <span class="po-chip">Round 3 of 5</span>
+    </div>
+
+    <div class="po-track-wrap">
+     <div class="po-track">
+      <% slotList.forEach(function(s){ %>
+       <div class="po-slot po-slot-<%= s.status %>">
+        <span class="po-av po-av-lg">
+         <% if (s.photo) { %><img src="<%= s.photo %>" alt="<%= s.name %>"><% } else { %><%= initials(s.name) %><% } %>
+         <% if (s.status === 'current') { %><i class="po-av-play"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></i><% } %>
+        </span>
+        <strong><%= s.name %></strong>
+        <small>Slot <%= s.slot %></small>
+        <span class="po-pill po-pill-<%= s.status %>">
+         <% if (s.status === 'paid') { %><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg><% } %>
+         <% if (s.status === 'current') { %><svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg><% } %>
+         <% if (s.status === 'upcoming') { %><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><% } %>
+         <%= label[s.status] %>
+        </span>
+       </div>
+      <% }) %>
+     </div>
+    </div>
+
+    <div class="po-pager">
+     <a href="#" class="po-pg" aria-label="Previous slots"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
+     <span>Slots 1 - 5</span>
+     <a href="#" class="po-pg" aria-label="Next slots"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
+    </div>
+   </section>
+
+   <!-- Payout order table -->
+   <section class="po-card po-order">
+    <div class="po-order-head">
+     <h2>
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>
+      Payout Order
+     </h2>
+     <a href="/payouts/download" class="po-download">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+      Download
+     </a>
+    </div>
+    <div class="po-table-wrap">
+     <table class="po-table">
+      <thead><tr><th>SLOT</th><th>MEMBER</th><th>EXPECTED PAYOUT</th><th class="c">STATUS</th><th class="r">ACTION</th></tr></thead>
+      <tbody>
+       <% slotList.forEach(function(s){ %>
+       <tr class="<%= s.status === 'current' ? 'po-row-current' : '' %>">
+        <td>Slot <%= s.slot %></td>
+        <td><span class="po-who"><span class="po-av po-av-sm"><% if (s.photo) { %><img src="<%= s.photo %>" alt="<%= s.name %>"><% } else { %><%= initials(s.name) %><% } %></span><b><%= s.name %></b></span></td>
+        <td><b><%= s.amount %></b></td>
+        <td class="c"><span class="po-pill po-pill-<%= s.status %> po-pill-t"><%= label[s.status] %></span></td>
+        <td class="r"><a href="/payouts/<%= s.slot %>" class="po-view">View</a></td>
+       </tr>
+       <% }) %>
+      </tbody>
+     </table>
+    </div>
+   </section>
+
+  </main>
+ </div>
+</div>
+
+ <%- include('partials/logoout-modal') %>
+<script src="/assets/logoutModal.js"></script>
+
+</body>
+</html>

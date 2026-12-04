@@ -9,9 +9,8 @@ app.get('/',function(req,res){
 res.render('home');
 })
 
-
-app.get('/members',function(req,res){
-res.render('members');
+app.get('/payouts',function(req,res){
+res.render('payouts');
 })
 
 

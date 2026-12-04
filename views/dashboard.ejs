@@ -11,6 +11,7 @@
   <!-- Your colours and fonts first, then the dashboard styles -->
   <link rel="stylesheet" href="/assets/styles.css">
   <link rel="stylesheet" href="/assets/dashboard.css">
+  <link rel="stylesheet" type="text/css" href="/assets/logout-modal.css">
 </head>
 <body class="dash-body">
 
@@ -105,7 +106,7 @@
               <%=chama.frequency %>
               <%=chama.status %>
             </span>
-            <a href="/manager/<%= chama.id %>" class="dash-round-btn" aria-label="Open chama">↗</a>
+            <a href="/manager/<%= chama.id %>/portal" class="dash-round-btn" aria-label="Open chama">↗</a>
           </div>
         </article>
       <% }); %>
@@ -152,11 +153,16 @@
         <p>Set up the basics now. You can change most of these later.</p>
       </header>
 
-      <form class="dash-form" action="/dashboard" method="POST" id="create-chama-form">
+      <form class="dash-form" action="/dashboard" method="POST" id="create-chama-form" enctype="multipart/form-data">
+
+        <!-- Error message -->
 
        <% if (typeof error !== 'undefined' ) { %>
   <div class="error-message"><%= error %></div>
          <% } %>
+
+        
+
 
 
         <div class="dash-field">
@@ -171,6 +177,8 @@
             <option value="merry-go-round">Merry-go-round (rotation)</option>
           </select>
         </div>
+
+        
 
         <div class="dash-field-row">
 
@@ -235,11 +243,18 @@
           <textarea id="cc-desc" name="description" rows="3" maxlength="300" placeholder="What is this chama for? Add any rules members should know."></textarea>
         </div>
 
+        <div class="dash-field">
+          <label for="cc-code" id="cover-image-label">Chama cover image</label>
+          <input type="file" id="cover-image" name="coverImage" accept="image/*" >
+         </div>
+
+
         <div class="dash-modal-actions">
           <a href="#" class="dash-btn dash-btn-light">Cancel</a>
           <button type="submit" class="dash-btn dash-btn-green">Create chama</button>
         </div>
 
+         
       </form>
     </div>
   </div>
@@ -258,7 +273,7 @@
         <p>Enter the code you received from a chama official.</p>
       </header>
 
-      <form class="dash-form" action="/dashboard" method="POST">
+      <form class="dash-form" action="/dashboard" method="POST" >
 
         <div class="dash-field">
           <label for="jc-code">Invitation code</label>
@@ -303,7 +318,8 @@
       </form>
     </div>
   </div>
-
+<!-- Logout confirmation modal -->
+ 
   <script src="/assets/dashboard.js" ></script>
 </body>
 </html>
