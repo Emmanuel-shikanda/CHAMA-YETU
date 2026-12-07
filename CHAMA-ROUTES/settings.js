@@ -20,6 +20,12 @@ settings.get('/manager/:id/settings',checkUser,routerProtection,settingsControll
 settings.post('/manager/:id/settings',checkUser,routerProtection,upload.single('cover'),settingsController.settings_post);
 
 
+settings.post('/manager/:id/settings/delete',checkUser,routerProtection,settingsController.delete_cover);
+
+
+settings.post('/manager/:id/settings/regeneratenewcode',checkUser,routerProtection,settingsController.regenerate_code);
+
+
 
 
 

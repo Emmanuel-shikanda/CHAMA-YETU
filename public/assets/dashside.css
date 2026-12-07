@@ -1,0 +1,98 @@
+/* ==========================================================
+   CHAMA-YETU: MEMBER SIDEBAR  (assets/member-sidebar.css)
+   Own class names (ms-*), so it never clashes with sidebar.css.
+   Icons and logo are <img> tags: add your own files.
+   Flat green. On small screens it becomes a slide-in drawer
+   opened by a hamburger button (CSS only, no JavaScript).
+   ========================================================== */
+
+.ms-sidebar{
+  --ms-glass:rgba(16,150,74,.86);      /* glass tint: change this to recolour (last number = see-through) */
+  --ms-glass-hover:rgba(255,255,255,.16);
+  --ms-width:236px;
+  font-family:"Plus Jakarta Sans","Poppins","Segoe UI",Arial,sans-serif;
+  flex:none; width:var(--ms-width); height:100%;
+  display:flex; flex-direction:column; gap:6px;
+  background:var(--ms-glass); color:#fff;
+  -webkit-backdrop-filter:blur(18px) saturate(160%); backdrop-filter:blur(18px) saturate(160%);
+  border:1px solid rgba(255,255,255,.45);
+  box-shadow:0 12px 32px rgba(15,100,50,.28), inset 0 1px 0 rgba(255,255,255,.45);
+  border-radius:20px; padding:20px 14px;
+  overflow-y:auto; overflow-x:hidden;
+}
+.ms-sidebar *{ box-sizing:border-box; }
+.ms-sidebar a{ color:inherit; text-decoration:none; }
+
+/* ---------- Logo ---------- */
+.ms-brand{ display:flex; align-items:center; gap:11px; padding:2px 6px 18px; margin-bottom:4px; border-bottom:1px solid rgba(255,255,255,.22); }
+.ms-logo{ flex:none; width:40px; height:40px; border-radius:50%; background:rgba(255,255,255,.22); border:1px solid rgba(255,255,255,.4); display:grid; place-items:center; overflow:hidden; }
+.ms-logo img{ width:24px; height:24px; object-fit:contain; display:block; }
+.ms-brand-t{ min-width:0; }
+.ms-brand-t b{ display:block; font-size:15px; font-weight:700; letter-spacing:.02em; line-height:1.2; }
+.ms-brand-t small{ display:block; font-size:9.5px; font-weight:600; letter-spacing:.1em; color:#d3f5df; margin-top:2px; }
+
+/* ---------- Menu ---------- */
+.ms-label{ font-size:10.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#d3f5df; padding:12px 12px 6px; }
+.ms-nav{ display:flex; flex-direction:column; gap:4px; }
+.ms-item{ display:flex; align-items:center; gap:12px; padding:11px 14px; border-radius:999px; font-size:13.5px; font-weight:600; color:#fff; transition:background .2s ease; }
+.ms-item:hover{ background:var(--ms-glass-hover); }
+.ms-item:focus-visible{ outline:2px solid #fff; outline-offset:2px; }
+.ms-item span{ min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+/* icon images: forced white so any colour of icon works */
+.ms-ic{ flex:none; width:18px; height:18px; object-fit:contain; display:block; filter:brightness(0) invert(1); }
+
+/* active item: white pill, green text, green icon */
+.ms-active, .ms-active:hover{ background:rgba(255,255,255,.92); color:#0f8a43; box-shadow:0 4px 12px rgba(0,0,0,.10); }
+.ms-active .ms-ic{ filter:brightness(0) saturate(100%) invert(38%) sepia(95%) saturate(1200%) hue-rotate(100deg) brightness(92%) contrast(95%); }
+
+/* ---------- Drawer controls (hidden on desktop) ---------- */
+.ms-toggle{ position:absolute; opacity:0; width:1px; height:1px; pointer-events:none; }
+.ms-burger, .ms-overlay, .ms-close{ display:none; }
+
+@media (max-width:1024px){
+  /* hamburger button */
+  .ms-burger{
+    display:grid; place-items:center; cursor:pointer;
+    position:fixed; top:14px; left:14px; z-index:60;
+    width:42px; height:42px; border-radius:12px;
+    background:#fff; border:1px solid #e5e7eb; box-shadow:0 2px 8px rgba(0,0,0,.10);
+  }
+  .ms-burger span, .ms-burger span::before, .ms-burger span::after{
+    display:block; width:18px; height:2px; border-radius:2px; background:#14532d; content:""; position:relative;
+  }
+  .ms-burger span::before{ position:absolute; top:-6px; left:0; }
+  .ms-burger span::after{ position:absolute; top:6px; left:0; }
+  .ms-toggle:focus-visible ~ .ms-burger{ outline:2px solid var(--green); outline-offset:2px; }
+
+  /* sidebar slides in from the left */
+  .ms-sidebar{
+    position:fixed; top:0; left:0; bottom:0; z-index:90;
+    width:min(280px,84vw); height:100%; height:100dvh;
+    border-radius:0 20px 20px 0; padding-top:22px;
+    --ms-glass:rgba(16,150,74,.62);
+    -webkit-backdrop-filter:blur(22px) saturate(170%); backdrop-filter:blur(22px) saturate(170%);
+    transform:translateX(-105%); visibility:hidden;
+    transition:transform .28s ease, visibility 0s linear .28s;
+    box-shadow:none;
+    border-left:0;
+  }
+  .ms-toggle:checked ~ .ms-sidebar{ transform:none; visibility:visible; transition:transform .28s ease, visibility 0s; box-shadow:0 0 40px rgba(0,0,0,.25); }
+
+  /* dark backdrop (click to close) */
+  .ms-overlay{ display:block; position:fixed; inset:0; z-index:80; background:rgba(17,24,39,.45); opacity:0; visibility:hidden; transition:opacity .28s ease, visibility 0s linear .28s; cursor:pointer; }
+  .ms-toggle:checked ~ .ms-overlay{ opacity:1; visibility:visible; transition:opacity .28s ease, visibility 0s; }
+
+  /* close (x) inside the drawer */
+  .ms-close{ display:grid; place-items:center; position:absolute; top:12px; right:12px; width:32px; height:32px; border-radius:50%; background:rgba(255,255,255,.2); color:#fff; font-size:22px; line-height:1; cursor:pointer; }
+  .ms-close:hover{ background:rgba(255,255,255,.32); }
+  .ms-brand{ padding-right:34px; }
+}
+@media (prefers-reduced-motion:reduce){
+  .ms-sidebar, .ms-overlay, .ms-item{ transition:none; }
+}
+
+/* browsers without backdrop-filter get a solid green sidebar */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .ms-sidebar{ background:#12a150; }
+}

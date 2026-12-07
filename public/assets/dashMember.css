@@ -1,0 +1,184 @@
+/* ==========================================================
+   CHAMA-YETU: MEMBER DASHBOARD  (assets/member-dashboard.css)
+   Scoped under .member-dashboard. Uses variables from manager.css.
+   Pure white page, white cards, neutral borders, flat colours.
+   Green is used only for accents, so it stands out.
+   ========================================================== */
+
+/* pure white page behind everything (only on this page) */
+html:has(.member-dashboard) body{ background:#ffffff; }
+
+.member-dashboard{
+  --md-ink:#111827;          /* headings and values */
+  --md-text:#374151;         /* body text */
+  --md-muted:#6b7280;        /* labels */
+  --md-line:#e5e7eb;         /* borders */
+  --md-row:#d9ecdf;         /* dividers */
+  --md-tint:#f1faf4;        /* pale green card background */
+  --md-tint-line:#c9e6d4;   /* green card border */
+  --md-panel:#ffffff;        /* small panels inside green cards */
+  --md-card-shadow:0 1px 3px rgba(21,128,61,.08), 0 6px 16px rgba(21,128,61,.08);
+  --md-green:#16a34a;        /* bright green: main brand green */
+  --md-forest:#14532d;       /* deep green: primary button */
+  --md-emerald:#0d9f6e;      /* teal-leaning green: withdraw button */
+  font-family:"Plus Jakarta Sans","Poppins","Segoe UI",Arial,sans-serif;
+  display:flex; flex-direction:column; gap:16px;
+  padding:0 0 24px; min-width:0;
+}
+.member-dashboard *{ box-sizing:border-box; }
+
+/* ---------- Greeting ---------- */
+.member-dashboard .md-head{ display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+.member-dashboard .md-head h1{ font-size:24px; font-weight:700; color:var(--md-ink); line-height:1.2; }
+.member-dashboard .md-head p{ font-size:13.5px; color:var(--md-muted); margin-top:3px; }
+.member-dashboard .md-chama-badge{ display:inline-flex; align-items:center; gap:9px; background:var(--md-tint); border:1px solid var(--md-tint-line); border-radius:12px; box-shadow:var(--md-card-shadow); padding:8px 14px; }
+.member-dashboard .md-chama-badge i{ width:8px; height:8px; border-radius:50%; background:var(--md-green); }
+.member-dashboard .md-chama-badge b{ font-size:13px; font-weight:600; color:var(--md-ink); }
+.member-dashboard .md-chama-badge span{ font-size:11.5px; font-weight:600; color:var(--md-forest); background:#d3eedd; border-radius:8px; padding:2px 9px; }
+
+/* ---------- Account cards ---------- */
+.member-dashboard .md-accounts{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.member-dashboard .md-acc{ border-radius:16px; padding:20px 22px; min-width:0; display:flex; flex-direction:column; }
+.member-dashboard .md-acc-top{ display:flex; justify-content:space-between; align-items:center; }
+.member-dashboard .md-acc-label{ font-size:11.5px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; }
+.member-dashboard .md-acc-ic{ width:36px; height:36px; border-radius:50%; display:grid; place-items:center; }
+.member-dashboard .md-acc-amt{ font-size:30px; font-weight:700; margin-top:10px; line-height:1.15; }
+.member-dashboard .md-acc-sub{ font-size:14px; margin-top:4px; }
+.member-dashboard .md-acc-foot{ display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-top:auto; padding-top:18px; }
+.member-dashboard .md-acc-foot small{ font-size:12px; }
+
+.member-dashboard .md-acc-savings{ background:#15803d; color:#fff; }
+.member-dashboard .md-acc-savings .md-acc-label{ color:#bbf7d0; }
+.member-dashboard .md-acc-savings .md-acc-ic{ background:rgba(255,255,255,.18); color:#fff; }
+.member-dashboard .md-acc-savings .md-acc-sub{ color:#dcfce7; }
+.member-dashboard .md-acc-savings small{ color:#bbf7d0; }
+
+.member-dashboard .md-acc-personal{ background:var(--md-tint); border:1px solid var(--md-tint-line); box-shadow:var(--md-card-shadow); color:var(--md-ink); }
+.member-dashboard .md-acc-personal .md-acc-label{ color:#15803d; }
+.member-dashboard .md-acc-personal .md-acc-ic{ background:#d3eedd; color:#15803d; }
+.member-dashboard .md-acc-personal .md-acc-sub, .member-dashboard .md-acc-personal small{ color:var(--md-muted); }
+
+/* ---------- Buttons: three clearly different greens ---------- */
+.member-dashboard .md-btn{ display:inline-flex; align-items:center; justify-content:center; font-size:12.5px; font-weight:600; border-radius:9px; padding:9px 16px; white-space:nowrap; border:1px solid transparent; transition:background .2s ease, border-color .2s ease; }
+.member-dashboard .md-btn:focus-visible{ outline:2px solid var(--md-forest); outline-offset:2px; }
+.member-dashboard .md-btn-white{ background:#fff; color:#15803d; }
+.member-dashboard .md-btn-white:hover{ background:#f0fdf4; }
+.member-dashboard .md-btn-green{ background:var(--md-emerald); color:#fff; }          /* Withdraw to M-Pesa */
+.member-dashboard .md-btn-green:hover{ background:#0b8a5f; }
+.member-dashboard .md-btn-forest{ background:var(--md-forest); color:#fff; }          /* Make Contribution */
+.member-dashboard .md-btn-forest:hover{ background:#0f3d21; }
+
+/* ---------- Stats row (chama photo first) ---------- */
+.member-dashboard .md-stats{ display:grid; grid-template-columns:minmax(0,1.15fr) repeat(4,minmax(0,1fr)); gap:14px; }
+.member-dashboard .md-photo{ position:relative; min-height:128px; border-radius:16px; overflow:hidden; border:1px solid var(--md-tint-line); background:#1f7a45; box-shadow:var(--md-card-shadow); }
+.member-dashboard .md-photo img, .member-dashboard .md-photo-art{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.member-dashboard .md-photo-name{ position:absolute; left:10px; right:10px; bottom:10px; background:rgba(17,24,39,.72); color:#fff; font-size:13px; font-weight:600; border-radius:8px; padding:7px 12px; }
+.member-dashboard .md-stat{ display:flex; flex-direction:column; min-width:0; background:var(--md-tint); border:1px solid var(--md-tint-line); border-radius:16px; box-shadow:var(--md-card-shadow); padding:14px 16px; }
+.member-dashboard .md-stat-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
+.member-dashboard .md-stat small{ font-size:11.5px; color:var(--md-muted); }
+.member-dashboard .md-stat-ic{ flex:none; width:30px; height:30px; border-radius:50%; background:var(--md-green); color:#fff; display:grid; place-items:center; }
+.member-dashboard .md-stat b{ font-size:21px; font-weight:700; color:var(--md-ink); line-height:1.2; margin-top:4px; overflow-wrap:anywhere; }
+.member-dashboard .md-stat em{ font-style:normal; font-size:11.5px; font-weight:500; color:var(--md-muted); margin-top:auto; padding-top:10px; }
+.member-dashboard .md-stat .md-good{ color:#15803d; font-weight:700; }
+.member-dashboard .md-stat .md-warn{ color:#d97706; font-weight:700; }
+
+/* ---------- Cards ---------- */
+.member-dashboard .md-two{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.member-dashboard .md-card{ background:var(--md-tint); border:1px solid var(--md-tint-line); border-radius:16px; box-shadow:var(--md-card-shadow); padding:20px 22px; min-width:0; display:flex; flex-direction:column; }
+.member-dashboard .md-card-head{ display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:16px; }
+.member-dashboard .md-card-head h2{ font-size:15.5px; font-weight:700; color:var(--md-ink); }
+.member-dashboard .md-link{ font-size:12px; font-weight:600; color:#15803d; white-space:nowrap; }
+.member-dashboard .md-link:hover{ text-decoration:underline; }
+.member-dashboard .md-pill{ display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; border-radius:10px; padding:4px 12px; }
+.member-dashboard .md-pill-pending{ background:#fff4dc; color:#b45f06; border:1px solid #f6dca3; }
+.member-dashboard .md-pill-pending i{ width:7px; height:7px; border-radius:50%; background:currentColor; }
+.member-dashboard .md-pill-slot{ background:#d3eedd; color:var(--md-forest); }
+
+.member-dashboard .md-info3{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; padding-bottom:16px; border-bottom:1px solid var(--md-row); }
+.member-dashboard .md-info3 small{ display:block; font-size:11.5px; color:var(--md-muted); }
+.member-dashboard .md-info3 b{ display:block; font-size:14px; font-weight:700; color:var(--md-ink); margin-top:4px; }
+.member-dashboard .md-info3 .md-big{ font-size:18px; }
+.member-dashboard .md-card-foot{ display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-top:auto; padding-top:16px; }
+.member-dashboard .md-card-foot small{ font-size:12px; color:var(--md-muted); }
+.member-dashboard .md-card-foot .md-btn{ padding:11px 22px; font-size:13.5px; }
+.member-dashboard .md-recipient{ font-size:14px; font-weight:700; color:#15803d; }
+
+/* ---------- Activity ---------- */
+.member-dashboard .md-activity{ list-style:none; display:flex; flex-direction:column; }
+.member-dashboard .md-activity li{ display:flex; justify-content:space-between; align-items:center; gap:12px; padding:13px 0; border-bottom:1px solid var(--md-row); }
+.member-dashboard .md-activity li:last-child{ border-bottom:0; padding-bottom:0; }
+.member-dashboard .md-activity li:first-child{ padding-top:2px; }
+.member-dashboard .md-activity b{ display:block; font-size:13.5px; font-weight:600; color:var(--md-ink); }
+.member-dashboard .md-activity small{ display:block; font-size:11.5px; color:var(--md-muted); margin-top:2px; }
+.member-dashboard .md-amt{ font-size:13.5px; font-weight:700; white-space:nowrap; }
+.member-dashboard .md-amt-in{ color:#15803d; }
+.member-dashboard .md-amt-out{ color:var(--md-ink); }
+
+/* ---------- Announcements ---------- */
+.member-dashboard .md-news{ display:flex; flex-direction:column; gap:10px; }
+.member-dashboard .md-news-i{ background:var(--md-panel); border:1px solid var(--md-tint-line); border-radius:10px; padding:12px 14px; }
+.member-dashboard .md-news-top{ display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.member-dashboard .md-news-tag{ font-size:11px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; }
+.member-dashboard .md-news-chair{ color:#15803d; }
+.member-dashboard .md-news-meeting{ color:#4b5563; }
+.member-dashboard .md-news-reminder{ color:#d97706; }
+.member-dashboard .md-news-top time{ font-size:11.5px; color:var(--md-muted); }
+.member-dashboard .md-news-i b{ display:block; font-size:13.5px; font-weight:700; color:var(--md-ink); margin-top:5px; }
+.member-dashboard .md-news-i p{ font-size:12px; color:var(--md-muted); margin-top:2px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width:1180px){
+  .member-dashboard .md-stats{ grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .member-dashboard .md-photo{ grid-column:1 / -1; min-height:150px; }
+}
+@media (max-width:1024px){
+  /* leave room for the floating menu button on the left */
+  .member-dashboard{ padding-top:4px; }
+}
+@media (max-width:900px){
+  .member-dashboard .md-accounts, .member-dashboard .md-two{ grid-template-columns:minmax(0,1fr); }
+  .member-dashboard .md-stats{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:560px){
+  .member-dashboard .md-head h1{ font-size:21px; }
+  .member-dashboard .md-acc-amt{ font-size:26px; }
+  .member-dashboard .md-info3{ grid-template-columns:minmax(0,1fr); }
+  .member-dashboard .md-card-foot .md-btn, .member-dashboard .md-acc-foot .md-btn{ width:100%; }
+}
+@media (prefers-reduced-motion:reduce){
+  .member-dashboard .md-btn{ transition:none; }
+}
+
+/* ==========================================================
+   PHONE: savings + personal account as a swipe carousel
+   (CSS scroll-snap only, no JavaScript). One card is visible
+   at a time; the small bar below shows which one you are on.
+   ========================================================== */
+.member-dashboard .md-acc-wrap{ min-width:0; timeline-scope:--md-acc; }
+.member-dashboard .md-acc-ind{ display:none; }
+
+@media (max-width:700px){
+  .member-dashboard .md-accounts{
+    display:flex; gap:12px;
+    overflow-x:auto; overflow-y:hidden;
+    scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch;
+    overscroll-behavior-x:contain;
+    scrollbar-width:none;
+    scroll-timeline:--md-acc x;
+  }
+  .member-dashboard .md-accounts::-webkit-scrollbar{ display:none; }
+  .member-dashboard .md-acc{ flex:0 0 100%; scroll-snap-align:center; scroll-snap-stop:always; }
+
+  /* the app opens on the Personal Account; swipe left for Savings.
+     To open on Savings instead, delete the two order lines below. */
+  .member-dashboard .md-acc-personal{ order:1; }
+  .member-dashboard .md-acc-savings{ order:2; }
+
+  /* small progress bar under the cards */
+  .member-dashboard .md-acc-ind{ display:block; position:relative; width:64px; height:5px; margin:12px auto 0; border-radius:5px; background:#cfe5d7; overflow:hidden; }
+  .member-dashboard .md-acc-thumb{ display:block; width:50%; height:100%; border-radius:5px; background:var(--md-green); }
+  @supports (animation-timeline: --md-acc){
+    .member-dashboard .md-acc-thumb{ animation:md-thumb linear both; animation-timeline:--md-acc; }
+  }
+}
+@keyframes md-thumb{ from{ transform:translateX(0); } to{ transform:translateX(100%); } }

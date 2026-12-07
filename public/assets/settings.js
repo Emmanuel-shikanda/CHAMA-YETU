@@ -1,41 +1,36 @@
+    
+
 const coverInput = document.getElementById('st-cover-file');
 
+coverInput.addEventListener('change', function() {
 
+    const file = coverInput.files[0];
 
-coverInput.addEventListener('change',function(){
+    if (!file) {
+        return;
+    }
 
-const file = coverInput.files[0];
+    // Check image type
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+        showMessage('Please select a JPG, PNG or WEBP image.', 'error');
+        coverInput.value = '';
+        return;
+    }
 
-console.log(file.size)
+    // Check image size (4 MB)
+    if (file.size > 4 * 1024 * 1024) {
+        showMessage('Image size must not exceed 4 MB.', 'error');
+        coverInput.value = '';
+        return;
+    }
 
-if(!file){
-return;
+    const preview = document.getElementById('st-cover-preview');
 
-}
+    const imageUrl = URL.createObjectURL(file);
 
-if(!file.type.startsWith('image/')){
-showMessage('please select a valid image.','error');
-coverInput.value=''
-return;
+    preview.src = imageUrl;
 
-}
-//if file size is great than 5mb
-
-if(file.size >= 4 * 1024 * 1024){
-showMessage('image size must not exceed 3mb','error');
-coverInput.value='';
-return
-
-}
-
-const preview = document.getElementById('st-cover-preview');
-
-const imageUrl = URL.createObjectURL(file);
-
-preview.src=imageUrl;
-
-
-})
+});
 
 
 const chamaName = document.getElementById('c-name');
@@ -65,6 +60,61 @@ chamaForm.addEventListener('submit', function(event) {
 
 });
 
+
+
+
+let regenerateCode = document.getElementById('regenerate-code');
+
+regenerateCode.addEventListener('click',function(){
+
+    let chamaId = regenerateCode.dataset.chamaId;
+
+fetch('/manager/'+ chamaId +'/settings/regeneratenewcode',{method:"POST"})
+.then(function(res){
+return res.json();
+})
+.then(function(data){
+if(data.success){
+
+
+showMessage(data.message,'success');
+
+window.location.reload();
+
+}else{
+showMessage(data.message,'error');
+}
+
+
+})
+.catch(function(err){
+console.log(err)
+
+})
+
+})
+
+
+let copyCodeBtn = document.getElementById('copy-code-btn');
+
+copyCodeBtn.addEventListener('click',function(){
+
+const joinCode = document.querySelector('.st-code-main b').textContent.trim();
+
+navigator.clipboard.writeText(joinCode)
+
+.then(function(){
+showMessage('code copied successfully!','success');
+
+})
+.catch(function(err){
+console.log(err)
+showMessage('could not copy code','error');
+
+})
+
+
+})
 
 
 

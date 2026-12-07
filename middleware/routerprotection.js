@@ -3,6 +3,8 @@ let User = require('../model/user');
 
 let jwt = require('jsonwebtoken');
 
+let notificationModel = require('../model/notificationsModule')
+
 
 
 function routerProtection(req,res,next){
@@ -47,6 +49,16 @@ jwt.verify(token,"my-chama-secret", async  function(err,decodeToken){
 else{
 
     let user =await User.findById(decodeToken.id);
+
+    res.locals.unreadCount=await notificationModel.countDocuments({
+        recipient:user._id,
+        isRead:false,
+        $or:[
+          {chama:req.params.is},
+          {chama:{$exists:false}}
+
+        ]
+    })
 
     res.locals.user = user;
 

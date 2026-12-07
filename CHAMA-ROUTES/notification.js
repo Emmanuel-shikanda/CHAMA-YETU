@@ -2,7 +2,6 @@ let Route = require('express');
 
 let notifications = Route();
 
-let upload = require('../middleware/profileUpload');
 
 let {routerProtection,checkUser} = require('../middleware/routerprotection');
 
@@ -14,12 +13,16 @@ notifications.get('/manager/:id/notification',checkUser,routerProtection,notific
 
 
 
+notifications.post('/manager/:id/notification',checkUser,routerProtection,notificationController.notifications_post);
+
+
+notifications.post('/manager/:id/notification/delete/:notificationId',checkUser,routerProtection,notificationController.notifications_delete);
 
 
 
+notifications.post('/manager/:id/notification/read/:notificationId',checkUser,routerProtection,notificationController.markasread_post)
 
-
-
+notifications.post('/manager/:id/notification/all-read',checkUser,routerProtection,notificationController.allread_post);
 
 
 

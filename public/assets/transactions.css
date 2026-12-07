@@ -5,7 +5,7 @@
    ========================================================== */
 
 .transactions-page{
-  --tx-ink:#0b3d1f;
+  --tx-ink:#1b9f50;
   --tx-line:#bfe6cd;
   font-family:"Plus Jakarta Sans","Poppins","Segoe UI",Arial,sans-serif;
   display:flex; flex-direction:column; gap:16px;
@@ -51,13 +51,13 @@
 .transactions-page .tx-stat b{ display:block; font-size:22px; font-weight:700; color:var(--c-ink); margin-top:8px; line-height:1.2; }
 .transactions-page .tx-stat em{ display:block; font-style:normal; font-size:12.5px; color:var(--c-fg); margin-top:3px; opacity:.9; }
 /* 1 emerald */
-.transactions-page .tx-s1{ --c-bg:#ecfdf3; --c-bd:#8adcab; --c-ic:#cdf3dc; --c-fg:#15803d; --c-ink:#0b3d1f; }
+.transactions-page .tx-s1{ --c-bg:#ecfdf3; --c-bd:#8adcab; --c-ic:#cdf3dc; --c-fg:#15803d; --c-ink:#2bcf6d; }
 /* 2 teal-green */
 .transactions-page .tx-s2{ --c-bg:#e8faf6; --c-bd:#84d9c8; --c-ic:#c6f1e8; --c-fg:#0f766e; --c-ink:#0a3b37; }
 /* 3 lime / olive-green (pending) */
 .transactions-page .tx-s3{ --c-bg:#f4fadf; --c-bd:#c5df7c; --c-ic:#e5f3b4; --c-fg:#4d7c0f; --c-ink:#2b4508; }
 /* 4 deep forest / sage */
-.transactions-page .tx-s4{ --c-bg:#eaf3ec; --c-bd:#9fc4a8; --c-ic:#cfe5d4; --c-fg:#14532d; --c-ink:#0b2f19; }
+.transactions-page .tx-s4{ --c-bg:#eaf3ec; --c-bd:#9fc4a8; --c-ic:#cfe5d4; --c-fg:#1f9e52; --c-ink:#208d4a; }
 
 /* ---------- Filter bar ---------- */
 .transactions-page input[type="radio"]{ position:absolute; opacity:0; width:0; height:0; pointer-events:none; }
@@ -68,7 +68,7 @@
 }
 .transactions-page .tx-tabs{ display:flex; flex-wrap:wrap; gap:6px; }
 .transactions-page .tx-tabs label{
-  font-size:13px; font-weight:600; color:#2f5d43; cursor:pointer; white-space:nowrap;
+  font-size:13px; font-weight:600; color:#379f64; cursor:pointer; white-space:nowrap;
   padding:8px 14px; border-radius:10px; border:1.5px solid transparent;
   transition:background .2s ease, color .2s ease, border-color .2s ease;
 }
@@ -79,7 +79,7 @@
 #tx-completed:checked ~ .tx-filter label[for="tx-completed"],
 #tx-pending:checked ~ .tx-filter label[for="tx-pending"],
 #tx-failed:checked ~ .tx-filter label[for="tx-failed"]{
-  background:var(--green); color:#fff; border-color:var(--green); box-shadow:0 4px 10px rgba(22,163,74,.28);
+  background:var(--green); color:#fff; border-color:var(--green); box-shadow:0 4px 10px rgba(20, 220, 94, 0.28);
 }
 #tx-all:focus-visible ~ .tx-filter label[for="tx-all"],
 #tx-contribution:focus-visible ~ .tx-filter label[for="tx-contribution"],
@@ -119,7 +119,7 @@
 
 .transactions-page .tx-type{ display:inline-flex; align-items:center; gap:8px; font-weight:600; }
 .transactions-page .tx-type svg{ width:24px; height:24px; padding:5px; border-radius:8px; }
-.transactions-page .tx-type-contribution svg{ background:#d8f5e3; color:#15803d; }
+.transactions-page .tx-type-contribution svg{ background:#d8f5e3; color:#1a9848; }
 .transactions-page .tx-type-payout svg{ background:#cdeee8; color:#0f766e; }
 
 .transactions-page .tx-pill{ display:inline-flex; align-items:center; gap:7px; font-size:12px; font-weight:600; border-radius:14px; padding:4px 12px; }

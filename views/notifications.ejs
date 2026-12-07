@@ -6,6 +6,7 @@
 <link rel="stylesheet" href="/assets/sidebar.css">
 <link rel="stylesheet" href="/assets/notifications.css">
 <link rel="stylesheet" href="/assets/logout-modal.css">
+<link rel="stylesheet" href="/css/message-handler.css">
 </head><body>
 <%
   /* Sample data. Pass `notifications` from your route to replace it.
@@ -21,13 +22,14 @@
   const unreadCount = list.filter(n => n.unread).length;
   /* Pass isAdmin (true for the Chairman / admin) from your route. Also check the role
      again in the POST /notifications/send route, because hiding the form is not security. */
-  const canSend = (typeof isAdmin !== 'undefined') ? isAdmin : true;
+  const canSend = (typeof isAdmin !== 'undefined') ? isAdmin : false;
 %>
 <div class="app">
 
   <%-include('partials/side-bar')%>
 
  <div class="main">
+    <%-include('partials/global-message')%>
 
   <%-include('partials/navbar')%>
 
@@ -38,7 +40,7 @@
     <svg class="nt-head-ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>
     <div>
      <h1>Notifications</h1>
-     <p>Stay updated with the latest activities and announcements from your chama.</p>
+     
     </div>
    </div>
 
@@ -48,11 +50,11 @@
    <details class="nt-compose">
     <summary>
      <span class="nt-compose-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3 10v4a1 1 0 001 1h2l4 4h2v-5l8 3V5l-8 3H4a1 1 0 00-1 1z"/></svg></span>
-     <span class="nt-compose-t"><b>Send Announcement</b><small>Notify your members about meetings, reminders and updates.</small></span>
+     <span class="nt-compose-t"><b>Send Announcement</b></span>
      <span class="nt-admin-tag">Admin only</span>
      <svg class="nt-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
     </summary>
-    <form action="/notifications/send" method="POST" class="nt-compose-form">
+    <form action="/manager/<%= chama._id %>/notification/" method="POST" class="nt-compose-form">
      <div class="nt-fg">
       <div class="nt-field nt-span2">
        <label for="nt-title">Title</label>
@@ -70,9 +72,7 @@
       <div class="nt-field">
        <label for="nt-audience">Send to</label>
        <select id="nt-audience" name="audience">
-        <option value="all" selected>All members</option>
         <option value="active">Active members only</option>
-        <option value="pending">Members with pending contributions</option>
        </select>
       </div>
       <div class="nt-field nt-span2">
@@ -81,7 +81,7 @@
       </div>
      </div>
      <div class="nt-compose-foot">
-      <label class="nt-check"><input type="checkbox" name="sendSms" value="1"> Also send as SMS</label>
+    
       <button type="submit" class="nt-send">
        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>
        Send Announcement
@@ -106,7 +106,7 @@
      <label for="nt-payout">Payouts</label>
      <label for="nt-system">System</label>
     </div>
-    <form action="/notifications/read-all" method="POST">
+    <form action="/manager/<%= chama._id %>/notification/all-read" method="POST">
      <button type="submit" class="nt-markall">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>
       Mark All as Read
@@ -115,6 +115,26 @@
    </div>
 
    <div class="nt-list">
+
+ <% if (list.length === 0) { %>
+
+        <div class="nt-empty">
+            <div class="nt-empty-icon">
+                <img src="/assets/images/icons8-empty-100.png" alt="No notifications">
+            </div>
+
+            <h2>No notifications yet</h2>
+
+            <p>
+               no announcements yet send your first announcement to your members and keep them updated about your chama activities.
+            </p>
+        </div>
+
+<%}else{ %>
+
+
+
+
     <% list.forEach(function(n){
          const group = (n.type === 'dispute') ? 'system' : n.type; %>
      <article class="nt-item <%= n.unread ? 'nt-unread' : '' %>" data-type="<%= group %>">
@@ -134,27 +154,100 @@
       <div class="nt-body">
        <h2><%= n.title %></h2>
        <p><%= n.text %></p>
+
+       
+
       </div>
       <div class="nt-meta">
        <time><%= n.time %></time>
        <i class="nt-dot" title="<%= n.unread ? 'Unread' : 'Read' %>"></i>
+
+       <form action="/manager/<%= chama._id %>/notification/read/<%= n.notificationId %>" method="POST" >
+        <button type="submit" class="nt-read-btn" title="Mark as read">
+         Mark as Read
+        </button>
+         </form>
+
+       <% if (canSend) { %>
+       <form action="/manager/<%= chama._id %>/notification/delete/<%= n.notificationId%>" method="POST" >
+        <button type="submit" class="nt-delete-btn" title="Delete notification">
+         Delete
+        </button>
+         </form>
+         <% } %>
+
+
+
       </div>
      </article>
     <% }) %>
+
+    <% } %>
    </div>
 
-   <nav class="nt-pager" aria-label="Pagination">
-    <a href="#" class="nt-pg nt-pg-dis">Previous</a>
-    <a href="#" class="nt-pg nt-pg-on">1</a>
-    <a href="#" class="nt-pg">Next</a>
-   </nav>
-
+   
   </main>
  </div>
 </div>
 
    <%- include('partials/logoout-modal') %>
   <script src="/assets/logoutModal.js"></script>
+
+  <script src="/assets/notifications.js"></script>
+
+  <script src="/js/messgae-handler.js"></script>
+
+<script>
+    const successMessage = "<%= success || '' %>";
+    const errorMessage = "<%= error || '' %>";
+
+    // Success messages
+  if (successMessage === 'sent') {
+        showMessage('Notification sent successfully.', 'success');
+    }
+
+
+
+if (errorMessage === 'empty-fields') {
+    showMessage('Please fill in all required fields.', 'error');
+}
+
+
+
+if (errorMessage === 'send-failed') {
+    showMessage('Failed to send notification.', 'error');
+}
+
+if( errorMessage === 'invalid-category') {
+    showMessage('Please select a valid category.', 'error');
+}
+if( errorMessage === 'access-denied') {
+    showMessage('You are not authorized to perform this action.', 'error');
+}
+
+if( errorMessage === 'no-members') {
+    showMessage('No members found in the selected category.', 'error');
+}
+
+if( successMessage === 'deleted') {
+    showMessage('Notification deleted successfully.', 'success');
+}
+if( errorMessage === 'delete-failed') {
+    showMessage('Failed to delete notification.', 'error');
+}
+
+if( successMessage === 'marked-read') {
+    showMessage('Notification marked as read successfully.', 'success');
+}
+
+if( errorMessage === 'marking-failed') {
+    showMessage('Failed to mark notification as read.', 'error');
+}
+
+
+
+</script>
+
 
 </body>
 </html>

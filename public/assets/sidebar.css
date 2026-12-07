@@ -12,6 +12,27 @@
   --sidebar-width: 310px;
 }
 
+ .notification-dot {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    max-width: 20px;
+    padding: 0;
+    box-sizing: border-box;
+    border-radius: 50%;
+
+    background-color: red;
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 10px;
+    flex-shrink: 0;
+    margin-left: auto;
+}
+
 /* ---------- Hidden on desktop: hamburger, close button, overlay ---------- */
 .menu-button, .menu-close, .menu-overlay { display: none; }
 .menu-button img, .menu-close img { width: 28px; height: 28px; }

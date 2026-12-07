@@ -2,13 +2,20 @@ let User = require('../model/user');
 
 let chamaModel = require('../model/chamaModel');
 
+let mongoose = require('mongoose');
+
+let notificationModel = require('../model/notificationsModule');
+
+
+
+
 let fs = require('fs');
 
 let path = require('path');
 
 const chamaMemberModel = require('../model/chamaMemberModel');
 
-let bcrypt = require('bcrypt')
+let bcrypt = require('bcrypt');
 
 
 
@@ -120,11 +127,55 @@ return res.status(400).render('Myprofile',{
 
 
 
-
 let oldPhoto = currentUser.profilePicture;
 
+let oldName = currentUser.fullname;
+
+let oldEmail = currentUser.email;
+
+let oldPhone = currentUser.phonenumber;
 
 let photo = req.file;
+
+let nameChanged = oldName!==fullName;
+
+let emailChanged = oldEmail !== email;
+
+let phoneChanged = oldPhone !== phone;
+
+let  photoChanged = !!photo ;
+
+
+let  profileChanged = nameChanged || emailChanged || phoneChanged || photoChanged;
+
+let changeDetailes = [];
+
+if(nameChanged){
+     changeDetailes.push(
+        `your profile name changed from "${oldName}" to "${fullName}".`
+     );
+}
+
+if(emailChanged){
+     changeDetailes.push(
+        `email address changed from "${oldEmail}" to "${email}".`
+     );
+  }
+
+if(phoneChanged){
+     changeDetailes.push(
+        `phone number changed from "${oldPhone}" to "${phone}".`
+     );
+  }
+
+if(photoChanged){
+     changeDetailes.push(
+        `profile picture changed`
+     );
+  }
+
+
+
 
 let profilePicture = currentUser.profilePicture;
 
@@ -141,6 +192,32 @@ email:email,
 phonenumber:phone,
 profilePicture:profilePicture
 });
+
+if(profileChanged){
+
+  let batchId = new mongoose.Types.ObjectId();
+
+
+let notificationMessage = 'Your profile has been updated \n\n' + changeDetailes.join('\n');
+
+await notificationModel.create({
+recipient:userId,
+title:'profile updated',
+message:notificationMessage,
+category:'system',
+batchId:batchId
+
+})
+
+
+}
+
+
+
+
+
+
+
 
 //delete-previous-photo-when-user-updates-photo
 
@@ -161,6 +238,13 @@ console.log(`delete error :`+err)
 
 
 }
+
+
+
+
+
+
+
 
 
 return res.redirect('/manager/'+req.params.id+'/profile?message=profile updated successfully')

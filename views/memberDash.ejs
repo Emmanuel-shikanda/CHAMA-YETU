@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHAMA-YETU | Member Dashboard</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+ <link rel="stylesheet" href="/assets/manager.css">
+<link rel="stylesheet" href="/assets/sidebar.css">
+<link rel="stylesheet" href="/assets/member-sidebar.css">
+<link rel="stylesheet" href="/assets/dashMember.css">
+<link rel="stylesheet" href="/assets/dashside.css">
+
+</head><body>
+<%
+  /* Sample data. Pass these from your route to replace them:
+     firstName, chamaName, chamaPhoto (image URL), activity[], announcements[] */
+  const hour = new Date().getHours();
+  const greeting = hour < 12 ? 'Good morning' : (hour < 17 ? 'Good afternoon' : 'Good evening');
+  const first = (typeof firstName !== 'undefined') ? firstName : 'Emmanuel';
+  const chama = (typeof chamaName !== 'undefined') ? chamaName : 'Harambee Wealth Circle';
+  const activityList = (typeof activity !== 'undefined') ? activity : [
+    { title:'Round 3 Contribution',        date:'28 Oct 2026', amount:'- KES 15,000',  dir:'out' },
+    { title:'Savings Deposit',             date:'15 Oct 2026', amount:'+ KES 5,000',   dir:'in'  },
+    { title:'Personal Withdrawal (M-Pesa)',date:'04 Oct 2026', amount:'- KES 3,500',   dir:'out' },
+    { title:'Round 2 Payout Received',     date:'28 Sep 2026', amount:'+ KES 180,000', dir:'in'  }
+  ];
+  const news = (typeof announcements !== 'undefined') ? announcements : [
+    { tag:'Chairman', kind:'chair',    time:'2h ago',   title:'Round 4 Draw & Payout',  text:'Please complete contributions before 28 Nov 2026.' },
+    { tag:'Meeting',  kind:'meeting',  time:'26 Nov 2026', title:'Monthly Chama Sync',  text:'Fortis Tower, Nairobi \u2022 10:00 AM EAT' },
+    { tag:'Reminder', kind:'reminder', time:'Due Soon', title:'Contribution Due: KES 15,000', text:'Pay via M-Pesa STK push on your dashboard.' }
+  ];
+%>
+<div class="app">
+
+  <%- include('partials/dashSide')%>
+
+ <div class="main">
+
+  <%-('partials/navbar')%>
+
+  <!-- MAIN CONTENT: MEMBER DASHBOARD -->
+  <main class="member-dashboard">
+
+   <!-- Greeting + chama badge -->
+   <div class="md-head">
+    <div>
+     <h1><%= greeting %>, <%= first %>!</h1>
+    </div>
+  
+   </div>
+
+   <!-- Accounts: side by side on desktop, a swipe carousel on phones (CSS only) -->
+   <div class="md-acc-wrap">
+   <div class="md-accounts">
+    <section class="md-acc md-acc-savings">
+     <div class="md-acc-top">
+      <span class="md-acc-label">Savings Account</span>
+      <span class="md-acc-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg></span>
+     </div>
+     <b class="md-acc-amt">KES 45,000</b>
+     <p class="md-acc-sub">Available savings balance</p>
+     <div class="md-acc-foot"><a href="/savings" class="md-btn md-btn-white">View Savings</a></div>
+    </section>
+    <section class="md-acc md-acc-personal">
+     <div class="md-acc-top">
+      <span class="md-acc-label">Personal Account</span>
+      <span class="md-acc-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></svg></span>
+     </div>
+     <b class="md-acc-amt">KES 18,500</b>
+     <p class="md-acc-sub">Available personal balance</p>
+     <div class="md-acc-foot"><a href="/withdraw" class="md-btn md-btn-green">Withdraw to M-Pesa</a></div>
+    </section>
+   </div>
+   <div class="md-acc-ind" aria-hidden="true"><span class="md-acc-thumb"></span></div>
+   </div>
+
+   <!-- Stats: chama photo FIRST, then the four cards -->
+   <div class="md-stats">
+    <div class="md-photo">
+     <% if (typeof chamaPhoto !== 'undefined' && chamaPhoto) { %><img src="<%= chamaPhoto %>" alt="<%= chama %>"><% } else { %>
+     <svg class="md-photo-art" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="200" fill="#1f7a45"/><circle cx="50" cy="40" r="70" fill="#2a8f54"/><circle cx="170" cy="190" r="90" fill="#17653a"/><circle cx="270" cy="30" r="60" fill="#34a363"/></svg>
+     <% } %>
+     <span class="md-photo-name"><%= chama %></span>
+    </div>
+    <div class="md-stat">
+     <div class="md-stat-top"><small>Total Members</small><span class="md-stat-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="3.5"/><circle cx="4.5" cy="10" r="2.5"/><circle cx="19.5" cy="10" r="2.5"/><path d="M12 13c-3.5 0-6 2-6 4.5V19h12v-1.5c0-2.5-2.5-4.5-6-4.5z"/></svg></span></div>
+     <b>12</b><em class="md-good">100% Active</em>
+    </div>
+    <div class="md-stat">
+     <div class="md-stat-top"><small>Total Collected</small><span class="md-stat-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h4a1.5 1.5 0 010 3h-3a1.5 1.5 0 000 3h4"/></svg></span></div>
+     <b>KES 150,000</b><em>83.3% of KES 180k target</em>
+    </div>
+    <div class="md-stat">
+     <div class="md-stat-top"><small>Outstanding</small><span class="md-stat-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></div>
+     <b>KES 30,000</b><em class="md-warn">2 Members Pending</em>
+    </div>
+    <div class="md-stat">
+     <div class="md-stat-top"><small>Current Round</small><span class="md-stat-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 00-14-4L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0014 4l2-2"/><path d="M20 20v-5h-5"/></svg></span></div>
+     <b>Round 4</b><em>Target: KES 180,000</em>
+    </div>
+   </div>
+
+   <!-- Contribution status + payout info -->
+   <div class="md-two">
+    <section class="md-card">
+     <div class="md-card-head"><h2>My Contribution Status</h2><span class="md-pill md-pill-pending"><i></i>Pending</span></div>
+     <div class="md-info3">
+      <div><small>Amount Due</small><b class="md-big">KES 15,000</b></div>
+      <div><small>Frequency</small><b>Monthly</b></div>
+      <div><small>Next Due Date</small><b>28 Nov 2026</b></div>
+     </div>
+     <div class="md-card-foot"><small>Round 4 contribution</small><a href="/contributions/new" class="md-btn md-btn-forest">Make Contribution</a></div>
+    </section>
+    <section class="md-card">
+     <div class="md-card-head"><h2>My Payout Information</h2><span class="md-pill md-pill-slot">Slot #4</span></div>
+     <div class="md-info3">
+      <div><small>Current Round</small><b>Round 4 of 12</b></div>
+      <div><small>Remaining Rounds</small><b>8</b></div>
+      <div><small>Expected Date</small><b>28 Nov 2026</b></div>
+     </div>
+     <div class="md-card-foot md-card-foot-plain"><small>Next Payout Recipient</small><b class="md-recipient">Grace Achieng</b></div>
+    </section>
+   </div>
+
+   <!-- Activity + announcements -->
+   <div class="md-two">
+    <section class="md-card">
+     <div class="md-card-head"><h2>Recent Activity</h2><a href="/transactions" class="md-link">View All Transactions</a></div>
+     <ul class="md-activity">
+      <% activityList.forEach(function(a){ %>
+      <li><div><b><%= a.title %></b><small><%= a.date %></small></div><span class="md-amt md-amt-<%= a.dir %>"><%= a.amount %></span></li>
+      <% }) %>
+     </ul>
+    </section>
+    <section class="md-card">
+     <div class="md-card-head"><h2>Announcements &amp; Updates</h2><a href="/notifications" class="md-link">View All Notifications</a></div>
+     <div class="md-news">
+      <% news.forEach(function(n){ %>
+      <article class="md-news-i">
+       <div class="md-news-top"><span class="md-news-tag md-news-<%= n.kind %>"><%= n.tag %></span><time><%= n.time %></time></div>
+       <b><%= n.title %></b>
+       <p><%= n.text %></p>
+      </article>
+      <% }) %>
+     </div>
+    </section>
+   </div>
+
+  </main>
+ </div>
+</div>
+</body>
+</html>

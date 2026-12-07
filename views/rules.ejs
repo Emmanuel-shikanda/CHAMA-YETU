@@ -6,6 +6,7 @@
 <link rel="stylesheet" href="/assets/sidebar.css">
 <link rel="stylesheet" href="/assets/rules.css">
 <link rel="stylesheet" href="/assets/logout-modal.css">
+<link rel="stylesheet" href="/css/message-handler.css">
 </head><body>
 <%
   /* Sample data. Pass `transferCandidates` from your route (every member EXCEPT the current chairman).
@@ -17,6 +18,15 @@
     { id:'m6', name:'Peter Otieno',  no:'#CHM-006', since:'Feb 2024', role:'Member',         status:'Active', photo:'' }
   ];
   const initials = n => n.split(' ').map(w => w[0]).join('').slice(0,2).toUpperCase();
+
+  /* Punishments used by the "Edit Punishment" forms. Keep the ids (1-4) matching the
+     pen links (#edit-punishment-1 ... #edit-punishment-4) in the Punishments card. */
+  const punishments = (typeof punishmentList !== 'undefined') ? punishmentList : [
+    { id:1, title:'Late Contribution',     detail:'KES 200 penalty' },
+    { id:2, title:'Absence from Meetings', detail:'KES 100 fine' },
+    { id:3, title:'Default Contribution',  detail:'Suspension for 1 cycle' },
+    { id:4, title:'Rule Violation',        detail:'Loss of payout priority' }
+  ];
 %>
 <div class="app">
 
@@ -25,6 +35,8 @@
  <div class="main">
 
   <%-include('partials/navbar')%>
+
+    <%-include('partials/global-message')%>
 
   <!-- MAIN CONTENT: EDIT RULES & ROLES -->
   <main class="rules-page">
@@ -53,41 +65,102 @@
      </div>
      <div class="rl-card-body">
 
-      <div class="rl-rule">
-       <span class="rl-num">1</span>
-       <div class="rl-rule-f">
-        <div class="rl-line rl-line-t"><label for="r1t">Rule Title</label><input id="r1t" type="text" name="ruleTitle[]" value="Contributions">
-         <span class="rl-tools"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg><svg class="rl-del" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></span></div>
-        <div class="rl-line"><label for="r1d">Description</label><input id="r1d" type="text" name="ruleDescription[]" value="Every member must contribute KES 1,000 per cycle."></div>
-        <div class="rl-line"><label for="r1p">Punishment</label><input id="r1p" type="text" name="rulePunishment[]" value="Late contribution attracts a KES 200 penalty."></div>
-       </div>
-      </div>
 
-      <div class="rl-rule">
-       <span class="rl-num">2</span>
-       <div class="rl-rule-f">
-        <div class="rl-line rl-line-t"><label for="r2t">Rule Title</label><input id="r2t" type="text" name="ruleTitle[]" value="Attendance">
-         <span class="rl-tools"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg><svg class="rl-del" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></span></div>
-        <div class="rl-line"><label for="r2d">Description</label><input id="r2d" type="text" name="ruleDescription[]" value="Attend all scheduled meetings."></div>
-        <div class="rl-line"><label for="r2p">Punishment</label><input id="r2p" type="text" name="rulePunishment[]" value="Missing a meeting without notice attracts a KES 100 fine."></div>
-       </div>
-      </div>
+<form action="/manager/<%= chama.id %>/rules/update" method="POST" id="updateRulesForm">
 
-      <a href="#" class="rl-add"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 7v10M7 12h10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg> Add New Rule</a>
+   <% if (rulesData && rulesData.rules && rulesData.rules.length > 0) { %>
+
+    <% rulesData.rules.forEach(function(rule, index) { %>
+
+        <div class="rl-rule">
+
+            <input
+    type="hidden"
+    name="rules[<%= index %>][id]"
+    value="<%= rule._id %>"
+>
+
+            <span class="rl-num"><%= index + 1 %></span>
+
+            <div class="rl-rule-f">
+
+                <div class="rl-line rl-line-t">
+                    <label>Rule Title</label>
+
+                    <input type="text" value="<%= rule.title %>" id="updateTitle" name="rules[<%= index %>][title]" >
+
+                    <!-- KEEPING YOUR ORIGINAL BUTTONS AND CLASSES -->
+                    <span class="rl-tools">
+
+            
+                       <button type="submit" class="rl-delete-btn" data-rule-id="<%= rule._id %>" aria-label="Delete Rule" formaction="/manager/<%= chama.id %>/rules/<%= rule._id %>/delete" formmethod="POST" formnovalidate>
+                
+                        <svg class="rl-del" width="14" height="14"
+                             viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2.2"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>
+                        </svg>
+                       </button>
+                        
+
+
+
+
+
+                    </span>
+                </div>
+
+                <div class="rl-line">
+                    <label>Description</label>
+                    <input type="text" value="<%= rule.description %>"  id="updateDescription" name="rules[<%= index %>][description]">
+                </div>
+
+                <div class="rl-line">
+                    <label>Punishment</label>
+                    <input type="text" value="<%= rule.punishment %>" id="updatePunishment" name="rules[<%= index %>][punishment]">
+                </div>
+
+            </div>
+        </div>
+
+    <% }) %>
+
+      <button type="submit" class="rl-btn rl-btn-green rl-save-rules">
+    <i class="fa-solid fa-check"></i>
+    Save changes
+</button>
+</form>
+<% } else { %>
+
+    <div class="rl-empty-state">
+
+        <img src="/assets/images/icons8-empty-100.png"
+             alt="No rules available"
+             class="rl-empty-image">
+
+        <h3>No Rules & Guidelines Yet</h3>
+
+        <p>
+            Your Chama has not added any rules or guidelines yet.
+            Establish clear guidelines to help members understand
+            their responsibilities, contribution expectations and
+            the consequences of breaking agreed rules.
+        </p>
+
+        <span>Add your first rule to get started.</span>
+
+    </div>
+
+<% } %>
+
+      <!-- CHANGED: opens the "Add New Rule" form (see modal near the bottom of the page) -->
+      <a href="#add-rule" class="rl-add" id="add-rule-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 7v10M7 12h10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg> Add New Rule</a>
+    
      </div>
     </section>
 
-    <section class="rl-card">
-     <div class="rl-card-head">
-      <div><h2><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.2l3 3 6-6.5" fill="none" stroke="#066b2c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Punishments</h2><p>Set the consequences for rule violations.</p></div>
-     </div>
-     <div class="rl-card-body rl-pun">
-      <div class="rl-pun-item"><span class="rl-num">1</span><div><b>Late Contribution</b><small>KES 200 penalty</small></div><a href="#" class="rl-edit" aria-label="Edit"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 17.2V21h3.8L18 9.8 14.2 6zM20.7 7.1a1 1 0 000-1.4l-2.4-2.4a1 1 0 00-1.4 0l-1.8 1.8 3.8 3.8z"/></svg></a></div>
-      <div class="rl-pun-item"><span class="rl-num">2</span><div><b>Absence from Meetings</b><small>KES 100 fine</small></div><a href="#" class="rl-edit" aria-label="Edit"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 17.2V21h3.8L18 9.8 14.2 6zM20.7 7.1a1 1 0 000-1.4l-2.4-2.4a1 1 0 00-1.4 0l-1.8 1.8 3.8 3.8z"/></svg></a></div>
-      <div class="rl-pun-item"><span class="rl-num">3</span><div><b>Default Contribution</b><small>Suspension for 1 cycle</small></div><a href="#" class="rl-edit" aria-label="Edit"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 17.2V21h3.8L18 9.8 14.2 6zM20.7 7.1a1 1 0 000-1.4l-2.4-2.4a1 1 0 00-1.4 0l-1.8 1.8 3.8 3.8z"/></svg></a></div>
-      <div class="rl-pun-item"><span class="rl-num">4</span><div><b>Rule Violation</b><small>Loss of payout priority</small></div><a href="#" class="rl-edit" aria-label="Edit"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 17.2V21h3.8L18 9.8 14.2 6zM20.7 7.1a1 1 0 000-1.4l-2.4-2.4a1 1 0 00-1.4 0l-1.8 1.8 3.8 3.8z"/></svg></a></div>
-     </div>
-    </section>
+    
    </div>
 
    <!-- Roles management -->
@@ -99,7 +172,7 @@
      <div class="rl-role" id="chairman-card">
       <div class="rl-role-top">
        <span class="rl-crown"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5zM5.5 20.5h13V22h-13z"/></svg></span>
-       <div class="rl-role-t"><h3>Chairman</h3><p>Leads the chama, coordinates meetings and manages group activities.</p></div>
+       <div class="rl-role-t"><h3>Chairman</h3></div>
        <span class="rl-assigned">1 Assigned</span>
       </div>
       <p class="rl-current">Current Chairman: <b><%= chama.chairman.fullname %></b></p>
@@ -164,11 +237,176 @@
     </div>
    </div>
 
+   <!-- ======================================================
+        NEW: ADD NEW RULE MODAL (CSS-only: opens with :target)
+        Opened by the "Add New Rule" button in Rules & Guidelines.
+        Wire the form to your own route (action below is a placeholder).
+        ====================================================== -->
+   <div class="rl-modal" id="add-rule" role="dialog" aria-modal="true" aria-labelledby="ar-title">
+    <a href="#add-rule-btn" class="rl-modal-bg" aria-label="Close form"></a>
+    <div class="rl-dialog">
+     <div class="rl-dialog-head">
+      <span class="rl-dialog-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 2h9l5 5v13a2 2 0 01-2 2H6a2 2 0 01-2-2V4a2 2 0 012-2zm8 1.5V8h4.5zM8 12h8v1.5H8zm0 3.5h8V17H8z"/></svg></span>
+      <div><h2 id="ar-title">Add New Rule</h2><p>Write the rule, explain it and set the punishment for breaking it.</p></div>
+      <a href="#add-rule-btn" class="rl-x" aria-label="Close">&times;</a>
+     </div>
+
+     <form action="/manager/<%= chama.id %>/rules" method="POST" class="rl-tc-form" id="addRuleForm">
+      <div class="rl-fm">
+       <div class="rl-fm-field">
+        <label for="ar-t">Rule Title</label>
+        <input type="text"  id='title' name="title" maxlength="80" placeholder="e.g. Attendance" required>
+       </div>
+       <div class="rl-fm-field">
+        <label for="ar-d">Description</label>
+        <textarea id="description" name="description" rows="3" maxlength="250" placeholder="e.g. Attend all scheduled meetings." required></textarea>
+       </div>
+       <div class="rl-fm-field">
+        <label for="ar-p">Punishment</label>
+        <input type="text" id="punishment" name="punishment" maxlength="150" placeholder="e.g. Missing a meeting without notice attracts a KES 100 fine." required>
+       </div>
+      </div>
+
+      <div class="rl-tc-actions">
+       <a href="#add-rule-btn" class="rl-btn rl-btn-light">Cancel</a>
+       <button type="submit" class="rl-btn rl-btn-green">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>
+        Send Rule
+       </button>
+      </div>
+     </form>
+    </div>
+   </div>
+
+   <!-- ======================================================
+        NEW: EDIT PUNISHMENT MODALS (one per punishment, CSS-only :target)
+        Opened by the pen icon beside each punishment.
+        ====================================================== -->
+   <% punishments.forEach(function(p){ %>
+   <div class="rl-modal" id="edit-punishment-<%= p.id %>" role="dialog" aria-modal="true" aria-labelledby="ep-title-<%= p.id %>">
+    <a href="#punishments-card" class="rl-modal-bg" aria-label="Close form"></a>
+    <div class="rl-dialog">
+     <div class="rl-dialog-head">
+      <span class="rl-dialog-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></span>
+      <div><h2 id="ep-title-<%= p.id %>">Edit Punishment</h2><p>Update the consequence for punishment #<%= p.id %>.</p></div>
+      <a href="#punishments-card" class="rl-x" aria-label="Close">&times;</a>
+     </div>
+
+     <form action="/rules/punishments/<%= p.id %>/update" method="POST" class="rl-tc-form">
+      <div class="rl-fm">
+       <div class="rl-fm-field">
+        <label for="ep-t-<%= p.id %>">Punishment Title</label>
+        <input type="text" id="ep-t-<%= p.id %>" name="punishmentTitle" maxlength="80" value="<%= p.title %>" required>
+       </div>
+       <div class="rl-fm-field">
+        <label for="ep-d-<%= p.id %>">Penalty / Consequence</label>
+        <input type="text" id="ep-d-<%= p.id %>" name="punishmentDetail" maxlength="120" value="<%= p.detail %>" required>
+       </div>
+      </div>
+
+      <div class="rl-tc-actions">
+       <a href="#punishments-card" class="rl-btn rl-btn-light">Cancel</a>
+       <button type="submit" class="rl-btn rl-btn-green">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>
+        Save Changes
+       </button>
+      </div>
+     </form>
+    </div>
+   </div>
+   <% }) %>
+
   </main>
  </div>
 </div>
 
 <%- include('partials/logoout-modal') %>
+
+<script src="/assets/rules.js"></script>
+
 <script src="/assets/logoutModal.js"></script>
+
+
+<script src="/js/messgae-handler.js"></script>
+
+<script>
+    const successMessage = "<%= success || '' %>";
+    const errorMessage = "<%= error || '' %>";
+
+    // Success messages
+    if (successMessage === 'rule-added') {
+        showMessage('New rule added successfully.', 'success');
+    }
+
+    // Error messages
+    if (errorMessage === 'empty-fields') {
+        showMessage('Please fill in all the rule fields.', 'error');
+    }
+
+    if (errorMessage === 'save-failed') {
+        showMessage('Failed to save the rule. Please try again.', 'error');
+    }
+
+    if (errorMessage === 'access-denied') {
+        showMessage('You are not allowed to manage these rules.', 'error');
+    }
+
+    if (errorMessage === 'chama-not-found') {
+        showMessage('Chama not found.', 'error');
+    }
+
+    if (successMessage === 'rules-updated') {
+        showMessage('Rules updated successfully.', 'success');
+    }
+
+    if (successMessage === 'rule-added') {
+    showMessage('Rule added successfully!', 'success');
+}
+
+if (successMessage === 'rules-updated') {
+    showMessage('Rules updated successfully!', 'success');
+}
+
+if (errorMessage === 'save-failed') {
+    showMessage('Failed to save changes. Please try again.', 'error');
+}
+
+if (errorMessage === 'empty-fields') {
+    showMessage('Please fill in all required fields.', 'error');
+}
+
+if (errorMessage === 'access-denied') {
+    showMessage('You are not authorized to perform this action.', 'error');
+}
+
+if (successMessage === 'rule-deleted') {
+    showMessage('Rule deleted successfully.', 'success');
+}
+
+if( errorMessage === 'delete-failed') {
+    showMessage('Failed to delete the rule. Please try again.', 'error');
+}
+
+if( errorMessage === 'chama-not-found') {
+    showMessage('Chama not found.', 'error');
+}
+
+if( errorMessage === 'access-denied') {
+    showMessage('You are not authorized to perform this action.', 'error');
+}
+
+if( errorMessage === 'rules-not-found') {
+    showMessage('Rules not found.', 'error');
+}
+
+if( errorMessage === 'invalid-rule') {
+    showMessage('Invalid rule provided.', 'error');
+}
+
+
+
+
+</script>
+
 </body>
 </html>

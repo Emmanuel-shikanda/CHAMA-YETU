@@ -18,7 +18,11 @@ let settings = require('./CHAMA-ROUTES/settings');
 
 let notifications = require('./CHAMA-ROUTES/notification');
 
-let transactions = require('./CHAMA-ROUTES/transactions')
+let transactions = require('./CHAMA-ROUTES/transactions');
+
+let unreadNotifications = require('./middleware/unreadNotifications');
+
+let dashMember=require('./CHAMA-ROUTES/dashMember')
 
 
 require('dns').setServers(['8.8.8.8', '8.8.4.4']);
@@ -89,9 +93,11 @@ app.use(express.json());
 
 app.use(cookieParser())
 
-app.use(checkUser)
+app.use(checkUser);
 
-app.use(currentChama)
+app.use('/manager/:id',currentChama);
+
+app.use('/manager/:id',unreadNotifications);
 
 app.use(auth);
 
@@ -118,6 +124,9 @@ app.use(rules);
 app.use(notifications);
 
 app.use(transactions);
+
+app.use(dashMember);
+
 
 maincontroller(app);
 

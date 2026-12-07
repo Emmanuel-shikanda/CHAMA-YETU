@@ -20,7 +20,11 @@
       <div class="bell">
         <a href="/manager/<%= chama.id %>/notification">
           <img src="/assets/images/icons8-notification-100 (1).png" alt="Notifications">
-          <span class="bell-dot"></span>
+          <% if (typeof unreadCount === 'number' && unreadCount > 0) { %>
+            <span class="bell-dot">
+    <%= unreadCount %>
+</span>
+          <% } %>
         </a>
       </div>
 
@@ -57,7 +61,7 @@
           <ul class="pm-list">
             <li><a class="pm-item" href="/manager/<%= chama.id %>/profile">
               <img src="/assets/images/icons8-avatar-100.png" alt="My profile icon"><span>My Profile</span></a></li>
-            <li><a class="pm-item" href="/notifications">
+            <li><a class="pm-item" href="/manager/<%= chama.id %>/notification">
               <img src="/assets/images/icons8-notification-100 (1).png" alt="Notifications icon"><span>Notifications</span></a></li>
             <li><a class="pm-item" href="/support">
               <img src="/assets/images/icons8-support-100.png" alt="Help and support icon"><span>Help &amp; Support</span></a></li>

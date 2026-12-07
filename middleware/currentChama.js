@@ -7,9 +7,9 @@ try{
 
 let chamaId =req.params.id || req.query.chamaId;
 
+
 if(!chamaId){
 return next();
-
 }
 
 let chama = await chamaModel.findById(chamaId);

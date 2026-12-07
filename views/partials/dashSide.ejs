@@ -1,0 +1,55 @@
+<%
+  /* Member sidebar partial: views/partials/member-sidebar.ejs
+     Highlight the current page by passing activePage when you include it, like this:
+       include('partials/member-sidebar', { activePage: 'dashboard' })
+     Values: dashboard, contributions, payouts, savings, meetings, rules, notifications, settings
+     Every icon is an img tag. Put your own files in /assets/icons/ (any colour works,
+     the CSS turns them white, or green on the active item). */
+  const active = (typeof activePage !== 'undefined') ? activePage : '';
+  const cls = key => 'ms-item' + (active === key ? ' ms-active' : '');
+%>
+<!-- Drawer controls (CSS only). The checkbox must stay a sibling BEFORE the aside.
+     If your navbar already has a menu icon, make it: <label for="ms-toggle">...</label>
+     and hide this floating button with .ms-burger{display:none} -->
+<input type="checkbox" id="ms-toggle" class="ms-toggle" aria-hidden="true" tabindex="-1">
+<label for="ms-toggle" class="ms-burger" aria-label="Open menu"><span></span></label>
+<label for="ms-toggle" class="ms-overlay" aria-hidden="true"></label>
+
+<aside class="ms-sidebar" aria-label="Member navigation">
+  <label for="ms-toggle" class="ms-close" aria-label="Close menu">&times;</label>
+
+  <!-- Logo (replace the image with your own) -->
+  <a href="/dashboard" class="ms-brand">
+
+    <span class="ms-logo"><img src="/assets/images/Collaborative Puzzle Piece Icon.png" alt="CHAMA-YETU logo"></span>
+    <span class="ms-brand-t"><b>CHAMA-YETU</b><small>MEMBER PORTAL</small></span>
+  </a>
+
+  <p class="ms-label">Menu</p>
+
+  <nav class="ms-nav">
+    <a href="/dashboard" class="<%= cls('dashboard') %>">
+      <img class="ms-ic" src="/assets/images/icons8-overview-100.png" alt=""><span>Dashboard</span>
+    </a>
+    <a href="/contributions" class="<%= cls('contributions') %>">
+      <img class="ms-ic" src="/assets/images/icons8-payment-100.png" alt=""><span>My Contributions</span>
+    </a>
+    <a href="/payouts" class="<%= cls('payouts') %>">
+      <img class="ms-ic" src="/assets/images/icons8-payout-100.png" alt=""><span>My Payouts</span>
+    </a>
+    <a href="/savings" class="<%= cls('savings') %>">
+      <img class="ms-ic" src="/assets/icons/savings.svg" alt=""><span>My Savings</span>
+    </a>
+    
+    <a href="/rules" class="<%= cls('rules') %>">
+      <img class="ms-ic" src="/assets/images/icons8-constitution-64.png" alt=""><span>Chama Rules</span>
+    </a>
+    <a href="/notifications" class="<%= cls('notifications') %>">
+      <img class="ms-ic" src="/assets/images/icons8-notification-100.png" alt=""><span>Notifications</span>
+    </a>
+    <a href="/settings" class="<%= cls('settings') %>">
+      <img class="ms-ic" src="/assets/images/icons8-settings-100.png" alt=""><span>Settings</span>
+    </a>
+  </nav>
+
+</aside>

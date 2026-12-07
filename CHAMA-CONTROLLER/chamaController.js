@@ -1,6 +1,8 @@
 let chamaModel = require('../model/chamaModel');
 
-let members= require('../model/chamaMemberModel')
+let members= require('../model/chamaMemberModel');
+
+let notificationModel = require('../model/notificationsModule')
 
 
 module.exports.chama_get  = async  function(req,res){
@@ -11,10 +13,23 @@ let chamaId = req.params.id;
 
 let selectedChama  = await chamaModel.findById(chamaId);
 
+let unread = await notificationModel.countDocuments({
+    recipient:res.locals.user._id,
+    isRead:false,
+    $or:[
+        {chama:selectedChama._id},
+        {chama:{$exists:false}}
+    ]
+});
+
+let unreadCount = unread;
+
  let totalMembers = await members.countDocuments({
     chama:chamaId,
     status:'active'
    })
+
+
 
 if(!selectedChama){
 return res.status(404).render('dash',{
@@ -26,8 +41,8 @@ error:'chama not found'
 return res.render('manager',{
  user:res.locals.user,
  chama:selectedChama,
- totalMembers:totalMembers
-
+ totalMembers:totalMembers,
+unreadCount:unreadCount
 })
 
 }
@@ -73,6 +88,9 @@ module.exports.portal_get=async function(req,res){
 
    let selectedChama = await chamaModel.findById(chamaId);
 
+     if(!selectedChama){
+return res.status(404).send('chama not found')
+   }
    //memebers in addidtion
 
     let totalMembers = await members.countDocuments({
@@ -81,9 +99,7 @@ module.exports.portal_get=async function(req,res){
    })
   
 
-   if(!selectedChama){
-return res.status(404).send('chama not found')
-   }
+ 
 
    //check if is a memeber 
 
