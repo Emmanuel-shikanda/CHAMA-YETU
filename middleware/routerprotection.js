@@ -54,7 +54,7 @@ else{
         recipient:user._id,
         isRead:false,
         $or:[
-          {chama:req.params.is},
+          {chama:req.params.id},
           {chama:{$exists:false}}
 
         ]

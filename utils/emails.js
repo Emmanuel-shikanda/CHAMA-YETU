@@ -1,5 +1,6 @@
 
-const {welcomeEmailTemplate,resetEmailTemplate,supportRequestEmailTemplate,chamaCreatedEmailTemplate}  = require('../utils/emailMessages');
+// Suggested subject: You’re in! Your request to join ${chamaName} has been approved
+const {welcomeEmailTemplate,resetEmailTemplate,supportRequestEmailTemplate,chamaCreatedEmailTemplate,chamaApprovedEmailTemplate} = require('../utils/emailMessages');
 
 //IMPORT ENV
 
@@ -125,6 +126,47 @@ return true
 
 }
 
+async function sendingchamaApprovedEmail(email,name,chamaName,approvedAt){
+
+try{
+
+   const{data,error} = await resend.emails.send({
+   
+   from: 'CHAMA-YETU <onboarding@resend.dev>',
+   to:email,
+   subject:`you're in! Your request to join ${chamaName} as been approved`,
+   html:chamaApprovedEmailTemplate(name,chamaName,approvedAt)
+   })
+if(error){
+   console.log('sending approval email failed',error);
+   return false;
+}
+
+console.log(`approval email sent ${data.id}`)
+return true;
+
+
+
+}
+catch(err){
+
+console.log(`approval email sending error ${err}`)
+
+return false;
+
+
+}
+
+
+}
+
+
+
+
+
+
+
+
 
 
 
@@ -132,7 +174,8 @@ module.exports={
    sendingWelcomeEmail,
    sendingResetEmail,
    sendingSupportEmail,
-   sendingCreateChamaEmail
+   sendingCreateChamaEmail,
+   sendingchamaApprovedEmail
 };
 
 

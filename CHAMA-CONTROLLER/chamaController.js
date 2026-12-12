@@ -13,6 +13,14 @@ let chamaId = req.params.id;
 
 let selectedChama  = await chamaModel.findById(chamaId);
 
+let pendingMembers = await members.countDocuments({
+  chama:req.params.id,
+  status:'pending'
+})
+
+
+
+
 let unread = await notificationModel.countDocuments({
     recipient:res.locals.user._id,
     isRead:false,
@@ -39,10 +47,11 @@ error:'chama not found'
 }
 
 return res.render('manager',{
- user:res.locals.user,
- chama:selectedChama,
- totalMembers:totalMembers,
-unreadCount:unreadCount
+user:res.locals.user,
+chama:selectedChama,
+totalMembers:totalMembers,
+unreadCount:unreadCount,
+pendingMembers:pendingMembers
 })
 
 }

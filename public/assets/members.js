@@ -153,6 +153,39 @@ errorMessage.remove();
 },7000)
 
 
+//serch-filter
+
+let memberSearch = document.getElementById('memberSearch');
+
+memberSearch.addEventListener('input',function(){
+
+let searchValue = memberSearch.value.toLowerCase().trim();
+
+let memberRows = document.querySelectorAll('tbody tr');
+
+memberRows.forEach(function(row){
+
+let memberName = row.querySelector('.who b').textContent.toLowerCase();
+
+let memberNumber = row.querySelector('.who small').textContent.toLowerCase();
+
+let phoneNumber = row.querySelector('.ph').textContent.toLowerCase();
+
+let searchableText = memberName + ' ' + memberNumber + ' ' + phoneNumber;
+
+if(searchableText.includes(searchValue)){
+row.style.display='';
+
+}
+else{
+    row.style.display='none'
+}
+
+
+})
+
+
+})
 
 
 

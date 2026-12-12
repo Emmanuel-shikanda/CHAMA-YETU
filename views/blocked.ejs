@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHAMA-YETU | Membership Blocked</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/membershi-blocked.css">
+</head><body>
+<%
+    const cName = chama.chamaName;
+    const mName = user.fullname;
+    const mNumber = membership.memberNumber;
+    const bDate = membership.updatedAt
+        ? new Date(membership.updatedAt).toDateString()
+        : 'Not available';
+
+    const contact = chama.chairman.phonenumber
+        ? 'tel:' + chama.chairman.phonenumber
+        : '#';
+%>
+<div class="mb-page">
+
+    <!-- TOP BAR -->
+    <header class="mb-nav">
+        <a href="/" class="mb-brand">CHAMA-YETU</a>
+        <nav class="mb-nav-r">
+            <a href="/dashboard" class="mb-link">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+                <span>Back to My Chamas</span>
+            </a>
+            
+        </nav>
+    </header>
+
+    <!-- CONTENT -->
+    <main class="mb-main">
+
+        <!-- Heading -->
+        <section class="mb-hero">
+            <span class="mb-icon">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9.5 9.5l5 5M14.5 9.5l-5 5"/></svg>
+            </span>
+            <span class="mb-pill"><i></i>Membership Blocked</span>
+            <h1>Your Membership Has Been Blocked</h1>
+            <p>Your access to <%= cName %> has been permanently restricted by the chairman. You can no longer participate in contributions, payouts, or group activities.</p>
+        </section>
+
+        <!-- Membership details -->
+        <section class="mb-card">
+            <div class="mb-card-head">
+                <h2>Membership Details</h2>
+                <span class="mb-ro">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
+                    Read-Only
+                </span>
+            </div>
+            <dl class="mb-rows">
+                <div class="mb-row"><dt>Chama Name</dt><dd><%= cName %></dd></div>
+                <div class="mb-row"><dt>Member Name</dt><dd><%= mName %></dd></div>
+                <div class="mb-row"><dt>Member Number</dt><dd><%= mNumber %></dd></div>
+                <div class="mb-row"><dt>Membership Status</dt><dd><span class="mb-blocked"><%= membership.status %></span></dd></div>
+                <div class="mb-row"><dt>Blocked Date</dt><dd><%= bDate %></dd></div>
+            </dl>
+        </section>
+
+        <!-- What happens next -->
+        <section class="mb-card">
+            <h2 class="mb-next-t">What Happens Next?</h2>
+            <ul class="mb-next">
+                <li>
+                    <span class="mb-ni mb-ni-red"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.7 5.7l12.6 12.6"/></svg></span>
+                    <span>Your access to <%= cName%> is permanently restricted.</span>
+                </li>
+                <li>
+                    <span class="mb-ni mb-ni-green"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg></span>
+                    <span>You cannot make contributions, receive payouts, or view group activities.</span>
+                </li>
+                <li>
+                    <span class="mb-ni mb-ni-teal"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 109-9 9 9 0 00-6.4 2.6L3 8"/><path d="M3 3v5h5M12 8v4l3 2"/></svg></span>
+                    <span>Your previous contribution and transaction records remain preserved for audit purposes.</span>
+                </li>
+                <li>
+                    <span class="mb-ni mb-ni-grey"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></span>
+                    <span>Contact the chairman or administrator if you need clarification.</span>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Buttons -->
+        <div class="mb-actions">
+            <a href="/dashboard" class="mb-btn mb-btn-solid">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+                Back to My Chamas
+            </a>
+            <a href="<%= contact %>" class="mb-btn mb-btn-outline">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+                Contact Chairman
+            </a>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="mb-foot">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+        <span>CHAMA-YETU &bull; 2026</span>
+    </footer>
+
+</div>
+</body>
+</html>

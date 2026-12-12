@@ -9,7 +9,19 @@
 
 /* ---------- 1. PAGE ---------- */
 /* Thin purple border around the whole page, light lavender background */
-
+.pending-status {
+    background: #fff0d6;
+    color: #b76e00;
+}
+#suspended-status {
+    background: #fff3e0;
+    color: #e67e22;
+    border: 1px solid #ffcc80;
+}
+.denied-status {
+    background: #fee2e2;
+    color: #dc2626;
+}
 .error-message {
   color: red;
   font-size: 12px;
@@ -248,6 +260,17 @@
   color: var(--green-dark);
 }
 .dash-badge-pill { border-radius: 20px; padding: 5px 11px; }
+.dash-badge.pending-status {
+    background: #fff0d6;
+    border: 1px solid #f5d49a;
+    color: #b76e00;
+}
+
+.dash-badge.denied-status {
+    background: #fee2e2;
+    border: 1px solid #fecaca;
+    color: #dc2626;
+}
 
 .dash-card h2 { font-size: 15px; color: var(--navy); margin-top: 22px; }
 .dash-card-text { font-size: 10px; color: var(--text-grey); margin-top: 6px; }

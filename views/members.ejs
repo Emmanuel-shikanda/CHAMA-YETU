@@ -1,83 +1,354 @@
+
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CHAMA-YETU | Members (layout preview)</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
- <link rel="stylesheet" href="/assets/manager.css">
-<link rel="stylesheet" href="/assets/sidebar.css">
-<link rel="stylesheet" href="/assets/members.css">
-<link rel="stylesheet" href="/assets/logout-modal.css">
-</head><body>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>CHAMA-YETU | Members</title>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="/assets/manager.css">
+    <link rel="stylesheet" href="/assets/sidebar.css">
+    <link rel="stylesheet" href="/assets/members.css">
+    <link rel="stylesheet" href="/assets/logout-modal.css">
+    <link rel="stylesheet" href="/css/message-handler.css">
+</head>
+
+<body>
+
 <div class="app">
 
-  <%-include('partials/side-bar')%>
- 
- <div class="main">
-  <!-- SPACE 2: NAVBAR with the user's name and role (Chairman or Member) -->
-   
-  <%-include('partials/navbar')%>
+    <%- include('partials/global-message') %>
 
-  <!-- SPACE 3: MEMBERS CONTENT -->
-  <main class="members-page">
-   <input type="radio" name="tab" id="t-all" checked><input type="radio" name="tab" id="t-active"><input type="radio" name="tab" id="t-pending"><input type="radio" name="tab" id="t-invited"><input type="radio" name="tab" id="t-exited">
-   <div class="head"><div><h1>Members</h1><p>Manage your chama members, membership requests, and invitations.</p></div><a href="#add-member" class="btn-add">+ &nbsp;Add Member</a></div>
-   <div class="bar">
-    <div class="tabs"><label for="t-all">All Members <span class="n">12</span></label><label for="t-active">Active</label><label for="t-pending">Pending <span class="n warn">1</span></label><label for="t-invited">Invited</label><label for="t-exited">Exited</label></div>
-    <div class="tools"><form class="search" action="/members" method="GET" role="search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" name="q" placeholder="Search by name, phone, or member number..." aria-label="Search members"><button type="submit" class="search-btn">Search</button></form><button class="filter" type="button" aria-label="Filter">&#9663;</button></div>
-   </div>
-   <section class="card">
-    <div class="note note-pending"><span>1 membership request is waiting for your review.</span><a href="#">Review request</a></div>
-    <div class="note note-invited"><span>Invitations expire 7 days after they are sent.</span><a href="#">Resend expired invites</a></div>
-    <table><thead><tr><th>MEMBER</th><th>PHONE NUMBER</th><th>ROLE</th><th>STATUS</th><th>DATE JOINED</th><th style="text-align:right">ACTIONS</th></tr></thead>
-    <tbody>
-<tr data-tabs="all active"><td><a class="who" href="#"><span class="av" style="background:#7c3aed">DK</span><span><b>David Kimani</b><small>#CHM-001</small></span></a></td><td class="ph">+254 722 102 340</td><td><span class="role role-chair">Chairman</span></td><td><span class="st st-active">Active</span></td><td class="dt">12 Jan 2024</td><td class="act"><details class="menu"><summary aria-label="Member actions">&#8942;</summary><div class="menu-list"><a href="#">View Member</a><a href="#">Send Reminder</a><a href="#">Manage Membership</a></div></details></td></tr>
-<tr data-tabs="all active"><td><a class="who" href="#"><span class="av" style="background:#9333ea">GA</span><span><b>Grace Achieng</b><small>#CHM-002</small></span></a></td><td class="ph">+254 733 912 455</td><td><span class="role-plain">Member</span></td><td><span class="st st-active">Active</span></td><td class="dt">15 Jan 2024</td><td class="act"><details class="menu"><summary aria-label="Member actions">&#8942;</summary><div class="menu-list"><a href="#">View Member</a><a href="#">Send Reminder</a><a href="#">Manage Membership</a></div></details></td></tr>
-<tr data-tabs="all active"><td><a class="who" href="#"><span class="av" style="background:#db2777">HO</span><span><b>Halima Omar</b><small>#CHM-003</small></span></a></td><td class="ph">+254 720 551 890</td><td><span class="role-plain">Member</span></td><td><span class="st st-active">Active</span></td><td class="dt">18 Jan 2024</td><td class="act"><details class="menu"><summary aria-label="Member actions">&#8942;</summary><div class="menu-list"><a href="#">View Member</a><a href="#">Send Reminder</a><a href="#">Manage Membership</a></div></details></td></tr>
-<tr data-tabs="all active"><td><a class="who" href="#"><span class="av" style="background:#4f46e5">BM</span><span><b>Brian Mwangi</b><small>#CHM-004</small></span></a></td><td class="ph">+254 711 802 319</td><td><span class="role role-backup">Backup Manager</span></td><td><span class="st st-active">Active</span></td><td class="dt">22 Jan 2024</td><td class="act"><details class="menu"><summary aria-label="Member actions">&#8942;</summary><div class="menu-list"><a href="#">View Member</a><a href="#">Send Reminder</a><a href="#">Manage Membership</a></div></details></td></tr>
-<tr data-tabs="all pending"><td><a class="who" href="#"><span class="av" style="background:#f59e0b">FW</span><span><b>Faith Wanjiku</b><small>#CHM-005</small></span></a></td><td class="ph">+254 799 310 442</td><td><span class="role-plain">Member</span></td><td><span class="st st-pending">Pending</span></td><td class="dt">10 Nov 2026</td><td class="act"><details class="menu"><summary aria-label="Member actions">&#8942;</summary><div class="menu-list"><a href="#">View Member</a><a href="#">Send Reminder</a><a href="#">Manage Membership</a></div></details></td></tr>
-<tr data-tabs="all active"><td><a class="who" href="#"><span class="av" style="background:#0d9488">PO</span><span><b>Peter Otieno</b><small>#CHM-006</small></span></a></td><td class="ph">+254 715 443 219</td><td><span class="role-plain">Member</span></td><td><span class="st st-active">Active</span></td><td class="dt">01 Feb 2024</td><td class="act"><details class="menu"><summary aria-label="Member actions">&#8942;</summary><div class="menu-list"><a href="#">View Member</a><a href="#">Send Reminder</a><a href="#">Manage Membership</a></div></details></td></tr>
-<tr data-tabs="all invited"><td><a class="who" href="#"><span class="av" style="background:#0ea5e9">MN</span><span><b>Mary Njeri</b><small>#CHM-007</small></span></a></td><td class="ph">+254 728 665 109</td><td><span class="role-plain">Member</span></td><td><span class="st st-invited">Invited</span></td><td class="dt">20 Nov 2026</td><td class="act"><details class="menu"><summary aria-label="Member actions">&#8942;</summary><div class="menu-list"><a href="#">View Member</a><a href="#">Send Reminder</a><a href="#">Manage Membership</a></div></details></td></tr>
-<tr data-tabs="all active"><td><a class="who" href="#"><span class="av" style="background:#64748b">JK</span><span><b>John Kamau</b><small>#CHM-008</small></span></a></td><td class="ph">+254 701 982 731</td><td><span class="role-plain">Member</span></td><td><span class="st st-suspended">Suspended</span></td><td class="dt">05 May 2024</td><td class="act"><details class="menu"><summary aria-label="Member actions">&#8942;</summary><div class="menu-list"><a href="#">View Member</a><a href="#">Send Reminder</a><a href="#">Manage Membership</a></div></details></td></tr>
-<tr data-tabs="all active exited"><td><a class="who" href="#"><span class="av" style="background:#ea580c">BM</span><span><b>Beatrice Mwende</b><small>#CHM-009</small></span></a></td><td class="ph">+254 742 119 804</td><td><span class="role-plain">Member</span></td><td><span class="st st-exit">Exit Requested</span></td><td class="dt">14 Oct 2024</td><td class="act"><details class="menu"><summary aria-label="Member actions">&#8942;</summary><div class="menu-list"><a href="#">View Member</a><a href="#">Send Reminder</a><a href="#">Manage Membership</a></div></details></td></tr>
-<tr data-tabs="all active"><td><a class="who" href="#"><span class="av" style="background:#0e7490">SK</span><span><b>Samuel Kipchoge</b><small>#CHM-010</small></span></a></td><td class="ph">+254 716 330 921</td><td><span class="role-plain">Member</span></td><td><span class="st st-active">Active</span></td><td class="dt">28 Feb 2024</td><td class="act"><details class="menu"><summary aria-label="Member actions">&#8942;</summary><div class="menu-list"><a href="#">View Member</a><a href="#">Send Reminder</a><a href="#">Manage Membership</a></div></details></td></tr>
-<tr data-tabs="exited extra"><td><a class="who" href="#"><span class="av" style="background:#94a3b8">EW</span><span><b>Esther Wairimu</b><small>#CHM-011</small></span></a></td><td class="ph">+254 734 227 650</td><td><span class="role-plain">Member</span></td><td><span class="st st-exited">Exited</span></td><td class="dt">03 Mar 2024</td><td class="act"><details class="menu"><summary aria-label="Member actions">&#8942;</summary><div class="menu-list"><a href="#">View Member</a><a href="#">Send Reminder</a><a href="#">Manage Membership</a></div></details></td></tr>
-<tr data-tabs="exited extra"><td><a class="who" href="#"><span class="av" style="background:#94a3b8">KO</span><span><b>Kevin Omondi</b><small>#CHM-012</small></span></a></td><td class="ph">+254 722 874 016</td><td><span class="role-plain">Member</span></td><td><span class="st st-exited">Exited</span></td><td class="dt">09 Apr 2024</td><td class="act"><details class="menu"><summary aria-label="Member actions">&#8942;</summary><div class="menu-list"><a href="#">View Member</a><a href="#">Send Reminder</a><a href="#">Manage Membership</a></div></details></td></tr>
-    </tbody></table>
-    <div class="foot"><span>Showing <b>1</b> to <b>10</b> of <b>12</b> members</span><nav class="pager"><a class="dis" href="#">Previous</a><a class="on" href="#">1</a><a href="#">2</a><a href="#">Next</a></nav></div>
-   </section>
+    <%- include('partials/side-bar') %>
 
-   <!-- ADD MEMBER FORM (opens when "Add Member" is clicked, closes with Cancel / x / clicking outside) -->
-   <div class="modal" id="add-member" role="dialog" aria-modal="true" aria-labelledby="add-member-title">
-    <a href="#" class="modal-bg" aria-label="Close form"></a>
-    <div class="dialog">
-     <div class="dialog-head">
-      <div><h2 id="add-member-title">Add Member</h2><p>Enter the member's details. They will receive an invitation to join your chama.</p></div>
-      <a href="#" class="x" aria-label="Close">&times;</a>
-     </div>
-     <form action="/members/add" method="POST" id="add-member-form" class="dialog-body">
-      <div class="fields">
-       <div class="field"><label for="am-first" id="firstname">First name</label><input type="text" id="am-first" name="firstName" placeholder="e.g. Jane" required></div>
-       <div class="field"><label for="am-last" id="lastname">Last name</label><input type="text" id="am-last" name="lastName" placeholder="e.g. Wanjiru" required></div>
-       <div class="field"><label for="am-phone" id="phone">Phone number</label><input type="tel" id="am-phone" name="phone" placeholder="+254 7XX XXX XXX" pattern="^(\+254|0)[17][0-9]{8}$" required><small id="form-hint-id">Used for M-Pesa and reminders.</small></div>
-       <div class="field"><label for="am-email" id="email-label">Email </label><input type="email" id="email" name="email" placeholder="name@example.com"></div>
-       <div class="field"><label for="am-role">Role</label><select id="am-role" name="role"><option value="member" selected>Member</option><option value="backup_manager">Backup Manager</option></select></div>
-       <div class="field full"><label for="am-date">Date joined</label><input type="date" id="date" name="date_joined"></div>
-       <div class="field full"><label class="check"><input type="checkbox" name="send_invite" value="1" checked> Send invitation via SMS</label></div>
-      </div>
-      <div class="dialog-actions">
-       <a href="#" class="btn-ghost">Cancel</a>
-       <button type="submit" class="btn-add">Add Member</button>
-      </div>
-     </form>
-    </div>
-   </div>
+    <div class="main">
 
-  </main>
- </div>
+        <%- include('partials/navbar') %>
+
+        <main class="members-page">
+
+            <input type="radio" name="tab" id="t-all" checked>
+            <input type="radio" name="tab" id="t-active">
+            <input type="radio" name="tab" id="t-pending">
+            <input type="radio" name="tab" id="t-invited">
+            <input type="radio" name="tab" id="t-exited">
+
+            <div class="head">
+                <div>
+                    <h1>Members</h1>
+                    <p>Manage your chama members, membership requests, and invitations.</p>
+                </div>
+
+                <a href="#add-member" class="btn-add">+ &nbsp;Add Member</a>
+            </div>
+
+            <div class="bar">
+
+                <div class="tabs">
+
+                    <label for="t-all">
+                        All Members
+                        <span class="n"><%= allMembers.length %></span>
+                    </label>
+
+                    <label for="t-active">
+                        Active
+                        <span class="n">
+                            <%= allMembers.filter(function(member) {
+                                return member.status === 'active';
+                            }).length %>
+                        </span>
+                    </label>
+
+                    <label for="t-pending">
+                        Pending
+                        <span class="n warn">
+                            <%= allMembers.filter(function(member) {
+                                return member.status === 'pending';
+                            }).length %>
+                        </span>
+                    </label>
+
+                    <label for="t-invited">Invited</label>
+                    <label for="t-exited">Exited</label>
+
+                </div>
+
+                <div class="tools">
+
+                    <form class="search" id="memberSearchForm" role="search">
+
+    <svg width="14" height="14" viewBox="0 0 24 24"
+        fill="none" stroke="#94a3b8" stroke-width="2.2">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="M20 20l-3.5-3.5"/>
+    </svg>
+
+    <input type="search"
+        id="memberSearch"
+        placeholder="Search by name, phone, or member number..."
+        aria-label="Search members">
+
+</form>
+                    
+
+                </div>
+
+            </div>
+
+            <section class="card">
+
+                <div class="note note-pending">
+
+                    <span>
+                        <%= allMembers.filter(function(member) {
+                            return member.status === 'pending';
+                        }).length %>
+                        membership request(s) waiting for your review.
+                    </span>
+
+                    <a href="#">Review request</a>
+
+                </div>
+
+                <div class="note note-invited">
+                    <span>Invitations expire 7 days after they are sent.</span>
+                    <a href="#">Resend expired invites</a>
+                </div>
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>MEMBER</th>
+                            <th>PHONE NUMBER</th>
+                            <th>ROLE</th>
+                            <th>STATUS</th>
+                            <th>DATE JOINED</th>
+                            <th style="text-align:right">ACTIONS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <% allMembers.forEach(function(member) { %>
+
+                            <tr data-tabs="all <%= member.status %>">
+
+                                <td>
+                                    <a class="who" href="#">
+
+                                        <div class="member-avatar">
+    <% if (member.user.profilePicture) { %>
+        <img src="<%= member.user.profilePicture %>" alt="Profile picture">
+    <% } else { %>
+        <%= member.user.fullname.substring(0, 2).toUpperCase() %>
+    <% } %>
 </div>
 
- <%- include('partials/logoout-modal') %>
-<script src="/assets/logoutModal.js"></script>
+                                        <span>
+                                            <b><%= member.user.fullname %></b>
+                                            <small>#CHM-<%= member.memberNumber %></small>
+                                        </span>
 
+                                    </a>
+                                </td>
+
+                                <td class="ph">
+                                    <%= member.user.phonenumber || member.user.phone || member.user.mpesaNumber || 'N/A' %>
+                                </td>
+
+                                <td>
+                                    <% if(member.user._id.toString() === chama.chairman.toString()) { %>
+
+                                        <span class="role role-chair">Chairman</span>
+
+                                    <% } else { %>
+
+                                        <span class="role-plain">Member</span>
+
+                                    <% } %>
+                                </td>
+
+                                <td>
+                                    <span class="st st-<%= member.status %>">
+                                        <%= member.status.charAt(0).toUpperCase() + member.status.slice(1) %>
+                                    </span>
+                                </td>
+
+                                <td class="dt">
+                                    <%= member.joinedAt ? member.joinedAt.toLocaleDateString() : 'N/A' %>
+                                </td>
+
+                                <td class="act">
+
+                                    <details class="menu">
+
+                                        <summary aria-label="Member actions">&#8942;</summary>
+
+                                        <div class="menu-list">
+
+                                              <form action="/manager/<%= chama._id %>/viewMember/<%= member._id %>" method="GET">
+                                                <button type="submit">view-member</button>
+                                              </form>
+
+                                            <% if(member.status === 'pending') { %>
+
+                                              <form action="/manager/<%= chama._id %>/members/<%= member._id %>/approve" method="post">
+                                                <button type="submit">Approve Request</button>
+                                              </form>
+
+                                            <form action="/manager/<%= chama._id %>/members/<%= member._id %>/deny" method="post">
+                                                <button type="submit">Deny Request</button>
+                                              </form>
+
+                                            <% } else if(member.status === 'active') { %>
+
+                                                <a href="#">Send Reminder</a>
+                                                <a href="#">Manage Membership</a>
+
+                                            <% } else if(member.status === 'suspended') { %>
+
+                                                
+    <form action="/manager/<%= chama._id %>/members/<%= member._id %>/restore" method="post">
+        <button type="submit" class="mv-reactivate-btn">
+    Reactivate Member
+</button>
+    </form>
+                                                <a href="#">Manage Membership</a>
+
+                                            <% } else if(member.status === 'exited') { %>
+
+                                                <a href="#">View Membership History</a>
+
+                                            <% } %>
+
+                                        </div>
+
+                                    </details>
+
+                                </td>
+
+                            </tr>
+
+                        <% }) %>
+
+                    </tbody>
+
+                </table>
+
+            </section>
+
+            <!-- ADD MEMBER MODAL -->
+
+            <div class="modal" id="add-member" role="dialog"
+                aria-modal="true" aria-labelledby="add-member-title">
+
+                <a href="#" class="modal-bg" aria-label="Close form"></a>
+
+                <div class="dialog">
+
+                    <div class="dialog-head">
+
+                        <div>
+                            <h2 id="add-member-title">Add Member</h2>
+                            <p>Enter the member's details. They will receive an invitation to join your chama.</p>
+                        </div>
+
+                        <a href="#" class="x" aria-label="Close">&times;</a>
+
+                    </div>
+
+                    <form action="/members/add" method="POST"
+                        id="add-member-form" class="dialog-body">
+
+                        <div class="fields">
+
+                            <div class="field">
+                                <label for="am-first">First name</label>
+                                <input type="text" id="am-first"
+                                    name="firstName" placeholder="e.g. Jane" required>
+                            </div>
+
+                            <div class="field">
+                                <label for="am-last">Last name</label>
+                                <input type="text" id="am-last"
+                                    name="lastName" placeholder="e.g. Wanjiru" required>
+                            </div>
+
+                            <div class="field">
+                                <label for="am-phone">Phone number</label>
+                                <input type="tel" id="am-phone"
+                                    name="phone" placeholder="+254 7XX XXX XXX"
+                                    pattern="^(\+254|0)[17][0-9]{8}$" required>
+                                <small id="form-hint-id">Used for M-Pesa and reminders.</small>
+                            </div>
+
+                            <div class="field">
+                                <label for="email">Email</label>
+                                <input type="email" id="email"
+                                    name="email" placeholder="name@example.com">
+                            </div>
+
+                            <div class="field">
+                                <label for="am-role">Role</label>
+                                <select id="am-role" name="role">
+                                    <option value="member" selected>Member</option>
+                                </select>
+                            </div>
+
+                            <div class="field full">
+                                <label for="date">Date joined</label>
+                                <input type="date" id="date" name="date_joined">
+                            </div>
+
+                        </div>
+
+                        <div class="dialog-actions">
+                            <a href="#" class="btn-ghost">Cancel</a>
+                            <button type="submit" class="btn-add">Add Member</button>
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</div>
+
+<%- include('partials/logoout-modal') %>
+
+<script src="/assets/logoutModal.js"></script>
 <script src="/assets/members.js"></script>
+<script src="/js/messgae-handler.js"></script>
+
+<script>
+
+    const successMessage = "<%= success || '' %>";
+    const errorMessage = "<%= error || '' %>";
+
+    if (successMessage === 'member-approved') {
+        showMessage('membership request approved successfully', 'success');
+    }
+
+    if (successMessage === 'member-denied') {
+        showMessage('member-denied request successfylly', 'success');
+    }
+
+    if (errorMessage === 'member-not-found') {
+        showMessage('membership requst not found or already processed', 'error');
+    }
+
+  
+
+</script>
+
 </body>
 </html>

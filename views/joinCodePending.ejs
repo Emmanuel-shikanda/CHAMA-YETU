@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHAMA-YETU | Join Request Submitted</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/joincodePendng.css">
+</head><body>
+<%
+  /* Sample data. Pass any of these from your route to replace them:
+     chama { name, description, photo, maxMembers, currentMembers, maxSlots },
+     requestedSlots, rules[] (array of strings) */
+  const c = (typeof chama !== 'undefined') ? chama : {
+    name:'Jikaze Self Help Group',
+    description:'A community empowerment group focused on sustainable investments',
+    photo:'', maxMembers:20, currentMembers:14, maxSlots:2
+  };
+  const slots = (typeof requestedSlots !== 'undefined') ? requestedSlots : 3;
+  const ruleList = (typeof rules !== 'undefined') ? rules : [
+    'Monthly contributions due by the 5th',
+    'Mandatory attendance at monthly meetings',
+    'Fines apply for late payments'
+  ];
+%>
+<div class="jp-page">
+
+  <!-- TOP BAR -->
+  <header class="jp-nav">
+    <a href="/" class="jp-brand">
+      <span class="jp-logo"> <img src="/assets/images/icons8-teamwork-100.png" alt="">   </span>
+      <span class="jp-brand-t">CHAMA-YETU</span>
+    </a>
+    <div class="jp-nav-r">
+      <span class="jp-status">Pending Member</span>
+      <a href="/dashboard" class="jp-back">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+        <span>Back to Home</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <main class="jp-main">
+
+    <!-- Status card -->
+    <section class="jp-card jp-status-card">
+      <span class="jp-hourglass">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M6 21h12M7 3v3.5a5 5 0 002 4L12 12l3-1.5a5 5 0 002-4V3M7 21v-3.5a5 5 0 012-4L12 12l3 1.5a5 5 0 012 4V21"/></svg>
+      </span>
+      <h1>Your Join Request Has Been Submitted</h1>
+      <p>Thank you for applying to join<span class="chama-name"> <%= chama.chamaName %>.</span> The chairman must review and approve your request before you become an active member and gain full access.</p>
+      <form action="/join/cancel/<%= membershipId %>" method="POST">
+        <button type="submit" class="jp-cancel">Cancel Join Request</button>
+      </form>
+    </section>
+
+    <!-- Chama overview -->
+    <section class="jp-card jp-overview">
+      <div class="jp-cover">
+        <% if (chama.coverImage) { %><img src="<%= chama.coverImage %>" alt="<%= c.name %>"><% } else { %>
+      <img src="/assets/images/brooke-cagle--uHVRvDr7pg-unsplash.jpg" alt="Default Chama cover">
+        <% } %>
+        <div class="jp-cover-t">
+          <h2><%= chama.chamaName %></h2>
+        </div>
+      </div>
+      <p class="jp-desc"><%= chama.description %></p>
+    </section>
+
+    <!-- Stats -->
+    <div class="jp-stats">
+      <div class="jp-stat">
+        <span class="jp-stat-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="3.5"/><circle cx="4.5" cy="10" r="2.5"/><circle cx="19.5" cy="10" r="2.5"/><path d="M12 13c-3.5 0-6 2-6 4.5V19h12v-1.5c0-2.5-2.5-4.5-6-4.5z"/></svg></span>
+        <small>Total Members Allowed</small><b><%= chama.maxMembers %></b>
+      </div>
+      <div class="jp-stat">
+        <span class="jp-stat-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1a6 6 0 016-6h1a6 6 0 016 6v1M19 8v6M16 11h6"/></svg></span>
+        <small>Current Members</small><b><%= currentMembers %></b>
+      </div>
+      <div class="jp-stat">
+        <span class="jp-stat-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg></span>
+        <small>Max Slots Per Member</small><b><%= chama.maxSlotsPerMember %></b>
+      </div>
+      <div class="jp-stat jp-stat-you">
+        <span class="jp-stat-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 11h6M9 15h4"/></svg></span>
+        <small>Your Requested Slots</small><b><%= requestedSlots %></b>
+      </div>
+    </div>
+
+    <!-- Rules -->
+    <section class="jp-card jp-rules">
+      <h3>
+        <span class="jp-rules-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l6 6M4 20l6-1 9-9-5-5-9 9zM3 21l2-2"/></svg></span>
+        <%= chama.chamaName %>  Rules
+      </h3>
+      <ul>
+        <% if(rules.length > 0){%>
+        <% rules.forEach(function(r){ %>
+        <li>
+          <span class="jp-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>
+        <span>
+    <strong><%= r.title %></strong><br>
+    <%= r.description %><br>
+    <small>Punishment: <%= r.punishment %></small>
+</span>
+        </li>
+        <% }) %>
+        <% } else { %>
+    <li class="jp-no-rules">
+        No rules have been added to this Chama yet.
+    </li>
+<% } %>
+      </ul>
+    </section>
+
+  </main>
+</div>
+</body>
+</html>

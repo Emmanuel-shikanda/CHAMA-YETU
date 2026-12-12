@@ -64,7 +64,12 @@
             <li><a class="pm-item" href="/manager/<%= chama.id %>/notification">
               <img src="/assets/images/icons8-notification-100 (1).png" alt="Notifications icon"><span>Notifications</span></a></li>
             <li><a class="pm-item" href="/support">
-              <img src="/assets/images/icons8-support-100.png" alt="Help and support icon"><span>Help &amp; Support</span></a></li>
+              <img src="/assets/images/icons8-support-100.png" alt="Help and support icon"><span>Help &amp; Support</span></a>
+            </li>
+            <li><a class="pm-item" href="#" id="logOut">
+              <img src="/assets/images/icons8-logout-100 (1).png" alt="Help and support icon"><span>logout</span></a>
+            </li>
+
           </ul>
 
           <div class="pm-sep"></div>
@@ -91,7 +96,28 @@
       }
 
       updateClock();                    // show immediately
-      setInterval(updateClock, 1000);   // then refresh every second
+      setInterval(updateClock, 1000); 
+      
+   let signoutBtn = document.getElementById('logOut');
+
+signoutBtn.addEventListener('click',function(event){
+event.preventDefault();
+
+fetch('/signout',{method:"POST"})
+.then(function(){
+
+    window.location.href='/login'
+
+
+})
+
+
+})
+
+      
+      
+      
+      // then refresh every second
     </script>
     <!-- ===== END CLOCK SCRIPT ===== -->
      

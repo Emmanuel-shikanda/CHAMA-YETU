@@ -31,7 +31,6 @@ else if(hour < 17){
 greetings.textContent='Good Afternoon'
 greetings.style.color="green"
 }
-
 else{
 
 greetings.textContent='Good evening'

@@ -22,7 +22,9 @@ let transactions = require('./CHAMA-ROUTES/transactions');
 
 let unreadNotifications = require('./middleware/unreadNotifications');
 
-let dashMember=require('./CHAMA-ROUTES/dashMember')
+let dashMember=require('./CHAMA-ROUTES/dashMember');
+
+let joincode = require('./CHAMA-ROUTES/joincodeRoute');
 
 
 require('dns').setServers(['8.8.8.8', '8.8.4.4']);
@@ -126,6 +128,8 @@ app.use(notifications);
 app.use(transactions);
 
 app.use(dashMember);
+
+app.use(joincode)
 
 
 maincontroller(app);

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>CHAMA-YETU | Member Profile</title>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="/assets/manager.css">
+    <link rel="stylesheet" href="/assets/sidebar.css">
+    <link rel="stylesheet" href="/assets/member-view.css">
+    <link rel="stylesheet" href="/assets/logout-modal.css">
+    <link rel="stylesheet" href="/css/message-handler.css">
+    <link rel="stylesheet" href="/assets/viewMemberProfile.css">
+</head>
+
+<body>
+<%
+    /* Sample data so the page shows something before it is connected.
+       Pass member, chama, transactions and activity from your route to replace it.
+       Expected member fields: user.fullname, user.email, user.phonenumber (or phone, mpesaNumber),
+       user.profilePicture, memberNumber, slot, joinedAt, status, plus the stats object. */
+    const m = selectedMember
+    const u = m.user || {};
+    const chamaName = m.chama.chamaName
+    const chamaId = m.chama._id
+
+    const phone = u.phonenumber || u.phone || u.mpesaNumber || 'N/A';
+    const joined = m.joinedAt ? new Date(m.joinedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : 'N/A';
+    const statusText = (m.status || 'active').charAt(0).toUpperCase() + (m.status || 'active').slice(1);
+
+    const s = (typeof stats !== 'undefined' && stats) ? stats : {
+        totalContributions: 'KES 180,000', cycles: '12 / 12', missed: '0', totalPayouts: 'KES 180,000', performance: '100% On-Time'
+    };
+
+    const txns = (typeof transactions !== 'undefined' && transactions) ? transactions : [
+        { ref: 'MPESA-SLC77490NM', type: 'Contribution', amount: '15,000',  date: 'Mar 14, 2025', time: '09:42 AM', status: 'completed' },
+        { ref: 'MPESA-PKR90214XZ', type: 'Payout',       amount: '180,000', date: 'Mar 01, 2025', time: '02:15 PM', status: 'completed' },
+        { ref: 'MPESA-QWE44120AB', type: 'Contribution', amount: '15,000',  date: 'Feb 14, 2025', time: '10:05 AM', status: 'completed' },
+        { ref: 'MPESA-STK88310LM', type: 'Contribution', amount: '15,000',  date: 'Feb 10, 2025', time: '04:20 PM', status: 'pending' },
+        { ref: 'MPESA-ERR10293TY', type: 'Contribution', amount: '15,000',  date: 'Jan 28, 2025', time: '11:12 AM', status: 'failed' },
+        { ref: 'MPESA-JKL55601VC', type: 'Contribution', amount: '15,000',  date: 'Jan 14, 2025', time: '08:30 AM', status: 'completed' }
+    ];
+
+    const feed = (typeof activity !== 'undefined' && activity) ? activity : [
+        { kind: 'ok',     title: 'Cycle #12 Contribution Confirmed',  text: 'M-Pesa STK push verified for KES 15,000 (Ref: MPESA-SLC77490NM).', when: 'Mar 14, 2025 \u2022 09:42 AM' },
+        { kind: 'payout', title: 'Merry-Go-Round Payout Received',    text: 'Disbursed KES 180,000 to +254 733 418 912 for Slot #4.',            when: 'Mar 01, 2025 \u2022 02:15 PM' },
+        { kind: 'phone',  title: 'M-Pesa STK Confirmation',           text: 'Automated ledger reconciliation completed for Cycle #11.',           when: 'Feb 14, 2025 \u2022 10:05 AM' },
+        { kind: 'join',   title: 'Joined ' + chamaName,               text: 'Assigned Member ID CHM-' + m.memberNumber + ' and Rotation Slot #' + m.slot + '.', when: 'Jan 14, 2025 \u2022 08:30 AM' }
+    ];
+%>
+
+<div class="app">
+
+    <%- include('partials/global-message') %>
+
+    <%- include('partials/side-bar') %>
+
+    <div class="main">
+
+        <%- include('partials/navbar') %>
+
+        <main class="member-view">
+
+            <!-- Top row: back link + chama badge -->
+            <div class="mv-top">
+            <a href="/manager/<%= chamaId %>/members" class="mv-back">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+                    Back to Members
+                </a>
+                <span class="mv-chama">
+                    <%= chamaName %>
+                </span>
+            </div>
+
+            <!-- Profile header -->
+            <section class="mv-card mv-profile">
+
+                <div class="mv-person">
+
+                    <div class="mv-photo">
+                        <% if (u.profilePicture) { %>
+                            <img src="<%= u.profilePicture %>" alt="<%= u.fullname %>">
+                        <% } else { %>
+                            <img src="/assets/images/icons8-avatar-100.png" alt="Default profile picture">
+                        <% } %>
+                    </div>
+
+                    <div class="mv-id">
+                        <div class="mv-name-row">
+                            <h1><%= u.fullname %></h1>
+                            <span class="mv-status mv-status-<%= m.status || 'active' %>"><%= statusText %></span>
+                        </div>
+
+                        <ul class="mv-meta">
+                            <li>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+                                <span><%= u.email || 'N/A' %></span>
+                            </li>
+                            <li>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg>
+                                <span><%= phone %></span>
+                            </li>
+                            <li>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.5-1.5 1.7-2 3-2s2.5.5 3 2M15 10h3M15 13h3"/></svg>
+                                <span><b>CHM-<%= m.memberNumber %></b> &bull; Slot #<%= m.memberNumber || '-' %></span>
+                            </li>
+                            <li>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>
+                                <span>Joined <%= joined %></span>
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+
+                <div class="mv-actions">
+
+                   <% if (m.status === 'suspended') { %>
+
+    <form action="/manager/<%= chamaId %>/members/<%= m._id %>/restore" method="post">
+        <button type="submit" class="mv-reactivate-btn">
+    Reactivate Member
+</button>
+    </form>
+
+<% } else { %>
+
+     <form action="/manager/<%= chamaId %>/members/<%= m._id %>/suspend" method="post">
+                        <button type="submit" class="mv-btn mv-btn-suspend">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg>
+                            Suspend Member
+                        </button>
+                    </form>
+
+<% } %>
+                 <% if (m.status === 'blocked') { %>
+                    <form action="/manager/<%= chamaId %>/members/<%= m._id %>/unblock" method="post">
+                        <button type="submit" class="mv-btn mv-btn-unblock">
+                            unblockmember
+                        </button>
+                    </form>
+                   <% }else{%>
+   <form action="/manager/<%= chamaId %>/members/<%= m._id %>/block" method="post">
+                        <button type="submit" class="mv-btn mv-btn-block">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.7 5.7l12.6 12.6"/></svg>
+                            Block Member
+                        </button>
+                    </form>
+
+                 <% } %>
+
+                </div>
+
+            </section>
+
+            <!-- Summary cards -->
+            <div class="mv-stats">
+
+                <div class="mv-stat mv-stat-green">
+                    <small>Total Contributions Made</small>
+                    <b><%= s.totalContributions %></b>
+                </div>
+
+                <div class="mv-stat">
+                    <small>Completed Contribution Cycles</small>
+                    <b><%= s.cycles %></b>
+                </div>
+
+                <div class="mv-stat">
+                    <small>Missed / Overdue Contributions</small>
+                    <b class="mv-good"><%= s.missed %></b>
+                </div>
+
+                <div class="mv-stat mv-stat-gold">
+                    <small>Total Payouts Received</small>
+                    <b><%= s.totalPayouts %></b>
+                </div>
+
+                <div class="mv-stat">
+                    <small>Overall Contribution Performance</small>
+                    <b class="mv-good"><%= s.performance %></b>
+                </div>
+
+            </div>
+
+            <!-- History + activity -->
+            <div class="mv-grid">
+
+                <section class="mv-card mv-history">
+
+                    <div class="mv-card-head">
+                        <div>
+                            <h2>Transaction History</h2>
+                            <p>Read-only M-Pesa &amp; Chama ledger records</p>
+                        </div>
+
+                        <form class="mv-filters" action="" method="GET">
+                            <label>
+                                <select name="type" aria-label="Filter by type">
+                                    <option value="">Type: All</option>
+                                    <option value="contribution">Contribution</option>
+                                    <option value="payout">Payout</option>
+                                </select>
+                            </label>
+                            <label>
+                                <select name="status" aria-label="Filter by status">
+                                    <option value="">Status: All</option>
+                                    <option value="completed">Completed</option>
+                                    <option value="pending">Pending</option>
+                                    <option value="failed">Failed</option>
+                                </select>
+                            </label>
+                            <button type="submit" class="mv-apply">Apply</button>
+                        </form>
+                    </div>
+
+                    <div class="mv-table-wrap">
+                        <table class="mv-table">
+                            <thead>
+                                <tr>
+                                    <th>TRANSACTION REFERENCE</th>
+                                    <th>TYPE</th>
+                                    <th class="r">AMOUNT (KES)</th>
+                                    <th>DATE &amp; TIME</th>
+                                    <th class="c">STATUS</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% if (txns.length === 0) { %>
+                                    <tr class="mv-empty"><td colspan="5">No transactions recorded for this member yet.</td></tr>
+                                <% } %>
+                                <% txns.forEach(function(t) { %>
+                                    <tr>
+                                        <td data-label="Reference" class="mv-ref"><%= t.ref %></td>
+                                        <td data-label="Type"><span class="mv-type mv-type-<%= t.type.toLowerCase() %>"><%= t.type %></span></td>
+                                        <td data-label="Amount (KES)" class="r mv-amt"><%= t.amount %></td>
+                                        <td data-label="Date &amp; Time" class="mv-when"><%= t.date %> <span>&bull; <%= t.time %></span></td>
+                                        <td data-label="Status" class="c"><span class="mv-pill mv-pill-<%= t.status %>"><%= t.status.charAt(0).toUpperCase() + t.status.slice(1) %></span></td>
+                                    </tr>
+                                <% }) %>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </section>
+
+                <section class="mv-card mv-activity">
+
+                    <h2>Recent Activity</h2>
+
+                    <ul class="mv-feed">
+                        <% feed.forEach(function(a) { %>
+                            <li>
+                                <span class="mv-dot mv-dot-<%= a.kind %>">
+                                    <% if (a.kind === 'ok') { %>
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>
+                                    <% } else if (a.kind === 'payout') { %>
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10.5h3.5a1.5 1.5 0 010 3h-3"/></svg>
+                                    <% } else if (a.kind === 'phone') { %>
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>
+                                    <% } else { %>
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>
+                                    <% } %>
+                                </span>
+                                <div>
+                                    <b><%= a.title %></b>
+                                    <p><%= a.text %></p>
+                                    <time><%= a.when %></time>
+                                </div>
+                            </li>
+                        <% }) %>
+                    </ul>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</div>
+
+<%- include('partials/logoout-modal') %>
+
+<script src="/assets/logoutModal.js"></script>
+<script src="/js/messgae-handler.js"></script>
+
+<script>
+    const successMessage = "<%= success || '' %>";
+    const errorMessage = "<%= error || '' %>";
+
+    if (errorMessage === 'server-error') {
+        showMessage('something went wrong pliz try again', 'error');
+    }
+
+    if (errorMessage === 'chama-not-found') {
+        showMessage('The chama does not exist', 'error');
+    }
+
+    if (errorMessage === 'member-not-found') {
+        showMessage('The membership does not exist or its inactive', 'error');
+    }
+
+    if (errorMessage === 'Access-denied') {
+        showMessage('The logged in user is not the chairman', 'error');
+    }
+
+    if (successMessage === 'member-suspended') {
+        showMessage('member suspended successfully', 'success');
+    }
+
+    if (successMessage === 'member-reactivated') {
+        showMessage('member reactivated successfully', 'success');
+    }
+
+    if (successMessage === 'member-blocked') {
+        showMessage('member blocked successfully', 'success');
+    }
+
+    if (successMessage === 'member-unblocked') {
+        showMessage('member unblocked successfully', 'success');
+    }
+
+
+</script>
+
+</body>
+</html>

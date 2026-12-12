@@ -16,13 +16,19 @@ required:true
 
 status:{
 type:String,
-enum:['pending','active','suspended','exited'],
+enum:['pending','active','suspended','exited','blocked'],
 default:'active'
 },
 
 memberNumber:{
 type:Number,
 required:true
+},
+
+requestedSlots:{
+    type:Number,
+    required:true,
+    min:1
 },
 
 joinedAt:{

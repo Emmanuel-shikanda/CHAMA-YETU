@@ -11,9 +11,13 @@
   <!-- Your colours and fonts first, then the dashboard styles -->
   <link rel="stylesheet" href="/assets/styles.css">
   <link rel="stylesheet" href="/assets/dashboard.css">
+  <link rel="stylesheet" href="/css/message-handler.css">
+
   <link rel="stylesheet" type="text/css" href="/assets/logout-modal.css">
 </head>
 <body class="dash-body">
+
+  <%-include('partials/global-message')%>
 
   <!-- ============ HEADER ============ -->
   <header class="dash-header">
@@ -84,12 +88,19 @@
             <span class="dash-badge"><%= chama.chamaName.substring(0, 2).toUpperCase() %></span>
 
 
-            <% if(String(chama.chairman) === String(user.id)) { %>
-              <span class="dash-badge dash-badge-pill">Chairman</span>
-            <% } else { %>
-              <span class="dash-badge dash-badge-pill">Member</span>
-            <% } %>
+           <span class="dash-badge dash-badge-pill">
+    <%= chama.membershipRole %>
+</span>
 
+<% if (chama.membershipStatus === 'pending') { %>
+    <span class="dash-badge dash-badge-pill pending-status">Pending</span>
+<% } else if (chama.membershipStatus === 'suspended') { %>
+    <span class="dash-badge dash-badge-pill suspended-status" id="suspended-status">Suspended</span>
+<% } else if (chama.membershipStatus === 'blocked') { %>
+    <span class="dash-badge dash-badge-pill denied-status">Blocked</span>
+<% } else if (chama.membershipStatus === 'exited') { %>
+    <span class="dash-badge dash-badge-pill denied-status">Exited</span>
+<% } %>
           </div>
 
           <h2><%= chama.chamaName %></h2>
@@ -106,13 +117,27 @@
               <%=chama.frequency %>
               <%=chama.status %>
             </span>
-            <a href="/manager/<%= chama.id %>/portal" class="dash-round-btn" aria-label="Open chama">↗</a>
+         <% if (chama.membershipStatus === 'pending') { %>
+
+    <a href="/joincodePending/<%= chama.membershipId %>" class="dash-round-btn">↗</a>
+
+<% } else if (chama.membershipStatus === 'exited') { %>
+
+    <a href="/joinDeclined/<%= chama.membershipId %>" class="dash-round-btn">↗</a>
+<% } else if (chama.membershipStatus === 'suspended') { %>
+     <a href="/suspended/<%= chama._id %>/<%= chama.membershipId %>" class="dash-round-btn">↗</a>
+<% } else if (chama.membershipStatus === 'blocked') { %>
+     <a href="/blocked/<%= chama._id %>/<%= chama.membershipId %>" class="dash-round-btn">↗</a>
+<% } else { %>
+
+    <a href="/manager/<%= chama._id %>/portal" class="dash-round-btn">↗</a>
+
+<% } %>
           </div>
         </article>
       <% }); %>
       <!-- Card 1: existing chama group -->
     
-
       <!-- Card 2: create a chama (CHANGED: opens the Create modal) -->
       <a href="#create-chama" class="dash-card dash-card-action">
         <span class="dash-action-icon">+</span>
@@ -130,6 +155,7 @@
     </section>
   </main>
 
+  
 
   <!-- ============ FOOTER ============ -->
    <%- include('partials/footer') %>
@@ -160,8 +186,6 @@
        <% if (typeof error !== 'undefined' ) { %>
   <div class="error-message"><%= error %></div>
          <% } %>
-
-        
 
 
 
@@ -244,7 +268,7 @@
         </div>
 
         <div class="dash-field">
-          <label for="cc-code" id="cover-image-label">Chama cover image</label>
+          <label for="cover-image" id="cover-image-label">Chama cover image</label>
           <input type="file" id="cover-image" name="coverImage" accept="image/*" >
          </div>
 
@@ -254,7 +278,6 @@
           <button type="submit" class="dash-btn dash-btn-green">Create chama</button>
         </div>
 
-         
       </form>
     </div>
   </div>
@@ -273,7 +296,7 @@
         <p>Enter the code you received from a chama official.</p>
       </header>
 
-      <form class="dash-form" action="/dashboard" method="POST" >
+      <form class="dash-form" action="/join-chama" method="POST" >
 
         <div class="dash-field">
           <label for="jc-code">Invitation code</label>
@@ -321,5 +344,51 @@
 <!-- Logout confirmation modal -->
  
   <script src="/assets/dashboard.js" ></script>
+  
+<script src="/js/messgae-handler.js"></script>
+
+<script>
+ const successMessage = "<%= success || '' %>";
+
+ const errorMessage = "<%= error || '' %>";
+
+if (errorMessage === 'empty-code') {
+    showMessage('Please enter an invitation code', 'error');
+}
+
+if (errorMessage === 'invalid-code') {
+    showMessage('Invalid invitation code', 'error');
+}
+
+if (errorMessage === 'membership-closed') {
+    showMessage('This Chama is not accepting new members', 'error');
+}
+
+if (errorMessage === 'already-requested') {
+    showMessage('You have already requested to join this Chama', 'error');
+}
+
+if (errorMessage === 'invalid-slots') {
+    showMessage('Please select a valid number of slots', 'error');
+}
+
+if (errorMessage === 'chama-full') {
+    showMessage('This Chama has reached its available capacity', 'error');
+}
+
+if (errorMessage === 'cancel-failed') {
+    showMessage('Your join request could not be cancelled', 'error');
+}
+
+if (errorMessage === 'server-error') {
+    showMessage('Something went wrong. Please try again', 'error');
+}
+
+if (successMessage === 'request-cancelled') {
+    showMessage('Your join request was cancelled successfully', 'success');
+}
+
+</script>
+
 </body>
 </html>

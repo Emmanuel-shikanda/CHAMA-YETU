@@ -40,7 +40,7 @@ maxLength:500
 category:{
 type:String,
 required:true,
-enum:['announcement','contribution','payout','system','rules']
+enum:['announcement','contribution','payout','system','rules','membership']
 },
 
 isRead:{

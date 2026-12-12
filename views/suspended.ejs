@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Membership Suspended | CHAMA-YETU</title>
+  <!-- Same fonts as the rest of the website -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Poppins:wght@600&display=swap" rel="stylesheet">
+  <!-- Your colours and fonts first, then this page -->
+  <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="stylesheet" href="/assets/suspended.css">
+</head>
+<body class="susp-body">
+<%
+  var chamaName = chama.chamaName;
+  var memberName = user.fullname;
+  var memberNumber = membership.memberNumber;
+  var suspensionDate = membership.updatedAt
+    ? new Date(membership.updatedAt).toDateString()
+    : 'Not available';
+  var contactLink = '#';
+%>
+  <!-- ============ HEADER ============ -->
+  <header class="susp-header">
+    <div class="susp-header-inner">
+      <a href="/dashboard" class="susp-logo">
+        <img src="/assets/images/icons8-teamwork-100.png" alt="CHAMA-YETU logo">
+        <span>CHAMA-YETU</span>
+      </a>
+
+      <nav class="susp-header-links">
+        <a href="/dashboard" class="susp-header-link">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          <span>Back to My Chamas</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="susp-main">
+
+    <!-- ============ TOP MESSAGE ============ -->
+    <section class="susp-hero">
+      <div class="susp-shield-ring">
+        <div class="susp-shield">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 4.5 5.5v5.7c0 4.6 3.1 8.3 7.5 10.3 4.4-2 7.5-5.7 7.5-10.3V5.5L12 2.5z" fill="#b45309" stroke="none"/><path d="M12 8v5" stroke="#fff"/><circle cx="12" cy="16.2" r="0.6" fill="#fff" stroke="#fff"/></svg>
+        </div>
+      </div>
+
+      <span class="susp-pill"><span class="susp-pill-dot"></span>Membership Suspended</span>
+
+      <h1>Your Membership Is Currently Suspended</h1>
+      <p>Your access to <%=chamaName%> has been temporarily restricted by the chairman. <br>You cannot currently participate in contributions or any other Chama activities.</p>
+    </section>
+
+    <!-- ============ MEMBERSHIP DETAILS ============ -->
+    <section class="susp-card">
+      <div class="susp-card-head">
+        <h2>
+          <svg class="susp-title-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><circle cx="5" cy="10" r="2"/><circle cx="19" cy="10" r="2"/><path d="M6.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5M1.5 18c0-2 1.5-3.5 3.5-3.5M22.5 18c0-2-1.5-3.5-3.5-3.5"/></svg>
+          Membership Details
+        </h2>
+        <span class="susp-readonly">Read-Only</span>
+      </div>
+
+      <dl class="susp-details">
+        <div>
+          <dt>Chama Name</dt>
+          <dd><%= chamaName %></dd>
+        </div>
+        <div>
+          <dt>Member Name</dt>
+          <dd><%= memberName %></dd>
+        </div>
+        <div>
+          <dt>Member Number</dt>
+          <dd><%= memberNumber %></dd>
+        </div>
+        <div>
+          <dt>Membership Status</dt>
+          <dd><span class="susp-status"><span class="susp-pill-dot"></span><%= membership.status %></span></dd>
+        </div>
+        <div>
+          <dt>Suspension Date</dt>
+          <dd><%= suspensionDate %></dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- ============ WHAT HAPPENS NEXT ============ -->
+    <section class="susp-card">
+      <div class="susp-card-head">
+        <h2>
+          <svg class="susp-title-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r="0.6" fill="currentColor"/></svg>
+          What happens next?
+        </h2>
+      </div>
+
+      <ul class="susp-steps">
+        <li>
+          <span class="susp-step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M9 9l6 6M15 9l-6 6"/></svg></span>
+          <span>Your membership is temporarily inactive.</span>
+        </li>
+        <li>
+          <span class="susp-step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M6.3 6.3l11.4 11.4"/></svg></span>
+          <span>You cannot make contributions or participate in payouts while suspended.</span>
+        </li>
+        <li>
+          <span class="susp-step-icon susp-step-icon-green"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.2 2.8 7.5 7 9.500 4.2-2 7-5.3 7-9.500V6l-7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <span>Your previous contribution and transaction records remain safe and unchanged.</span>
+        </li>
+        <li>
+          <span class="susp-step-icon susp-step-icon-green"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg></span>
+          <span>Contact the chairman for clarification or assistance.</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ============ WHY WAS I SUSPENDED ============ -->
+    <section class="susp-help">
+      <h2>
+        <svg class="susp-title-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>
+        Want to know why your membership was suspended?
+      </h2>
+      <p>Please contact your Chama chairman  to understand the reason for this suspension and get clarification on the next steps. They will be able to explain the decision and guide you on how to resolve the issue.</p>
+      <a href="tel:<%= chama.chairman.phonenumber %>" class="susp-btn susp-btn-green">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+        Contact Chairman
+      </a>
+    </section>
+
+    <!-- ============ ACTION BUTTONS ============ -->
+    <div class="susp-actions">
+      <a href="tel:<%= chama.chairman.phonenumber %>" class="susp-btn susp-btn-green">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-6.5 7-6.5s7 2.6 7 6.5"/></svg>
+        Contact Chairman
+      </a>
+      <a href="/dashboard" class="susp-btn susp-btn-outline">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>
+        Back to My Chamas
+      </a>
+    </div>
+
+  </main>
+
+  <!-- ============ FOOTER NOTE ============ -->
+  <footer class="susp-footer">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+    <span>CHAMA-YETU &bull;2026</span>
+  </footer>
+
+</body>
+</html>

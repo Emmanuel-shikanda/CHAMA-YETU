@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHAMA-YETU | Join Request Declined</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/joinDeclined.css">
+</head><body>
+<%
+  /* Sample data. Pass chamaName and declineReason from your route to replace these. */
+  const name = (typeof chamaName !== 'undefined') ? chamaName : 'Jikaze Self Help Group';
+  const reason = (typeof declineReason !== 'undefined') ? declineReason : 'Maximum group capacity reached for the current cycle.';
+%>
+<div class="jd-page">
+
+  <!-- TOP BAR -->
+  <header class="jd-nav">
+    <a href="/" class="jd-brand">CHAMA-YETU</a>
+    <div class="jd-nav-r">
+      
+      <a href="/dashboard" class="jd-home">Back</a>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <main class="jd-main">
+    <section class="jd-card" id="jd-card">
+
+      <span class="jd-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg>
+      </span>
+      <span class="jd-pill jd-pill-sm">Request Declined</span>
+
+      <h1>Your Join Request Was Declined</h1>
+      <p class="jd-lead">Unfortunately, the chairman has declined your request to join <b><%= chama.chamaName %></b> at this time.</p>
+
+      
+
+      <div class="jd-actions">
+        <a href="/dashboard" class="jd-btn jd-btn-solid">Back </a>
+        <a href="/dashboard" class="jd-btn jd-btn-outline" id="try-code-btn">Try Another Invite Code</a>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+ 
+
+  <!-- ======================================================
+       TRY ANOTHER INVITE CODE (CSS-only popup, opens with :target)
+       The form action is a placeholder: point it at your own route.
+       ====================================================== -->
+  <div class="jd-modal" id="invite-code" role="dialog" aria-modal="true" aria-labelledby="jd-modal-t">
+    <a href="#jd-card" class="jd-modal-bg" aria-label="Close"></a>
+    <div class="jd-dialog">
+      <a href="#jd-card" class="jd-x" aria-label="Close">&times;</a>
+      <span class="jd-key">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></svg>
+      </span>
+   
+    
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
