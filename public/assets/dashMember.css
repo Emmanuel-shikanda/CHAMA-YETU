@@ -17,9 +17,9 @@ html:has(.member-dashboard) body{ background:#ffffff; }
   --md-tint:#f1faf4;        /* pale green card background */
   --md-tint-line:#c9e6d4;   /* green card border */
   --md-panel:#ffffff;        /* small panels inside green cards */
-  --md-card-shadow:0 1px 3px rgba(21,128,61,.08), 0 6px 16px rgba(21,128,61,.08);
+  --md-card-shadow:0 1px 3px rgba(32, 203, 95, 0.08), 0 6px 16px rgba(21,128,61,.08);
   --md-green:#16a34a;        /* bright green: main brand green */
-  --md-forest:#14532d;       /* deep green: primary button */
+  --md-forest:#26ba61;       /* deep green: primary button */
   --md-emerald:#0d9f6e;      /* teal-leaning green: withdraw button */
   font-family:"Plus Jakarta Sans","Poppins","Segoe UI",Arial,sans-serif;
   display:flex; flex-direction:column; gap:16px;

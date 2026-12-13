@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHAMA-YETU | Notifications</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+ <link rel="stylesheet" href="/assets/manager.css">
+<link rel="stylesheet" href="/assets/dashside.css">
+<link rel="stylesheet" href="/assets/notificationsMember.css">
+<link rel="stylesheet" href="/assets/logout-modal.css">
+<link rel="stylesheet" href="/css/message-handler.css">
+</head><body>
+<%
+  /* Sample data. Pass `notifications` from your route to replace it.
+     type: announcement | contribution | payout | system | dispute (dispute shows under System)
+     unread: true / false
+     Members only receive notifications, so there is no send form and no delete button. */
+  const list = (typeof notifications !== 'undefined') ? notifications : [
+    { type:'announcement', title:'Chama Announcement',     text:'Our next meeting is scheduled for Saturday, 13th December 2025 at 4:00 PM.', time:'2 hours ago', unread:true },
+    { type:'contribution', title:'Contribution Reminder',  text:'Kindly make your contribution of KES 1,000 before Friday this week.',        time:'4 hours ago', unread:true },
+    { type:'payout',       title:'Payout Update',          text:'The current round is complete. Next payout is on 20th December 2025.',       time:'1 day ago',   unread:false },
+    { type:'system',       title:'System Notification',    text:'Your chama details have been successfully updated.',                         time:'2 days ago',  unread:false },
+    { type:'dispute',      title:'Dispute Alert',          text:'A member has reported a late contribution. Please review the details.',      time:'3 days ago',  unread:false }
+  ];
+  const successFlag = (typeof success !== 'undefined' && success) ? success : '';
+  const errorFlag   = (typeof error   !== 'undefined' && error)   ? error   : '';
+%>
+<div class="app">
+
+<%- include('partials/dashSide') %>
+
+ <div class="main">
+    <%- include('partials/global-message') %>
+
+  <%- include('partials/navbar') %>
+
+  <!-- MAIN CONTENT: NOTIFICATIONS (member: receive only) -->
+  <main class="notifications-page">
+
+   <div class="nt-head">
+    <svg class="nt-head-ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>
+    <div>
+     <h1>Notifications</h1>
+    </div>
+   </div>
+
+   <!-- Filter radios (CSS-only tabs, no JavaScript). They must stay directly before .nt-bar and .nt-list -->
+   <input type="radio" name="nt-tab" id="nt-all" checked>
+   <input type="radio" name="nt-tab" id="nt-announcement">
+   <input type="radio" name="nt-tab" id="nt-contribution">
+   <input type="radio" name="nt-tab" id="nt-payout">
+   <input type="radio" name="nt-tab" id="nt-system">
+
+   <div class="nt-bar">
+    <div class="nt-tabs">
+     <label for="nt-all">All (<%= list.length %>)</label>
+     <label for="nt-announcement">Announcements</label>
+     <label for="nt-contribution">Contributions</label>
+     <label for="nt-payout">Payouts</label>
+     <label for="nt-system">System</label>
+    </div>
+    <form action="/manager/<%=chama._id%>/member-notifications/read/all-read" method="POST">
+     <button type="submit" class="nt-markall">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>
+      Mark All as Read
+     </button>
+    </form>
+   </div>
+
+   <div class="nt-list">
+
+ <% if (list.length === 0) { %>
+
+        <div class="nt-empty">
+            <div class="nt-empty-icon">
+                <img src="/assets/images/icons8-empty-100.png" alt="No notifications">
+            </div>
+
+            <h2>No notifications yet</h2>
+
+            <p>
+               You have no notifications right now. Announcements and updates from your chama will appear here.
+            </p>
+        </div>
+
+<% } else { %>
+
+    <% list.forEach(function(n){
+         const group = (n.type === 'dispute') ? 'system' : n.type; %>
+     <article class="nt-item <%= n.unread ? 'nt-unread' : '' %>" data-type="<%= group %>">
+      <span class="nt-ic nt-ic-<%= n.type %>">
+       <% if (n.type === 'announcement') { %>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3 10v4a1 1 0 001 1h2l4 4h2v-5l8 3V5l-8 3H4a1 1 0 00-1 1z"/></svg>
+       <% } else if (n.type === 'contribution') { %>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.2a2.6 2 0 00-2.500-1.200c-1.400 0-2.500.7-2.500 1.700 0 2.400 5 1.100 5 3.600 0 1-1.100 1.700-2.500 1.700a2.700 2 0 01-2.700-1.300M12 6v2M12 16v2"/></svg>
+       <% } else if (n.type === 'payout') { %>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>
+       <% } else if (n.type === 'dispute') { %>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l10 18H2zm-1 7v5h2v-5zm0 7v2h2v-2z"/></svg>
+       <% } else { %>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm-1 5h2v2h-2zm0 4h2v6h-2z"/></svg>
+       <% } %>
+      </span>
+      <div class="nt-body">
+       <h2><%= n.title %></h2>
+       <p><%= n.text %></p>
+      </div>
+      <div class="nt-meta">
+       <time><%= n.time %></time>
+       <i class="nt-dot" title="<%= n.unread ? 'Unread' : 'Read' %>"></i>
+
+       <% if (n.unread) { %>
+       <form action="/manager/<%=chama._id%>/member-notifications/read/<%= n.notificationId %>" method="POST">
+        <button type="submit" class="nt-read-btn" title="Mark as read">
+         Mark as Read
+        </button>
+       </form>
+       <% } %>
+      </div>
+     </article>
+    <% }) %>
+
+    <% } %>
+   </div>
+
+  </main>
+ </div>
+</div>
+
+   <%- include('partials/logoout-modal') %>
+  <script src="/assets/logoutModal.js"></script>
+
+  <script src="/assets/notifications.js"></script>
+
+  <script src="/js/messgae-handler.js"></script>
+
+<script>
+    const successMessage = "<%= success %>";
+    const errorMessage = "<%= error %>";
+
+    if (successMessage === 'marked-read') {
+        showMessage('Notification marked as read successfully.', 'success');
+    }
+    if (successMessage === 'all-read') {
+        showMessage('All notifications marked as read.', 'success');
+    }
+    if (errorMessage === 'marking-failed') {
+        showMessage('Failed to mark notification as read.', 'error');
+    }
+    if (errorMessage === 'access-denied') {
+        showMessage('You are not authorized to perform this action.', 'error');
+    }
+</script>
+
+</body>
+</html>

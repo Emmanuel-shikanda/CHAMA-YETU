@@ -8,7 +8,10 @@ let contributionsController = require('../CHAMA-CONTROLLER/contributionsControll
 let {routerProtection,checkUser} = require('../middleware/routerprotection');
 
 
-contributions.get('/manager/:id/contributions',routerProtection,checkUser,contributionsController.contributions_get);
+let chairmanOnly = require('../middleware/chairmanOnly')
+
+
+contributions.get('/manager/:id/contributions',routerProtection,checkUser,chairmanOnly,contributionsController.contributions_get);
 
 
 

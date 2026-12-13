@@ -3,11 +3,13 @@ let User = require('../model/user');
 
 let jwt = require('jsonwebtoken');
 
-let notificationModel = require('../model/notificationsModule')
 
 
 
-function routerProtection(req,res,next){
+
+async function routerProtection(req,res,next){
+try{
+
 
 let token = req.cookies.jwt;
 
@@ -16,57 +18,64 @@ return res.redirect('/login')
 
 }
 
-jwt.verify(token,'my-chama-secret',function(err,decodeToken){
+let decodeToken = jwt.verify(token,'my-chama-secret');
 
-if(err){
-return res.redirect('login')
+let user = await User.findById(decodeToken.id);
+
+if(!user){
+    res.clearCookie('jwt');
+    return res.redirect('/login');
 }
 
-next();
-})
-
-
-
+res.locals.user = user;
+next()
 
 }
-
+catch(err){
+    res.clearCookie('jwt');
+    return res.redirect('/login')
+}
+}
 
 function checkUser(req,res,next){
 
 let token = req.cookies.jwt;
 
-if(token){
-
-jwt.verify(token,"my-chama-secret", async  function(err,decodeToken){
-
-    if(err){
-  
-    console.log(err.message)
-    res.locals.user = null;
-    next()
-
-    }
-else{
-
-    let user =await User.findById(decodeToken.id);
-
-    res.locals.unreadCount=await notificationModel.countDocuments({
-        recipient:user._id,
-        isRead:false,
-        $or:[
-          {chama:req.params.id},
-          {chama:{$exists:false}}
-
-        ]
-    })
-
-    res.locals.user = user;
-
-    next();
-
+if(!token){
+    res.locals.user=null;
+    return next();
 
 }
 
+jwt.verify(token,'my-chama-secret', async function(err,decodeToken){
+
+try{
+
+if(err){
+    res.clearCookie('jwt');
+    res.locals.user=null;
+    return next()
+}
+
+let user = await User.findById(decodeToken.id);
+
+if(!user){
+    res.clearCookie('jwt');
+    res.locals.user=null;
+    return next()
+}
+
+res.locals.user=user;
+next();
+
+
+}
+catch(err){
+console.log(err)
+
+return next(err)
+
+}
 
 
 
@@ -74,19 +83,12 @@ else{
 
 
 
-
-}
-else{
-
-res.locals.user=null;
-next()
-
 }
 
 
 
 
-}
+
 
 
 module.exports= {routerProtection,checkUser};

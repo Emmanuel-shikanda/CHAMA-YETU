@@ -8,7 +8,7 @@ let chairmancontroller = require('../CHAMA-CONTROLLER/chairmancontroller');
 let {routerProtection,checkUser} = require('../middleware/routerprotection');
 
 
-chairMan.get('/manager',routerProtection,chairmancontroller.chairman_get);
+chairMan.get('/manager',routerProtection,checkUser,chairmancontroller.chairman_get);
 
 
 

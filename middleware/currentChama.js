@@ -14,6 +14,11 @@ return next();
 
 let chama = await chamaModel.findById(chamaId);
 
+if(!chama){
+
+return res.status(400).send('chama not found')
+}
+
 res.locals.chama  = chama
 
 next()

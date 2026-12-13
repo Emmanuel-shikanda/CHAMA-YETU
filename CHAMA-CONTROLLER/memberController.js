@@ -31,9 +31,9 @@ if(selectedChama.chairman.toString() !== res.locals.user._id.toString()) {
             chama:chamaId
         }).populate('user');
 
-    
-
-
+    allMembers = allMembers.filter(function(member){
+        return member.user !== null;
+    })
 
 
         return res.status(200).render('members', {
@@ -43,11 +43,6 @@ if(selectedChama.chairman.toString() !== res.locals.user._id.toString()) {
             success:req.query.success,
             error:req.query.error
         });
-
-
-
-
-
 
 
 
@@ -80,7 +75,7 @@ if(!selectedChama){
 
 if(selectedChama.chairman.toString() !== res.locals.user._id.toString()){
 
-res.status(403).send('access-denied')
+return res.status(403).send('access-denied')
 
 }
 

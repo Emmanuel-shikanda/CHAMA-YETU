@@ -128,9 +128,13 @@
      <a href="/suspended/<%= chama._id %>/<%= chama.membershipId %>" class="dash-round-btn">↗</a>
 <% } else if (chama.membershipStatus === 'blocked') { %>
      <a href="/blocked/<%= chama._id %>/<%= chama.membershipId %>" class="dash-round-btn">↗</a>
-<% } else { %>
+     
+ <% } else if (chama.membershipRole === 'chairman') { %>
 
     <a href="/manager/<%= chama._id %>/portal" class="dash-round-btn">↗</a>
+<% } else { %>
+
+    <a href="/dashMember/<%= chama._id %>/memberPortal/<%= chama.membershipId %>" class="dash-round-btn">↗</a>
 
 <% } %>
           </div>

@@ -47,9 +47,6 @@ function getRelativeTime(date){
 
 
 
-
-
-
 module.exports.notifications_get=async function(req,res){
 
 try{
@@ -73,55 +70,11 @@ let totalmembers = await members.countDocuments({
 
 //storing-the-results
 
-let sentNotifications = await notificationModel.aggregate([
-{
-    $match:{
-        recipient:res.locals.user._id,
-        $or:[
-            {chama:selectedChama._id},
-            {chama:{$exists:false}}
-        ]
-    }
-},
-{
-$sort:{
-    createdAt:-1
-}
+let sentNotifications = await notificationModel.find({
+    chama:selectedChama._id,
+    recipient:res.locals.user._id
+}).sort({createdAt:-1})
 
-},
-
-{
-    $group:{
-        _id:'$_id',
-        title:{$first:'$title'},
-        message:{$first:'$message'},
-        category:{$first:'$category'},
-        createdAt:{$first:'$createdAt'},
-        isRead:{$first:'$isRead'},
-        recipientCount:{$sum:1},
-
-        readCount:{
-            $sum:{
-                $cond:[{$eq:['$isRead',true]},1,0]
-            }
-        },
-        unreadCount:{
-            $sum:{
-                $cond:[{$eq:['$isRead',false]},1,0]
-            }
-        }
-
-    }
-},
-{
-$sort:{
-    createdAt:-1
-}
-
-}
-
-
-])
 
 
 
@@ -146,6 +99,7 @@ unreadCount:n.unreadCount
 return res.status(200).render('notifications',{
      user:res.locals.user,
      chama:selectedChama,
+     portal:'chairman',
      totalmembers:totalmembers,
      notifications:formattedNotifications,
      unreadCount:formattedNotifications.filter(function(n){
@@ -242,6 +196,9 @@ let notifications = chamaMembers.map(function(member){
     batchId:batchId,
     chama:chamaId,
     recipient:member.user,
+    audience:member.user.toString()===selectedChama.chairman.toString()
+    ?'chairman'
+    :'member',
     title:title,
     message:message,
     category:category
@@ -293,16 +250,20 @@ if(selectedChama.chairman.toString() !== res.locals.user._id.toString()){
 return res.status(403).send('acces-denied');
 }
 
- await notificationModel.deleteMany({
+let selectedNotification = await notificationModel.findOne({
     _id:notificationId,
-    recipient:res.locals.user._id,
-    $or:[
-        {chama:chamaId},
-        {chama:{$exists:false}}
-    
-    ]
-});
+    chama:chamaId,
+    recipient:res.locals.user._id
+})
 
+if(!selectedNotification){
+    return res.status(404).send('notification-not-found')
+}
+
+await notificationModel.deleteMany({
+    batchId:selectedNotification.batchId,
+    chama:chamaId
+})
 
 
 return res.redirect('/manager/'+ chamaId +'/notification?success=deleted');
@@ -337,20 +298,23 @@ return res.status(404).send('chama-not-found');
 await notificationModel.findOneAndUpdate(
     {
         _id:notificationId,
-        recipient: res.locals.user._id,
-        $or:[
-            {chama:chamaId},
-           {chama:{$exists:false}}
-        ]
-        },
+        chama:chamaId,
+        recipient:res.locals.user._id
+    },
     {
-        $set: {
-            isRead: true
+        $set:{
+            isRead:true
         }
     }
 );
 
+if(selectedChama.chairman.toString()===res.locals.user._id.toString()){
+    return res.redirect('/manager/'+ chamaId +'/notification?success=marked-read');
+}
 
+if(req.path.includes('/member-notifications/')){
+    return res.redirect('/manager/'+ chamaId +'/member-notifications?success=marked-read')
+}
 
 
 return res.redirect('/manager/'+ chamaId +'/notification?success=marked-read');
@@ -387,27 +351,26 @@ return res.status(404).send('chama-not-found');
 
 await notificationModel.updateMany(
     {
-        recipient: res.locals.user._id,
-        isRead: false,
-        $or:[
-            {chama:chamaId},
-            {chama:{$exists:false}}
-
-        ]
+        chama:chamaId,
+        recipient:res.locals.user._id,
+        isRead:false
     },
     {
-        $set: {
-            isRead: true
+        $set:{
+            isRead:true
         }
     }
 );
 
-let savedNotifications = await notificationModel.find({
-    chama: chamaId
-}).select('recipient isRead title');
 
-console.log('Saved notifications:', savedNotifications);
+if(req.path.includes('/member-notifications/')){
+    return res.redirect('/manager/'+ chamaId +'/member-notifications?success=marked-all-read')
+}
 
+
+if(selectedChama.chairman.toString()===res.locals.user._id.toString()){
+    return res.redirect('/manager/'+ chamaId +'/notification?success=marked-all-read');
+}
 
 
 
@@ -422,11 +385,76 @@ console.log(err);
 return res.redirect('/manager/'+ chamaId +'/notification?error=marking-all-failed');
 
 
-
     }
 
 
 
+
+
+
+}
+
+module.exports.memberNotifictions_get = async function(req,res){
+
+try{
+
+let selectedChama = await chamaModel.findById(req.params.id);
+
+if(!selectedChama){
+    return res.status(404).send('chama-not-found')
+}
+
+let membership = await members.findOne({
+    chama:selectedChama._id,
+    user:res.locals.user._id,
+    status:'active'
+})
+
+if(!membership){
+    return res.status(404).send('chama-not-found')
+}
+
+let sentNotifications = await notificationModel.find({
+    chama:selectedChama._id,
+    recipient:res.locals.user._id,
+}).sort({createdAt:-1})
+
+let formattedNotifications = sentNotifications.map(function(n){
+
+    return{
+notificationId:n._id,
+type:n.category,
+title:n.title,
+text:n.message,
+time:getRelativeTime(n.createdAt),
+unread:!n.isRead,
+}
+
+})
+
+return res.render('notificationMember',{
+    user:res.locals.user,
+    chama:selectedChama,
+    notifications:formattedNotifications,
+    unreadCount:formattedNotifications.filter(function(n){
+        return n.unread;
+    }).length,
+    portal:'member',
+    success:req.query.success,
+     error:req.query.error
+
+
+})
+
+
+
+
+
+}
+catch(err){
+console.log(err);
+return res.status(500).send('unable to load notifications');
+}
 
 
 

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>CHAMA-YETU | Dispute Management</title>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="/assets/manager.css">
+    <link rel="stylesheet" href="/assets/sidebar.css">
+    <link rel="stylesheet" href="/assets/disputesPage.css">
+    <link rel="stylesheet" href="/assets/logout-modal.css">
+    <link rel="stylesheet" href="/css/message-handler.css">
+</head>
+
+<body>
+<%
+    /* Sample data so the page shows something before it is connected.
+       Pass chama, disputes (array) and query (the current filters) from your route to replace it.
+       status values: open | investigating | response | review | resolved
+       category values: member | financial | system */
+const chamaName = (typeof chama !== 'undefined' && chama) ? chama.chamaName : 'Chama';
+    const q = (typeof query !== 'undefined' && query) ? query : {};
+
+    const list = (typeof disputes !== 'undefined' && disputes) ? disputes : [
+        { id: 'DSP-2024-001', member: 'Grace Achieng (HW-001)',  title: 'Payment Not Reflected',          category: 'financial', source: 'Member Report',   date: '18 Dec 2024', status: 'open' },
+        { id: 'DSP-2024-002', member: 'Brian Mwangi (HW-002)',   title: 'Incorrect Contribution Amount',  category: 'financial', source: 'Member Report',   date: '17 Dec 2024', status: 'investigating' },
+        { id: 'DSP-2024-003', member: 'Halima Omar (HW-003)',    title: 'Payout Not Received',            category: 'member',    source: 'Member Report',   date: '15 Dec 2024', status: 'response' },
+        { id: 'DSP-2024-004', member: 'System Generated',        title: 'Payment Verification Failed',    category: 'system',    source: 'System Detected', date: '14 Dec 2024', status: 'review' },
+        { id: 'DSP-2024-005', member: 'Faith Wanjiru (HW-005)',  title: 'Disputed Late Meeting Fine',     category: 'member',    source: 'Member Report',   date: '10 Dec 2024', status: 'resolved' }
+    ];
+
+    const categoryLabel = { member: 'Member Disputes', financial: 'Financial Discrepancy', system: 'System Issues' };
+    const statusLabel   = { open: 'Open', investigating: 'Under Investigation', response: 'Awaiting Response', review: 'Awaiting Review', resolved: 'Resolved' };
+
+    const count = function(s) { return list.filter(function(d) { return d.status === s; }).length; };
+    const newCount = count('open') + count('review');
+    const systemCount = list.filter(function(d) { return d.category === 'system' && d.status !== 'resolved'; }).length;
+%>
+
+<div class="app">
+
+    <%- include('partials/global-message') %>
+
+    <%- include('partials/side-bar') %>
+
+    <div class="main">
+
+        <%- include('partials/navbar') %>
+
+        <main class="disputes-page">
+
+            <!-- CSS-only category filter. Keep these radios directly before .dp-filters and .dp-card -->
+            <input type="radio" name="dp-cat" id="dc-all" checked>
+            <input type="radio" name="dp-cat" id="dc-member">
+            <input type="radio" name="dp-cat" id="dc-financial">
+            <input type="radio" name="dp-cat" id="dc-system">
+
+            <!-- Heading -->
+            <div class="dp-head">
+
+                <div class="dp-head-l">
+                    <div class="dp-title-row">
+                        <h1>Dispute Management</h1>
+                        <span class="dp-chama">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.5 2.5 4.5-5"/></svg>
+                            <%= chamaName %>
+                        </span>
+                    </div>
+                    <p>Review, investigate and resolve issues within your chama.</p>
+                </div>
+
+                <div class="dp-head-r">
+                    <span class="dp-alert dp-alert-new"><i></i><%= newCount %> New Disputes</span>
+                    <span class="dp-alert dp-alert-sys">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>
+                        <%= systemCount %> System Issue
+                    </span>
+                </div>
+
+            </div>
+
+            <!-- Summary cards -->
+            <div class="dp-stats">
+
+                <div class="dp-stat" style="--i:0">
+                    <div>
+                        <small>Total Disputes</small>
+                        <b class="dp-v-navy"><%= list.length %></b>
+                        <em>Logged in <%= chamaName %></em>
+                    </div>
+                    <span class="dp-tile dp-tile-blue">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+                    </span>
+                </div>
+
+                <div class="dp-stat" style="--i:1">
+                    <div>
+                        <small>Awaiting Review</small>
+                        <b class="dp-v-green"><%= count('review') %></b>
+                        <em>Newly reported issues</em>
+                    </div>
+                    <span class="dp-tile dp-tile-green">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/><circle cx="19" cy="5" r="2.5" fill="currentColor" stroke="none"/></svg>
+                    </span>
+                </div>
+
+                <div class="dp-stat" style="--i:2">
+                    <div>
+                        <small>Under Investigation</small>
+                        <b class="dp-v-brown"><%= count('investigating') + count('response') %></b>
+                        <em>Active chairman or support review</em>
+                    </div>
+                    <span class="dp-tile dp-tile-orange">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="M20 20l-5.5-5.5M8 9h4M8 12h2"/></svg>
+                    </span>
+                </div>
+
+                <div class="dp-stat" style="--i:3">
+                    <div>
+                        <small>Resolved</small>
+                        <b class="dp-v-green"><%= count('resolved') %></b>
+                        <em>Successfully addressed</em>
+                    </div>
+                    <span class="dp-tile dp-tile-green">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.5 2.5 4.5-5"/></svg>
+                    </span>
+                </div>
+
+            </div>
+
+            <!-- Filters -->
+            <section class="dp-filters">
+
+                <div class="dp-chips">
+                    <label for="dc-all">All</label>
+                    <label for="dc-member">Member Disputes</label>
+                    <label for="dc-financial">Financial Discrepancies</label>
+                    <label for="dc-system">System Issues</label>
+                </div>
+
+                <form class="dp-form" action="/disputes" method="GET" role="search">
+
+                    <label class="dp-search">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                        <input type="search" name="q" value="<%= q.q || '' %>" placeholder="Search by member name or dispute ID..." aria-label="Search disputes">
+                    </label>
+
+                    <label class="dp-select">
+                        <select name="status" aria-label="Filter by status">
+                            <option value="">All Statuses</option>
+                            <% Object.keys(statusLabel).forEach(function(k) { %>
+                                <option value="<%= k %>" <%= q.status === k ? 'selected' : '' %>><%= statusLabel[k] %></option>
+                            <% }) %>
+                        </select>
+                    </label>
+
+                    <label class="dp-select">
+                        <select name="source" aria-label="Filter by source">
+                            <option value="">All Sources</option>
+                            <option value="member" <%= q.source === 'member' ? 'selected' : '' %>>Member Report</option>
+                            <option value="system" <%= q.source === 'system' ? 'selected' : '' %>>System Detected</option>
+                        </select>
+                    </label>
+
+                    <label class="dp-select">
+                        <select name="sort" aria-label="Sort disputes">
+                            <option value="newest" <%= q.sort !== 'oldest' ? 'selected' : '' %>>Newest First</option>
+                            <option value="oldest" <%= q.sort === 'oldest' ? 'selected' : '' %>>Oldest First</option>
+                        </select>
+                    </label>
+
+                    <button type="submit" class="dp-apply">Apply</button>
+
+                </form>
+
+            </section>
+
+            <!-- Table -->
+            <section class="dp-card">
+
+                <div class="dp-table-wrap">
+                    <table class="dp-table">
+
+                        <thead>
+                            <tr>
+                                <th>Dispute ID</th>
+                                <th>Member</th>
+                                <th>Issue Title</th>
+                                <th>Category</th>
+                                <th>Source</th>
+                                <th>Date Reported</th>
+                                <th>Status</th>
+                                <th class="r">Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <% if (list.length === 0) { %>
+                                <tr class="dp-empty"><td colspan="8">No disputes found. Try changing your search or filters.</td></tr>
+                            <% } %>
+
+                            <% list.forEach(function(d, index) { %>
+
+                                <tr data-cat="<%= d.category %>" style="--i:<%= index %>">
+
+                                    <td class="d-id"    data-label="Dispute ID"><a href="/disputes/<%= d.id %>">#<%= d.id %></a></td>
+                                    <td class="d-member" data-label="Member"><%= d.member %></td>
+                                    <td class="d-title"  data-label="Issue"><%= d.title %></td>
+                                    <td class="d-cat"    data-label="Category"><%= categoryLabel[d.category] || d.category %></td>
+                                    <td class="d-src"    data-label="Source"><%= d.source %></td>
+                                    <td class="d-date"   data-label="Reported"><%= d.date %></td>
+                                    <td class="d-status"><span class="dp-pill dp-pill-<%= d.status %>"><%= statusLabel[d.status] || d.status %></span></td>
+                                    <td class="d-act r">
+                                        <a href="/disputes/<%= d.id %>" class="dp-view">View Details
+                                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                                        </a>
+                                    </td>
+
+                                </tr>
+
+                            <% }) %>
+
+                            <tr class="dp-empty dp-empty-filter"><td colspan="8">No disputes in this category yet.</td></tr>
+
+                        </tbody>
+
+                    </table>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</div>
+
+<%- include('partials/logoout-modal') %>
+
+<script src="/assets/logoutModal.js"></script>
+<script src="/js/messgae-handler.js"></script>
+
+</body>
+</html>

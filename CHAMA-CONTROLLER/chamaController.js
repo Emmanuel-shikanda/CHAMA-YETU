@@ -126,19 +126,21 @@ return res.status(404).send('chama not found')
 
    let isChairman = String(selectedChama.chairman)===String(userId);
 
-   if(isChairman){
-return res.render('portalSwitcher',{
- user:res.locals.user,
- chama:selectedChama,
- totalMembers:totalMembers
-})
+ let memberDashboardUrl = '/dashMember/' + chamaId + '/memberPortal/' + ismember._id;
 
+if(isChairman){
+    return res.render('portalSwitcher',{
+        user:res.locals.user,
+        chama:selectedChama,
+        totalMembers:totalMembers,
+        memberDashboardUrl:memberDashboardUrl,
+        portal:'chairman'
+    });
+}
 
-   }
+// Ordinary member goes directly to Member Dashboard
 
-   //ordinary-memebr-no-portal-switcher
-
-return res.send('memeber portal is coming');
+return res.redirect(memberDashboardUrl);
 
   }
 catch(err){

@@ -34,7 +34,7 @@
 
  <div class="main">
 
-  <%-('partials/navbar')%>
+  <%- include('partials/navbar')%>
 
   <!-- MAIN CONTENT: MEMBER DASHBOARD -->
   <main class="member-dashboard">
@@ -82,7 +82,7 @@
     </div>
     <div class="md-stat">
      <div class="md-stat-top"><small>Total Members</small><span class="md-stat-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="3.5"/><circle cx="4.5" cy="10" r="2.5"/><circle cx="19.5" cy="10" r="2.5"/><path d="M12 13c-3.5 0-6 2-6 4.5V19h12v-1.5c0-2.5-2.5-4.5-6-4.5z"/></svg></span></div>
-     <b>12</b><em class="md-good">100% Active</em>
+     <b><%=totalMembers%></b><em class="md-good">100% Active</em>
     </div>
     <div class="md-stat">
      <div class="md-stat-top"><small>Total Collected</small><span class="md-stat-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h4a1.5 1.5 0 010 3h-3a1.5 1.5 0 000 3h4"/></svg></span></div>

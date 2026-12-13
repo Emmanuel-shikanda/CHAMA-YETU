@@ -21,6 +21,13 @@ required:true
 
 },
 
+audience:{
+    type:String,
+    enum:['member','chairman','both'],
+    default:'member',
+    required:true
+},
+
 title:{
 type:String,
 required:true,
