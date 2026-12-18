@@ -5,7 +5,7 @@ module.exports = async function (req,res,next){
 try{
 
     let chama = res.locals.chama;
-    let user = res.params.user;
+    let user = res.locals.user;
 
     if(!chama || !user){
         return res.status(403).send('Access denied')

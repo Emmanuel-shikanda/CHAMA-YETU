@@ -7,7 +7,9 @@ let {routerProtection,checkUser} = require('../middleware/routerprotection');
 
 let notificationController = require('../CHAMA-CONTROLLER/notificationController');
 
-let chamaModel = require('../model/chamaModel')
+let chamaModel = require('../model/chamaModel');
+
+let actiiveMemberOnly = require('../middleware/activeMember');
 
 async function chairmanOnly(req,res,next){
 try{
@@ -39,9 +41,12 @@ return res.status(500).send('unable to verify')
 }
 
 
+
 notifications.get('/manager/:id/notification',checkUser,routerProtection,chairmanOnly,notificationController.notifications_get);
 
 notifications.get('/manager/:id/member-notifications',checkUser,routerProtection,notificationController.memberNotifictions_get);
+
+notifications.get('/dashMember/:id/memberPortal/:membershipId/notifications',checkUser,routerProtection,actiiveMemberOnly,notificationController.memberNotifictions_get);
 
 notifications.post('/manager/:id/notification',checkUser,routerProtection,checkUser,notificationController.notifications_post);
 

@@ -36,20 +36,41 @@ return res.status(403).send('Access denied');
 
 let rulesData = await chamaRulesModel.findOne({
 chama:selectedChama._id
-
 })
 
+let transferMembers = await members.find({
+    chama:selectedChama._id,
+    status:'active',
+    user:{$ne:selectedChama.chairman._id}
+}).populate('user');
 
-return res.status(200).render('rules',{
-     user:res.locals.user,
-     chama:selectedChama,
-     totalmembers:totalmembers,
-     rulesData:rulesData,
-     success:req.query.success,
-     error:req.query.error
-     
-    })
+ transferMembers = transferMembers.filter(function(member){
+    return member.user !== null
+ })
 
+res.render('rules',{
+totalmembers:totalmembers,
+rulesData:rulesData,
+chama:selectedChama,
+success:req.query.success || null,
+error:req.query.error || null,
+
+transferCandidates:transferMembers.map(function(member){
+return{
+id:member._id.toString(),
+name:member.user.fullname,
+no:member.memberNumber,
+since:new Date(member.joinedAt).toLocaleDateString('en-GB',{
+    month:'short',
+    year:'numeric'
+}),
+role:'member',
+status:'Active',
+photo:member.user.profilePicture || ''
+
+}
+})
+})
 
 }
 catch(err){
@@ -59,11 +80,6 @@ console.log(err)
 return res.redirect('/manager/'+ req.params.id)
 
 }
-
-
-
-
-
 
 
 }
@@ -133,9 +149,12 @@ let batchId = new mongoose.Types.ObjectId();
 
 for(let member of activeMembers){
 
+let isChairman = member.user.toString() === selectedChama.chairman.toString();
+
 await notificationModel.create({
 chama:chamaId,
 recipient:member.user,
+audience:isChairman ? 'chairman' : 'member',
 title:'chama rules updated',
 message:'The chairman has updated the chama rules. please review the latest rules.',
 category:'rules',
@@ -286,9 +305,12 @@ let batchId = new mongoose.Types.ObjectId();
 
 for(let member of activeMembers){
 
+let isChairman = member.user.toString() === selectedChama.chairman.toString();
+
 await notificationModel.create({
 chama:chamaId,
 recipient:member.user,
+audience:isChairman ? 'chairman' : 'member',
 title:'chama rules updated',
 message:'The chairman has updated the chama rules. please review the updated rules.',
 category:'rules',
@@ -363,9 +385,13 @@ let batchId = new mongoose.Types.ObjectId();
 
 for(let member of activeMembers){
 
+
+let isChairman = member.user.toString() === selectedChama.chairman.toString();
+
 await notificationModel.create({
 chama:chamaId,
 recipient:member.user,
+audience:isChairman ? 'chairman':'member',
 title:'chama rules updated',
 message:'The chairman has updated the chama rules. please review the deleted rules.',
 category:'rules',
@@ -391,8 +417,174 @@ return res.redirect('/manager/'+ chamaId + '/rules?error=delete-failed');
 
 }
 
+module.exports.memberRules_get = async function(req,res){
+  let chamaId = req.params.id;
+  let membershipId = req.params.membershipId
+
+try{
+
+    let selectedChama = await chamaModel.findById(chamaId).populate('chairman');
+
+    if(!selectedChama){
+        return res.status(404).send('chama not found')
+    }
+
+let membership = await members.findOne({
+_id:membershipId,
+chama:chamaId,
+user:res.locals.user._id,
+status:'active'
+})
 
 
+
+if(!membership){
+        return res.status(404).send('user not found')
+}
+
+let rulesData = await  chamaRulesModel.findOne({
+    chama:selectedChama._id
+})
+
+
+let totalMembers = await members.countDocuments({
+chama:selectedChama._id,
+status:'active'
+})
+
+return res.status(200).render('membersRulesPage',{
+user:res.locals.user,
+chama:selectedChama,
+membership:membership,
+rulesData:rulesData,
+totalmembers:totalMembers,
+portal:'member'
+
+});
+
+
+
+}
+    catch(err){
+console.log(err);
+return res.redirect('/dashMember/'+ chamaId + '/memberPortal/' + membershipId);
+
+
+
+
+
+    }
+
+}
+
+module.exports.changeChairman_post = async function(req,res){
+
+let chamaId = req.params.id;
+let  reason = req.body.reason ? req.body.reason.trim() : '';
+if(reason.length > 300){
+    return res.redirect('/manager/' + chamaId + 'rules?error=reason-too-long');
+}
+
+
+
+try{
+let selectedChama = await chamaModel.findById(chamaId);
+
+if(!selectedChama){
+    return res.redirect('/manager/'+ chamaId + '/rules?error=chama-not-found');
+}
+
+let newMembership = await members.findOne({
+_id:req.body.newChairman,
+chama:chamaId,
+status:'active'
+}).populate('user');
+
+if(!newMembership || !newMembership.user){
+    return res.redirect('/manager/'+ chamaId + '/rules?error=invalid-member');
+}
+
+if(newMembership.user._id.toString() === selectedChama.chairman.toString()){
+    return res.redirect('/manager/'+ chamaId + '/rules?error=same-chairman');
+}
+
+selectedChama.chairman = newMembership.user._id;
+
+await selectedChama.save();
+
+let activeMembers = await members.find({
+    chama:chamaId,
+    status:'active'
+})
+
+let batchId = new mongoose.Types.ObjectId();
+
+for(let member of activeMembers){
+
+let isNewChairman = member.user.toString() === newMembership.user._id.toString();
+
+let isOldChairman = member.user.toString()=== res.locals.user._id.toString();
+
+let message;
+
+if(isNewChairman){
+    message = 'You have been appointed as the new chairman of this chama.';
+}else if (isOldChairman){
+    message = 'The chairman position has been transferred. You are now an ordinary member.';
+}
+else{
+    message='The chama chairman position has been transferred to' + newMembership.user.fullname + '.';
+}
+
+if(reason){
+    message += 'reason:' + reason;
+}
+
+await notificationModel.create({
+    chama:chamaId,
+    batchId:batchId,
+    recipient:member.user,
+    audience:isNewChairman ? 'both' : 'member',
+    title:'chairman position transferred',
+    message:message,
+    category:'membership'
+})
+
+
+
+
+}
+
+
+
+
+ return res.redirect('/dashboard?success=chairman-transferred');
+
+
+}
+catch(err){
+
+console.log(err)
+return res.redirect('/manager/'+chamaId+'/rules');
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 
 

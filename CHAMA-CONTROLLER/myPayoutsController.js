@@ -22,8 +22,14 @@ return res.status(404).send('chama-not-found')
 
 let memeberShip = await chamaMemberModel.findOne({
 user:res.locals.user._id,
-chama:req.params.id
+chama:req.params.id,
+status:'active'
 })
+
+if(!memeberShip){
+    return res.status(403).send('you are not an active member of this chama')
+}
+
 
 
 return res.status(200).render('payouts',{

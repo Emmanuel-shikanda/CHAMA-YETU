@@ -2,24 +2,23 @@ let Route = require('express');
 
 let joincode = Route();
 
-let upload = require('../middleware/profileUpload');
 
 
-let {routerProtection,checkUser} = require('../middleware/routerprotection');
+let {routerProtection} = require('../middleware/routerprotection');
 
 let dashboardController = require('../CHAMA-CONTROLLER/dashboardcontroller');
 
 
-joincode.get('/joincodePending/:membershipId',routerProtection,checkUser,dashboardController.joincodePending_get);
+joincode.get('/joincodePending/:membershipId',routerProtection,dashboardController.joincodePending_get);
 
 
 
-joincode.post('/join-chama',routerProtection,checkUser,dashboardController.joincodePending_Post);
+joincode.post('/join-chama',routerProtection,dashboardController.joincodePending_Post);
 
 
 
 
-joincode.post('/join/cancel/:membershipId',routerProtection,checkUser,dashboardController.joinpending_cancel);
+joincode.post('/join/cancel/:membershipId',routerProtection,dashboardController.joinpending_cancel);
 
 
 

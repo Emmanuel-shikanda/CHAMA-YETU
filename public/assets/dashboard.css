@@ -9,6 +9,24 @@
 
 /* ---------- 1. PAGE ---------- */
 /* Thin purple border around the whole page, light lavender background */
+.dash-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.dash-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+}
 .pending-status {
     background: #fff0d6;
     color: #b76e00;

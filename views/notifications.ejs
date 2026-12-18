@@ -162,11 +162,13 @@
        <time><%= n.time %></time>
        <i class="nt-dot" title="<%= n.unread ? 'Unread' : 'Read' %>"></i>
 
-       <form action="/manager/<%= chama._id %>/notification/read/<%= n.notificationId %>" method="POST" >
+     <% if (n.unread) { %>
+    <form action="/manager/<%= chama._id %>/notification/read/<%= n.notificationId %>" method="POST">
         <button type="submit" class="nt-read-btn" title="Mark as read">
-         Mark as Read
+            Mark as Read
         </button>
-         </form>
+    </form>
+<% } %>
 
        <% if (canSend) { %>
        <form action="/manager/<%= chama._id %>/notification/delete/<%= n.notificationId%>" method="POST"

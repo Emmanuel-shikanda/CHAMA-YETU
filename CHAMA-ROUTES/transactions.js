@@ -2,20 +2,18 @@ let Route = require('express');
 
 let transactions = Route();
 
-let upload = require('../middleware/profileUpload');
-
 let {routerProtection,checkUser} = require('../middleware/routerprotection');
 
 let transactionsController = require('../CHAMA-CONTROLLER/transactionsController');
 
+let chairmanOnly = require('../middleware/chairmanOnly');
 
 
 
 
 
 
-
-transactions.get('/manager/:id/transactions',checkUser,routerProtection,transactionsController.transactions_get);
+transactions.get('/manager/:id/transactions',checkUser,routerProtection,chairmanOnly,transactionsController.transactions_get);
 
 
 

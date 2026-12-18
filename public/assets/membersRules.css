@@ -1,0 +1,178 @@
+/* ==========================================================
+   CHAMA-YETU: MEMBER RULES PAGE  (assets/member-rules.css)
+   Load AFTER /assets/rules.css. It only adds the read-only
+   styles; every colour, card and heading comes from rules.css.
+   ========================================================== */
+
+/* the list of rules (text only, nothing to edit) */
+.rules-page .rl-ro-list{ display:flex; flex-direction:column; }
+.rules-page .rl-ro-list .rl-rule{ margin-bottom:0; padding:18px 0; border-bottom:1px solid #e1f1e7; }
+.rules-page .rl-ro-list .rl-rule:first-child{ padding-top:0; }
+.rules-page .rl-ro-list .rl-rule:last-child{ padding-bottom:0; border-bottom:0; }
+.rules-page .rl-ro-list .rl-line{ align-items:start; gap:10px; }
+.rules-page .rl-ro-list .rl-line label{ padding-top:1px; color:#6b7280; }
+
+.rules-page .rl-ro-val{ font-size:12.5px; line-height:1.6; color:#374151; overflow-wrap:anywhere; }
+.rules-page .rl-ro-title{ font-size:14px; font-weight:700; color:var(--text); }
+.rules-page .rl-ro-pun{ font-weight:600; color:var(--text); }
+
+/* chairman card has no button underneath, so no divider line */
+.rules-page .rl-role .rl-current-last{ border-bottom:0; padding-bottom:0; }
+
+@media (max-width:560px){
+  .rules-page .rl-ro-list .rl-line{ gap:2px; }
+}
+
+/* ==========================================================
+   LIGHT ANIMATIONS
+   Only "opacity" and "transform" are animated (the cheapest
+   properties for a browser), so it stays smooth on slow devices.
+   No blur, no big shadows animating, no looping animations.
+   ========================================================== */
+
+@keyframes mr-fade-down{ from{ opacity:0; transform:translateY(-8px); } to{ opacity:1; transform:none; } }
+@keyframes mr-fade-up  { from{ opacity:0; transform:translateY(12px); } to{ opacity:1; transform:none; } }
+@keyframes mr-pop      { from{ opacity:0; transform:scale(.9); }        to{ opacity:1; transform:none; } }
+
+/* banner, then the four cards, then the rules card, then the "made by" card */
+.rules-page .rl-banner{ animation:mr-fade-down .4s ease-out both; }
+
+.rules-page .rl-stat{ animation:mr-fade-up .45s ease-out both; transition:transform .2s ease; }
+.rules-page .rl-stat:nth-child(1){ animation-delay:.08s; }
+.rules-page .rl-stat:nth-child(2){ animation-delay:.14s; }
+.rules-page .rl-stat:nth-child(3){ animation-delay:.20s; }
+.rules-page .rl-stat:nth-child(4){ animation-delay:.26s; }
+
+.rules-page .rl-mid .rl-card{ animation:mr-fade-up .5s ease-out .32s both; }
+.rules-page > .rl-card{ animation:mr-fade-up .5s ease-out .5s both; }
+
+/* each rule slides in one after another (first 8 only, the rest appear normally) */
+.rules-page .rl-ro-list .rl-rule{ animation:mr-fade-up .4s ease-out both; }
+.rules-page .rl-ro-list .rl-rule:nth-child(1){ animation-delay:.42s; }
+.rules-page .rl-ro-list .rl-rule:nth-child(2){ animation-delay:.48s; }
+.rules-page .rl-ro-list .rl-rule:nth-child(3){ animation-delay:.54s; }
+.rules-page .rl-ro-list .rl-rule:nth-child(4){ animation-delay:.60s; }
+.rules-page .rl-ro-list .rl-rule:nth-child(5){ animation-delay:.66s; }
+.rules-page .rl-ro-list .rl-rule:nth-child(6){ animation-delay:.72s; }
+.rules-page .rl-ro-list .rl-rule:nth-child(7){ animation-delay:.78s; }
+.rules-page .rl-ro-list .rl-rule:nth-child(8){ animation-delay:.84s; }
+
+.rules-page .rl-empty-state{ animation:mr-pop .45s ease-out .4s both; }
+.rules-page .rl-role{ animation:mr-pop .45s ease-out .6s both; }
+
+/* small hover touches (transform only, so they stay cheap) */
+.rules-page .rl-stat:hover{ transform:translateY(-3px); }
+.rules-page .rl-stat-ic,
+.rules-page .rl-num,
+.rules-page .rl-crown{ transition:transform .2s ease; }
+.rules-page .rl-stat:hover .rl-stat-ic{ transform:scale(1.08); }
+.rules-page .rl-rule:hover .rl-num{ transform:scale(1.12); }
+.rules-page .rl-role:hover .rl-crown{ transform:scale(1.08) rotate(-4deg); }
+
+/* people who turn on "reduce motion" on their device get no animation at all */
+@media (prefers-reduced-motion:reduce){
+  .rules-page .rl-banner,
+  .rules-page .rl-stat,
+  .rules-page .rl-mid .rl-card,
+  .rules-page > .rl-card,
+  .rules-page .rl-ro-list .rl-rule,
+  .rules-page .rl-empty-state,
+  .rules-page .rl-role{ animation:none; }
+  .rules-page .rl-stat,
+  .rules-page .rl-stat-ic,
+  .rules-page .rl-num,
+  .rules-page .rl-crown{ transition:none; }
+  .rules-page .rl-stat:hover,
+  .rules-page .rl-stat:hover .rl-stat-ic,
+  .rules-page .rl-rule:hover .rl-num,
+  .rules-page .rl-role:hover .rl-crown{ transform:none; }
+}
+
+.rl-chairman-photo {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+}
+
+
+
+/* ==========================================================
+   PHONE ONLY: swipeable statistics with dots
+   Paste at the bottom of membersRules.css
+   ========================================================== */
+.rules-page .rl-dots{ display:none; }
+
+/* ---------- phone: swipeable statistics ---------- */
+@media (max-width:600px){
+  .app .main:has(.rules-page),
+  .rules-page{ min-width:0; }
+
+  .rules-page .rl-stats{
+    display:flex;
+    flex-wrap:nowrap;
+    gap:12px;
+    min-width:0;
+    max-width:100%;
+    margin-bottom:0;
+    padding:4px 0 6px;
+    overflow-x:auto;
+    overflow-y:hidden;
+    scroll-snap-type:x mandatory;
+    overscroll-behavior-x:contain;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+  }
+  .rules-page .rl-stats::-webkit-scrollbar{ display:none; }
+
+  /* 85% width lets the next card peek in, so people know to swipe */
+  .rules-page .rl-stats .rl-stat{
+    flex:0 0 85%;
+    min-width:0;
+    box-sizing:border-box;
+    scroll-snap-align:center;
+    scroll-snap-stop:always;
+  }
+  .rules-page .rl-stat > div{ min-width:0; }
+  .rules-page .rl-stat b{ overflow-wrap:anywhere; }
+  .rules-page .rl-stat:hover{ transform:none; }
+
+  /* dots appear only where the browser can move them with CSS */
+  @supports (animation-timeline: --a) and (timeline-scope: --a){
+    .rules-page{ timeline-scope:--mr-stats; }
+    .rules-page .rl-stats{ scroll-timeline:--mr-stats inline; }
+    .rules-page .rl-dots{ display:flex; justify-content:center; align-items:center; gap:8px; margin:6px 0 18px; }
+    .rules-page .rl-dot{
+      width:8px; height:8px; border-radius:8px;
+      background:#c9eedb;
+      animation:linear both;
+      animation-timeline:--mr-stats;
+    }
+    .rules-page .rl-dot:nth-child(1){ animation-name:mr-dot1; }
+    .rules-page .rl-dot:nth-child(2){ animation-name:mr-dot2; }
+    .rules-page .rl-dot:nth-child(3){ animation-name:mr-dot3; }
+    .rules-page .rl-dot:nth-child(4){ animation-name:mr-dot4; }
+  }
+}
+
+/* each dot is active for its own part of the swipe (0% = first card, 100% = last) */
+@keyframes mr-dot1{ 0%,16%{ width:20px; background:#065b26; } 16.1%,100%{ width:8px; background:#c9eedb; } }
+@keyframes mr-dot2{ 0%,16%{ width:8px; background:#c9eedb; } 16.1%,50%{ width:20px; background:#065b26; } 50.1%,100%{ width:8px; background:#c9eedb; } }
+@keyframes mr-dot3{ 0%,50%{ width:8px; background:#c9eedb; } 50.1%,84%{ width:20px; background:#065b26; } 84.1%,100%{ width:8px; background:#c9eedb; } }
+@keyframes mr-dot4{ 0%,84%{ width:8px; background:#c9eedb; } 84.1%,100%{ width:20px; background:#065b26; } }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

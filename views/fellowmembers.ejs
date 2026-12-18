@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHAMA-YETU | Fellow Members</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/manager.css">
+<link rel="stylesheet" href="/assets/dashSide.css">
+<link rel="stylesheet" href="/assets/fellowmembers.css">
+<link rel="stylesheet" href="/assets/logout-modal.css">
+<link rel="stylesheet" href="/css/message-handler.css">
+<link rel="stylesheet" href="/assets/sidebar.css">
+</head><body>
+<%
+  /* The controller must send ONLY the active members of this member's chama */
+  const list = (typeof members !== 'undefined' && members) ? members : [];
+%>
+<div class="app">
+
+  <%- include('partials/dashSide', { activePage: 'members' }) %>
+
+ <div class="main">
+
+  <%- include('partials/navbar') %>
+  <%- include('partials/global-message') %>
+
+  <main class="fellow-page">
+
+   <header class="fm-head">
+    <div>
+     <h1>Fellow Members</h1>
+     <p>See the other people participating in your chama.</p>
+    </div>
+    <div class="fm-count"><b><%= list.length %></b> <span>Active <%= list.length === 1 ? 'member' : 'members' %></span></div>
+   </header>
+
+   <% if (list.length > 0) { %>
+
+    <!-- Search box: add your own JavaScript using #fm-search and data-search -->
+    <input type="search" id="fm-search" class="fm-search" placeholder="Search by name or phone number" aria-label="Search by name or phone number">
+
+    <ul class="fm-grid">
+     <% list.forEach(function(member) {
+       const chairmanId = chama.chairman && chama.chairman._id
+       ?chama.chairman._id
+       : chama.chairman;
+
+       const isChairman = String(chairmanId) === String(member.user._id);
+
+          const name = member.user.fullname || 'Member';
+          const phone = member.user.phonenumber || '';
+          const initials = name.trim().split(/\s+/).slice(0, 2).map(function(w){ return w.charAt(0); }).join('').toUpperCase();
+     %>
+      <li class="fm-card" data-search="<%= (name + ' ' + phone).toLowerCase() %>">
+       <span class="fm-avatar">
+        <% if (member.user && member.user.profilePicture) { %>
+         <img src="<%= member.user.profilePicture %>" alt="profilePicture">
+        <% } else { %>
+         <%= initials %>
+        <% } %>
+       </span>
+       <div class="fm-info">
+        <div class="fm-name-row">
+
+          <h2><%=name%></h2>
+
+         <%if(isChairman){%>
+          <span class="fm-role">Chairman</span>
+          <%}%>
+
+        </div>
+        <% if (phone) { %><p><%= phone %></p><% } %>
+       </div>
+      </li>
+     <% }) %>
+    </ul>
+
+    <!-- Remove "hidden" from your JavaScript when nothing matches -->
+    <p class="fm-empty" id="fm-no-results" hidden>No member matches your search.</p>
+
+   <% } else { %>
+
+    <p class="fm-empty">There are no active members to show yet.</p>
+
+   <% } %>
+
+  </main>
+ </div>
+</div>
+
+<%- include('partials/logoout-modal') %>
+<script src="/assets/logoutModal.js"></script>
+<script src="/js/messgae-handler.js"></script>
+<script src="/assets/fellowMembers.js"></script>
+</body>
+</html>

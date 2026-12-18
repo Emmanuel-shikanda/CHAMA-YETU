@@ -29,6 +29,8 @@ let joincode = require('./CHAMA-ROUTES/joincodeRoute');
 let disputes = require('./CHAMA-ROUTES/disputesRoutes');
 
 
+
+
 require('dns').setServers(['8.8.8.8', '8.8.4.4']);
 
 
@@ -98,13 +100,19 @@ app.use(express.json());
 app.use(cookieParser())
 
 app.use(checkUser);
-app.use(routerProtection);
 
 app.use('/manager/:id',currentChama);
 
+app.use('/dashMember/:id',currentChama);
+
+app.use('/dashMember/:id',unreadNotifications);
+
 app.use('/manager/:id',unreadNotifications);
 
+app.use(dashMember);
+
 app.use(auth);
+
 
 app.use(support);
 
@@ -130,7 +138,6 @@ app.use(notifications);
 
 app.use(transactions);
 
-app.use(dashMember);
 
 app.use(joincode);
 

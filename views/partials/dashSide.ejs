@@ -28,28 +28,44 @@
   <p class="ms-label">Menu</p>
 
   <nav class="ms-nav">
-    <a href="/dashboard" class="<%= cls('dashboard') %>">
+    <a href="/dashMember/<%=chama._id%>/memberPortal/<%= membership._id%>" class="<%= cls('dashboard') %>">
       <img class="ms-ic" src="/assets/images/icons8-overview-100.png" alt=""><span>Dashboard</span>
     </a>
     <a href="/contributions" class="<%= cls('contributions') %>">
       <img class="ms-ic" src="/assets/images/icons8-payment-100.png" alt=""><span>My Contributions</span>
     </a>
+    <a href="/dashMember/<%=chama._id%>/memberPortal/<%= membership._id%>/fellow-members" class="<%= cls('contributions') %>">
+      <img class="ms-ic" src="/assets/images/icons8-member-100 (1).png" alt=""><span>My fellow members</span>
+    </a>
     <a href="/payouts" class="<%= cls('payouts') %>">
       <img class="ms-ic" src="/assets/images/icons8-payout-100.png" alt=""><span>My Payouts</span>
     </a>
+  
     <a href="/savings" class="<%= cls('savings') %>">
-      <img class="ms-ic" src="/assets/icons/savings.svg" alt=""><span>My Savings</span>
+      <img class="ms-ic" src="/assets/images/icons8-transaction-100.png" alt=""><span>My transactions</span>
     </a>
     
-    <a href="/rules" class="<%= cls('rules') %>">
+    <a href="/dashMember/<%=chama.id%>/memberPortal/<%= membership._id%>/rules" class="<%= cls('Rules') %>">
       <img class="ms-ic" src="/assets/images/icons8-constitution-64.png" alt=""><span>Chama Rules</span>
     </a>
-    <a href="/manager/<%=chama.id%>/member-notifications" class="<%= cls('notifications') %>">
-      <img class="ms-ic" src="/assets/images/icons8-notification-100.png" alt=""><span>Notifications</span>
-    </a>
-    <a href="/settings" class="<%= cls('settings') %>">
+  <a href="/manager/<%=chama.id%>/member-notifications" class="<%= cls('notifications') %>">
+  <img class="ms-ic" src="/assets/images/icons8-notification-100.png" alt="">
+  <span>Notifications</span>
+
+  <% if (unreadCount > 0) { %>
+    <span class="ms-notification-count"><%= unreadCount %></span>
+  <% } %>
+</a>
+    <a href="/dashMember/<%=chama._id%>/memberPortal/<%= membership._id%>/profile" class="<%= cls('settings') %>">
       <img class="ms-ic" src="/assets/images/icons8-settings-100.png" alt=""><span>Settings</span>
+    </a>
+    <a href="/dashboard" class="<%= cls('settings') %>">
+      <img class="ms-ic" src="/assets/images/icons8-back-100.png" alt=""><span>back</span>
     </a>
   </nav>
 
 </aside>
+
+
+
+

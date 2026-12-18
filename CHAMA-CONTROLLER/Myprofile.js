@@ -7,8 +7,6 @@ let mongoose = require('mongoose');
 let notificationModel = require('../model/notificationsModule');
 
 
-
-
 let fs = require('fs');
 
 let path = require('path');
@@ -31,17 +29,42 @@ return res.status(404).send('chama-not-found')
 }
 
 //find-memebership
+let membership;
 
-let memeberShip = await chamaMemberModel.findOne({
+if(req.params.membershipId){
+
+membership = await chamaMemberModel.findOne({
+_id:req.params.membershipId,
+user:res.locals.user._id,
+chama:req.params.id,
+status:'active'
+})
+
+if(!membership){
+  return res.status(403).send('access denied')
+}
+
+
+}else{
+membership = await chamaMemberModel.findOne({
 user:res.locals.user._id,
 chama:req.params.id
 })
 
 
-return res.status(200).render('Myprofile',{
+}
+
+
+let isMemberPortal = req.params.membershipId ? true : false;
+
+let profilePage = isMemberPortal ? 'membersProfilePage' : 'Myprofile';
+
+
+return res.status(200).render(profilePage,{
      user:res.locals.user,
      chama:selectedChama,
-     membership:memeberShip,
+     membership:membership,
+     portal: req.params.membershipId ? 'member' : 'chairman',
      message:req.query.message || null,
      messageType:req.query.error ? 'error': req.query.message ? 'success' : null
     })
@@ -69,12 +92,41 @@ let userId = res.locals.user._id;
 
 let currentUser = await User.findById(userId);
 
+if(!currentUser){
+    return res.status(404).send('user not found');
+}
+
 let selectedChama = await chamaModel.findById(req.params.id);
 
-let membership = await chamaMemberModel.findOne({
-    user:userId,
-    chama:req.params.id
+if(!selectedChama){
+    return res.status(404).send('chama not found');
+}
+
+let membership;
+
+if(req.params.membershipId){
+
+membership = await chamaMemberModel.findOne({
+_id:req.params.membershipId,
+user:res.locals.user._id,
+chama:req.params.id,
+status:'active'
 })
+
+if(!membership){
+  return res.status(403).send('access denied')
+}
+
+
+}else{
+membership = await chamaMemberModel.findOne({
+user:res.locals.user._id,
+chama:req.params.id
+})
+
+
+}
+
 
 
 //profile-changes
@@ -103,21 +155,28 @@ let existingphone = await User.findOne({
 
 
 if(existingEmail){
-return res.status(400).render('Myprofile',{
+
+let profilePage = req.params.membershipId ? 'membersProfilePage' : 'Myprofile';
+
+return res.status(400).render(profilePage,{
   user:res.locals.user,
   chama:selectedChama,
   membership:membership,
+  portal:req.params.membershipId ? 'member' : 'chairman',
   message:'Email used already exist',
-  messageType:'error',
+  messageType:'error'
 })
 
 }
 
 if(existingphone){
-return res.status(400).render('Myprofile',{
+  let profilePage = req.params.membershipId ? 'membersProfilePage' : 'Myprofile';
+
+return res.status(400).render(profilePage,{
   user:res.locals.user,
   chama:selectedChama,
   membership:membership,
+  portal:req.params.membershipId ? 'member' : 'chairman',
   message:'phone number already exist',
   messageType:'error',
 })
@@ -198,10 +257,12 @@ if(profileChanged){
   let batchId = new mongoose.Types.ObjectId();
 
 
-let notificationMessage = 'Your profile has been updated \n\n' + changeDetailes.join('\n');
+let notificationMessage = 'your profile has been updated.';
 
 await notificationModel.create({
+chama:selectedChama._id,
 recipient:userId,
+audience:req.params.membershipId ? 'member': 'chairman',
 title:'profile updated',
 message:notificationMessage,
 category:'system',
@@ -211,12 +272,6 @@ batchId:batchId
 
 
 }
-
-
-
-
-
-
 
 
 //delete-previous-photo-when-user-updates-photo
@@ -244,10 +299,15 @@ console.log(`delete error :`+err)
 
 
 
-
-
-
+if(req.params.membershipId){
+  
+return res.redirect('/dashMember/'+req.params.id+'/memberPortal/'+ req.params.membershipId +'/profile?message=profile updated successfully')
+}
+else{
+  
 return res.redirect('/manager/'+req.params.id+'/profile?message=profile updated successfully')
+}
+
 
 
 }
@@ -261,15 +321,40 @@ let userId = res.locals.user._id;
 
 let selectedChama = await chamaModel.findById(req.params.id);
 
-let membership = await chamaMemberModel.findOne({
-    user:userId,
-    chama:req.params.id
+let membership;
+
+if(req.params.membershipId){
+
+membership = await chamaMemberModel.findOne({
+_id:req.params.membershipId,
+user:userId,
+chama:req.params.id,
+status:'active',
 })
 
-return res.status(400).render('Myprofile',{
+if(!membership){
+  return res.status(403).send('access denied')
+}
+
+
+}else{
+membership = await chamaMemberModel.findOne({
+user:userId,
+chama:req.params.id
+})
+
+
+}
+
+
+let profilePage = req.params.membershipId ? 'membersProfilePage' : 'Myprofile';
+
+
+return res.status(400).render(profilePage,{
   user:res.locals.user,
   chama:selectedChama,
   membership:membership,
+  portal:req.params.membershipId ? 'member' : 'chairman',
   message:'email or phonenumber used already exists',
   messageType:'error',
 })
@@ -285,7 +370,9 @@ let membership = await chamaMemberModel.findOne({
     chama:req.params.id
 })
 
-return res.status(500).render('Myprofile',{
+let profilePage = req.params.membershipId ? 'membersProfilePage' : 'Myprofile';
+
+return res.status(500).render(profilePage,{
   user:res.locals.user,
   chama:selectedChama,
   membership:membership,
@@ -302,12 +389,38 @@ return res.status(500).render('Myprofile',{
 
 module.exports.removeProfilephoto_post= async function(req,res){
 
+    let userId = res.locals.user._id;
 
 try{
 
-    let userId = res.locals.user._id;
+   let membership;
+
+   if(req.params.membershipId){
+   membership = await chamaMemberModel.findOne({
+   _id:req.params.membershipId,
+   user:userId,
+   chama:req.params.id,
+   status:'active'
+   })
+
+   if(!membership){
+    return res.status(403).send('access denied');
+   }
+
+   }
+
+let selectedChama = await chamaModel.findById(req.params.id);
+
+ if(!selectedChama){
+    return res.status(404).send('chama not found');
+   }
+
 
     let currentUser = await User.findById(userId);
+
+     if(!currentUser){
+    return res.status(403).send('user not found');
+   }
     
     let oldPhoto = currentUser.profilePicture;
 
@@ -333,7 +446,15 @@ try{
 
     }
 
-    return res.redirect('/manager/'+ req.params.id +'/profile?message=profile photo removed successfully');
+
+    if(req.params.membershipId){
+  
+return res.redirect('/dashMember/'+req.params.id+'/memberPortal/'+ req.params.membershipId +'/profile?message=profile photo removed successfully')
+}
+else{
+  
+return res.redirect('/manager/'+ req.params.id +'/profile?message=profile photo removed successfully');
+}
 
 
 }
@@ -341,10 +462,37 @@ catch(err){
 
 console.log(err);
 
-return res.status(500).render('Myprofile',{
+let profilePage = req.params.membershipId ? 'membersProfilePage' : 'Myprofile';
+
+let selectedChama = await chamaModel.findById(req.params.id);
+
+let membership;
+
+if(req.params.membershipId){
+
+membership = await chamaMemberModel.findOne({
+_id:req.params.membershipId,
+user:userId,
+chama:req.params.id,
+status:'active',
+})
+
+
+}else{
+membership = await chamaMemberModel.findOne({
+user:userId,
+chama:req.params.id
+})
+
+
+}
+
+
+return res.status(500).render(profilePage,{
   user:res.locals.user,
   chama:selectedChama,
   membership:membership,
+  portal:req.params.membershipId ? 'member' : 'chairman',
   message:'something went wrong pliz try again',
   messageType:'error',
 })
@@ -360,17 +508,44 @@ return res.status(500).render('Myprofile',{
 module.exports.changePassword_post = async function(req,res){
 
     let userId = res.locals.user._id;
-
-    let selectedChama = await chamaModel.findById(req.params.id);
-
-
-    let membership = await chamaMemberModel.findOne({
-    user:userId,
-    chama:req.params.id
-})
-
+    let profilePage;
+    let selectedChama;
+    let membership;
 
 try{
+
+  selectedChama = await chamaModel.findById(req.params.id);
+
+if(!selectedChama){
+  return res.status(404).send('chama not found')
+}
+
+
+
+if(req.params.membershipId){
+
+membership = await chamaMemberModel.findOne({
+_id:req.params.membershipId,
+user:userId,
+chama:req.params.id,
+status:'active'
+
+});
+
+if(!membership){
+  return res.status(403).send('access denied');
+}
+
+
+}else{
+membership = await chamaMemberModel.findOne({
+  user:userId,
+  chama:req.params.id
+})
+
+}
+
+ profilePage = req.params.membershipId ? 'membersProfilePage' : 'Myprofile';
 
 //form-body-from-the-user
 
@@ -386,10 +561,11 @@ let user = await User.findById(userId);
 let passwordMatch = await bcrypt.compare(currentPassword,user.password);
 
 if(!passwordMatch){
-return res.status(400).render('Myprofile',{
+return res.status(400).render(profilePage,{
   user:user,
   chama:selectedChama,
   membership:membership,
+  portal:req.params.membershipId ? 'member' : 'chairman',
   message:'your current password is incorrect',
   messageType:'error',
 })
@@ -399,10 +575,11 @@ return res.status(400).render('Myprofile',{
 
 
 if(newPassword!==confirmPassword){
-return res.status(400).render('Myprofile',{
+return res.status(400).render(profilePage,{
   user:user,
   chama:selectedChama,
   membership:membership,
+  portal:req.params.membershipId ? 'member' : 'chairman',
   message:'your new passwords do not match',
   messageType:'error',
 })
@@ -416,13 +593,15 @@ user.password=newPassword;
 
 await user.save();
 
-return res.status(200).render('Myprofile',{
-  user:res.locals.user,
-  chama:selectedChama,
-  membership:membership,
- message:'password changed successfully',
-  messageType:'success',
-})
+  if(req.params.membershipId){
+  
+return res.redirect('/dashMember/'+req.params.id+'/memberPortal/'+ req.params.membershipId +'/profile?message=password changed successfully')
+}
+else{
+  
+return res.redirect('/manager/'+ req.params.id +'/profile?message=password changed successfully');
+}
+
 
 
 
@@ -430,12 +609,13 @@ return res.status(200).render('Myprofile',{
 catch(err){
 
 console.log(err);
+ profilePage = req.params.membershipId ? 'membersProfilePage' : 'Myprofile';
 
-
-return res.status(500).render('Myprofile',{
+return res.status(500).render(profilePage,{
   user:res.locals.user,
   chama:selectedChama,
   membership:membership,
+  portal:req.params.membershipId ? 'member' : 'chairman',
   message:'something went wrong pliz try again',
   messageType:'error',
 })

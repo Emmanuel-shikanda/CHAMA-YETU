@@ -5,7 +5,7 @@
  <link rel="stylesheet" href="/assets/manager.css">
 <link rel="stylesheet" href="/assets/sidebar.css">
 <link rel="stylesheet" href="/assets/member-sidebar.css">
-<link rel="stylesheet" href="/assets/dashMember.css">
+<link rel="stylesheet" href="/assets/dashMember.css?v=3">
 <link rel="stylesheet" href="/assets/dashside.css">
 
 </head><body>
@@ -22,11 +22,7 @@
     { title:'Personal Withdrawal (M-Pesa)',date:'04 Oct 2026', amount:'- KES 3,500',   dir:'out' },
     { title:'Round 2 Payout Received',     date:'28 Sep 2026', amount:'+ KES 180,000', dir:'in'  }
   ];
-  const news = (typeof announcements !== 'undefined') ? announcements : [
-    { tag:'Chairman', kind:'chair',    time:'2h ago',   title:'Round 4 Draw & Payout',  text:'Please complete contributions before 28 Nov 2026.' },
-    { tag:'Meeting',  kind:'meeting',  time:'26 Nov 2026', title:'Monthly Chama Sync',  text:'Fortis Tower, Nairobi \u2022 10:00 AM EAT' },
-    { tag:'Reminder', kind:'reminder', time:'Due Soon', title:'Contribution Due: KES 15,000', text:'Pay via M-Pesa STK push on your dashboard.' }
-  ];
+ const news = (typeof announcements !== 'undefined') ? announcements : [];
 %>
 <div class="app">
 
@@ -39,14 +35,7 @@
   <!-- MAIN CONTENT: MEMBER DASHBOARD -->
   <main class="member-dashboard">
 
-   <!-- Greeting + chama badge -->
-   <div class="md-head">
-    <div>
-     <h1><%= greeting %>, <%= first %>!</h1>
-    </div>
-  
-   </div>
-
+   
    <!-- Accounts: side by side on desktop, a swipe carousel on phones (CSS only) -->
    <div class="md-acc-wrap">
    <div class="md-accounts">
@@ -72,7 +61,9 @@
    <div class="md-acc-ind" aria-hidden="true"><span class="md-acc-thumb"></span></div>
    </div>
 
-   <!-- Stats: chama photo FIRST, then the four cards -->
+   <!-- Stats: chama photo FIRST, then the four cards.
+        On phones this is a one-card-at-a-time swipe slider with dots underneath (CSS only). -->
+   <div class="md-stats-wrap">
    <div class="md-stats">
     <div class="md-photo">
      <% if (typeof chamaPhoto !== 'undefined' && chamaPhoto) { %><img src="<%= chamaPhoto %>" alt="<%= chama %>"><% } else { %>
@@ -81,7 +72,7 @@
      <span class="md-photo-name"><%= chama %></span>
     </div>
     <div class="md-stat">
-     <div class="md-stat-top"><small>Total Members</small><span class="md-stat-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="3.5"/><circle cx="4.5" cy="10" r="2.5"/><circle cx="19.5" cy="10" r="2.5"/><path d="M12 13c-3.5 0-6 2-6 4.5V19h12v-1.5c0-2.5-2.5-4.5-6-4.5z"/></svg></span></div>
+     <div class="md-stat-top"><small>Total Members</small><span class="md-stat-ic"><img src="/assets/images/icons8-member-100 (1).png" alt="" width="16" height="16" ></span></div>
      <b><%=totalMembers%></b><em class="md-good">100% Active</em>
     </div>
     <div class="md-stat">
@@ -96,6 +87,11 @@
      <div class="md-stat-top"><small>Current Round</small><span class="md-stat-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 00-14-4L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0014 4l2-2"/><path d="M20 20v-5h-5"/></svg></span></div>
      <b>Round 4</b><em>Target: KES 180,000</em>
     </div>
+   </div>
+   <!-- Dots under the cards (phones only). They are hidden on desktop and tablet. -->
+   <div class="md-stats-dots" aria-hidden="true">
+    <span class="md-dot"></span><span class="md-dot"></span><span class="md-dot"></span><span class="md-dot"></span><span class="md-dot"></span>
+   </div>
    </div>
 
    <!-- Contribution status + payout info -->
@@ -131,15 +127,47 @@
      </ul>
     </section>
     <section class="md-card">
-     <div class="md-card-head"><h2>Announcements &amp; Updates</h2><a href="/notifications" class="md-link">View All Notifications</a></div>
+   
+     <div class="md-card-head"><h2>Announcements </h2><a href="/manager/<%= chamaId %>/member-notifications" class="md-link">View All Notifications</a></div>
      <div class="md-news">
-      <% news.forEach(function(n){ %>
-      <article class="md-news-i">
-       <div class="md-news-top"><span class="md-news-tag md-news-<%= n.kind %>"><%= n.tag %></span><time><%= n.time %></time></div>
-       <b><%= n.title %></b>
-       <p><%= n.text %></p>
-      </article>
-      <% }) %>
+        
+      <% if(news.length > 0){ %>
+
+    <% news.forEach(function(n){ %>
+        <article class="md-news-i">
+
+            <div class="md-news-top">
+                <span class="md-news-tag md-news-announcement">
+                    <%= n.category %>
+                </span>
+
+                <time>
+                    <%= new Date(n.createdAt).toLocaleDateString() %>
+                </time>
+            </div>
+
+
+            <p><%= n.message %></p>
+
+        </article>
+    <% }) %>
+
+<% } else { %>
+
+ <div class="md-news-empty">
+    <div class="md-news-empty-icon">
+        <img src="/assets/images/icons8-empty-100.png" alt="No notifications">
+    </div>
+
+    <h3>No unread announcements yet</h3>
+
+    <p>
+        You're all caught up! New unread updates and notifications
+        from your chama will appear here.
+    </p>
+</div>
+
+<% } %>
      </div>
     </section>
    </div>

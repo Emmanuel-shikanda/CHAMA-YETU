@@ -59,8 +59,14 @@
           </div>
 
           <ul class="pm-list">
-            <li><a class="pm-item" href="/manager/<%= chama.id %>/profile">
-              <img src="/assets/images/icons8-avatar-100.png" alt="My profile icon"><span>My Profile</span></a></li>
+           <li>
+    <a class="pm-item" href="<%= (typeof portal !== 'undefined' && portal === 'member')
+        ? '/dashMember/' + chama.id + '/memberPortal/' + membership._id + '/profile'
+        : '/manager/' + chama.id + '/profile' %>">
+        <img src="/assets/images/icons8-avatar-100.png" alt="My profile icon">
+        <span>My Profile</span>
+    </a>
+</li>
            <li><a class="pm-item" href="<%= (typeof portal !== 'undefined' && portal === 'member') ? '/manager/' + chama.id + '/member-notifications' : '/manager/' + chama.id + '/notification' %>">
               <img src="/assets/images/icons8-notification-100 (1).png" alt="Notifications icon"><span>Notifications</span></a></li>
             <li><a class="pm-item" href="/support">

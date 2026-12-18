@@ -1,0 +1,67 @@
+/* CHAMA-YETU: Fellow Members (member portal). Scoped to .fellow-page */
+.fellow-page{
+  --g:#16A34A; --g-d:#15803d; --g-l:#ecfdf3; --ink:#0f172a; --mut:#64748b; --line:#eef0f4;
+  min-width:0; padding:24px 28px 28px; color:var(--ink); font-size:13px;
+  font-family:"Plus Jakarta Sans","Segoe UI",Arial,sans-serif;
+}
+.fellow-page *{ box-sizing:border-box; }
+.fellow-page [hidden]{ display:none !important; }
+
+.fellow-page .fm-head{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+.fellow-page h1{ margin:0; font-size:22px; font-weight:700; }
+.fellow-page .fm-head p{ margin:4px 0 0; color:var(--mut); }
+.fellow-page .fm-count{ display:flex; align-items:center; gap:8px; background:var(--g-l); color:var(--g-d); border:1px solid #bbf0cf; border-radius:99px; padding:8px 16px; font-weight:600; }
+.fellow-page .fm-count b{ font-size:18px; }
+
+.fellow-page .fm-search{
+  display:block; width:100%; max-width:340px; margin:22px 0 16px; padding:11px 16px;
+  font:inherit; color:var(--ink); background:#fff; border:1px solid var(--line); border-radius:99px; outline:0;
+}
+.fellow-page .fm-search:focus{ border-color:var(--g); box-shadow:0 0 0 3px rgba(22,163,74,.15); }
+
+.fellow-page .fm-grid{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr)); gap:14px; }
+.fellow-page .fm-card{
+  display:flex; align-items:center; gap:12px; min-width:0; padding:16px;
+  background:#fff; border:1px solid var(--line); border-radius:16px; box-shadow:0 1px 3px rgba(15,23,42,.04);
+  transition:border-color .15s, background-color .15s;
+}
+.fellow-page .fm-card:hover{ background:var(--g-l); border-color:#bbf0cf; }
+.fellow-page .fm-avatar{
+  flex:none; width:42px; height:42px; border-radius:50%; overflow:hidden; display:grid; place-items:center;
+  background:#e6f4ec; color:#16834a; font-size:14px; font-weight:600; text-transform:uppercase;
+}
+.fellow-page .fm-avatar img{ width:100%; height:100%; object-fit:cover; display:block; }
+.fellow-page .fm-info{ min-width:0; }
+.fellow-page .fm-info h2{ margin:0; font-size:13.5px; font-weight:600; overflow-wrap:anywhere; }
+.fellow-page .fm-info p{ margin:3px 0 0; color:var(--mut); font-size:12px; }
+.fellow-page .fm-empty{ margin:16px 0; padding:32px 16px; text-align:center; color:var(--mut); background:#fff; border:1px dashed #d1e4d8; border-radius:16px; }
+
+@media (max-width:560px){
+  .fellow-page{ padding:16px 14px 24px; }
+  .fellow-page .fm-search{ max-width:none; font-size:16px; }
+}
+
+.fm-name-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.fm-name-row h2 {
+    margin: 0;
+}
+
+.fm-role {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 9px;
+    border-radius: 20px;
+    background: rgba(22, 163, 74, 0.12);
+    border: 1px solid rgba(22, 163, 74, 0.25);
+    color: #15803d;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+}

@@ -197,8 +197,12 @@ catch(err){
 
 module.exports.signout_post = async function(req,res){
 
-    res.clearCookie('jwt');
-   res.render('login');
+    res.clearCookie('jwt',{
+        httpOnly:true,
+        path:'/'
+    });
+    
+ return  res.redirect('/login');
 
 
 }

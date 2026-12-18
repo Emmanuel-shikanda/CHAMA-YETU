@@ -474,6 +474,7 @@ catch(err){
 }
 
 
+
 module.exports.blocked_get = async function(req,res){
 try{
 
@@ -513,6 +514,64 @@ return res.redirect('/dashboard')
 }
 
 
+
+
+
+module.exports.fellowMembers = async function(req, res) {
+
+    try {
+
+        let chamaId = req.params.id;
+
+        let selectedChama = await chamaModel.findById(chamaId).populate('chairman');
+
+        if(!selectedChama) {
+            return res.status(404).send('chama-not-found');
+        }
+
+let membership = await chamaMemberModel.findOne({
+    chama:chamaId,
+    user:res.locals.user._id,
+    status:'active'
+})
+
+if(!membership){
+    return res.status(403).send('you are not an active member of this chama')
+}
+
+        //retrive-all-membership-records,
+
+        let allMembers = await chamaMemberModel.find({
+            chama:chamaId,
+            status:'active'
+        }).populate('user');
+
+    allMembers = allMembers.filter(function(member){
+        return member.user !== null;
+    })
+
+
+        return res.status(200).render('fellowmembers', {
+            user: res.locals.user,
+            chama: selectedChama,
+            members:allMembers,
+            membership:membership,
+            success:req.query.success,
+            error:req.query.error
+        });
+
+
+
+    }
+    catch(err) {
+
+        console.log(err);
+
+        return res.status(500).send('Unable to load members page');
+
+    }
+
+};
 
 
 

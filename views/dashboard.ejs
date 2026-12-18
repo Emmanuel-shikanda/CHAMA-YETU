@@ -40,7 +40,13 @@
 
         <!-- Clicking the profile or the arrow opens the menu -->
         <label for="dash-menu-toggle" class="dash-profile">
-          <span class="dash-avatar"><%= user.fullname.charAt(0) %></span>
+<span class="dash-avatar">
+    <% if (user.profilePicture) { %>
+        <img src="<%= user.profilePicture %>" alt="Profile picture">
+    <% } else { %>
+        <%= user.fullname.charAt(0).toUpperCase() %>
+    <% } %>
+</span>
           <span class="dash-user-text">
             <span class="dash-user-name"><%= user.fullname %></span>
             <span class="dash-user-phone"><%= user.phonenumber%></span>
@@ -99,7 +105,7 @@
 <% } else if (chama.membershipStatus === 'blocked') { %>
     <span class="dash-badge dash-badge-pill denied-status">Blocked</span>
 <% } else if (chama.membershipStatus === 'exited') { %>
-    <span class="dash-badge dash-badge-pill denied-status">Exited</span>
+    <span class="dash-badge dash-badge-pill denied-status">Declined</span>
 <% } %>
           </div>
 
@@ -390,6 +396,10 @@ if (errorMessage === 'server-error') {
 
 if (successMessage === 'request-cancelled') {
     showMessage('Your join request was cancelled successfully', 'success');
+}
+
+if (successMessage === 'chairman-transferred') {
+    showMessage('chairman changed successfully', 'success');
 }
 
 </script>

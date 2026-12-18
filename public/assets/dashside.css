@@ -5,9 +5,24 @@
    Flat green. On small screens it becomes a slide-in drawer
    opened by a hamburger button (CSS only, no JavaScript).
    ========================================================== */
-
+.ms-notification-count {
+    margin-left: auto;
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #e53935;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
 .ms-sidebar{
-  --ms-glass:rgba(16,150,74,.86);      /* glass tint: change this to recolour (last number = see-through) */
+  --ms-glass:rgba(26, 193, 99, 0.947);      /* glass tint: change this to recolour (last number = see-through) */
   --ms-glass-hover:rgba(255,255,255,.16);
   --ms-width:236px;
   font-family:"Plus Jakarta Sans","Poppins","Segoe UI",Arial,sans-serif;

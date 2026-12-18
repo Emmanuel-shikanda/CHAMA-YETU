@@ -34,7 +34,7 @@ members.post('/manager/:id/members/:membershipId/unblock', routerProtection, che
 members.get('/blocked/:id/:membershipId', routerProtection, checkUser, membercontroller.blocked_get);
 
 
-
+members.get('/dashMember/:id/memberPortal/:membershipId/fellow-members', routerProtection, checkUser,membercontroller.fellowMembers)
 
 
 

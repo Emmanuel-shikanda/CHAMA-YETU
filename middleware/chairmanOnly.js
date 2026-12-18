@@ -1,6 +1,6 @@
-module.exports = function(req,res){
+module.exports = function(req,res,next){
 
-let chama = res.locals.chama;
+let chama = res.locals.chama; 
 
 let user = res.locals.user;
 

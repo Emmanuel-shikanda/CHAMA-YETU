@@ -1,26 +1,27 @@
 /* ==========================================================
-   CHAMA-YETU: MEMBER DASHBOARD  (assets/member-dashboard.css)
+   CHAMA-YETU: MEMBER DASHBOARD  (assets/dashMember.css)
    Scoped under .member-dashboard. Uses variables from manager.css.
-   Pure white page, white cards, neutral borders, flat colours.
-   Green is used only for accents, so it stands out.
+   Colours follow the Chairman dashboard palette (see variables below).
    ========================================================== */
 
-/* pure white page behind everything (only on this page) */
-html:has(.member-dashboard) body{ background:#ffffff; }
+/* page background (same lavender-white as the Chairman dashboard) */
+html:has(.member-dashboard) body{ background:#f8f7ff; }
 
 .member-dashboard{
   --md-ink:#111827;          /* headings and values */
   --md-text:#374151;         /* body text */
   --md-muted:#6b7280;        /* labels */
-  --md-line:#e5e7eb;         /* borders */
-  --md-row:#d9ecdf;         /* dividers */
-  --md-tint:#f1faf4;        /* pale green card background */
-  --md-tint-line:#c9e6d4;   /* green card border */
-  --md-panel:#ffffff;        /* small panels inside green cards */
-  --md-card-shadow:0 1px 3px rgba(32, 203, 95, 0.08), 0 6px 16px rgba(21,128,61,.08);
-  --md-green:#16a34a;        /* bright green: main brand green */
-  --md-forest:#26ba61;       /* deep green: primary button */
-  --md-emerald:#0d9f6e;      /* teal-leaning green: withdraw button */
+  --md-line:#e8e8f0;         /* borders (Chairman card border) */
+  --md-row:#efeff5;          /* dividers inside cards */
+  --md-tint:#ffffff;         /* card background */
+  --md-tint-line:#e8e8f0;    /* card border */
+  --md-panel:#fafaff;        /* small panels inside cards */
+  --md-card-shadow:0 1px 10px rgba(1, 39, 9, 0.08);
+  --md-green:#0f9d6b;        /* secondary green (Chairman avatar green) */
+  --md-forest:#065b26;       /* primary deep green (Chairman buttons and borders) */
+  --md-emerald:#0f9d6b;      /* Withdraw button */
+  --md-pale:#e8f8f0;         /* pale green badge background */
+  --md-pale-line:#c9eedb;    /* pale green badge border */
   font-family:"Plus Jakarta Sans","Poppins","Segoe UI",Arial,sans-serif;
   display:flex; flex-direction:column; gap:16px;
   padding:0 0 24px; min-width:0;
@@ -31,10 +32,10 @@ html:has(.member-dashboard) body{ background:#ffffff; }
 .member-dashboard .md-head{ display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
 .member-dashboard .md-head h1{ font-size:24px; font-weight:700; color:var(--md-ink); line-height:1.2; }
 .member-dashboard .md-head p{ font-size:13.5px; color:var(--md-muted); margin-top:3px; }
-.member-dashboard .md-chama-badge{ display:inline-flex; align-items:center; gap:9px; background:var(--md-tint); border:1px solid var(--md-tint-line); border-radius:12px; box-shadow:var(--md-card-shadow); padding:8px 14px; }
+.member-dashboard .md-chama-badge{ display:inline-flex; align-items:center; gap:9px; background:var(--md-pale); border:1px solid var(--md-pale-line); border-radius:12px; box-shadow:var(--md-card-shadow); padding:8px 14px; }
 .member-dashboard .md-chama-badge i{ width:8px; height:8px; border-radius:50%; background:var(--md-green); }
 .member-dashboard .md-chama-badge b{ font-size:13px; font-weight:600; color:var(--md-ink); }
-.member-dashboard .md-chama-badge span{ font-size:11.5px; font-weight:600; color:var(--md-forest); background:#d3eedd; border-radius:8px; padding:2px 9px; }
+.member-dashboard .md-chama-badge span{ font-size:11.5px; font-weight:600; color:var(--md-forest); background:var(--md-pale-line); border-radius:8px; padding:2px 9px; }
 
 /* ---------- Account cards ---------- */
 .member-dashboard .md-accounts{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
@@ -47,52 +48,58 @@ html:has(.member-dashboard) body{ background:#ffffff; }
 .member-dashboard .md-acc-foot{ display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-top:auto; padding-top:18px; }
 .member-dashboard .md-acc-foot small{ font-size:12px; }
 
-.member-dashboard .md-acc-savings{ background:#15803d; color:#fff; }
-.member-dashboard .md-acc-savings .md-acc-label{ color:#bbf7d0; }
+.member-dashboard .md-acc-savings{ background:var(--md-forest); color:#fff; }
+.member-dashboard .md-acc-savings .md-acc-label{ color:var(--md-pale-line); }
 .member-dashboard .md-acc-savings .md-acc-ic{ background:rgba(255,255,255,.18); color:#fff; }
-.member-dashboard .md-acc-savings .md-acc-sub{ color:#dcfce7; }
-.member-dashboard .md-acc-savings small{ color:#bbf7d0; }
+.member-dashboard .md-acc-savings .md-acc-sub{ color:var(--md-pale); }
+.member-dashboard .md-acc-savings small{ color:var(--md-pale-line); }
 
 .member-dashboard .md-acc-personal{ background:var(--md-tint); border:1px solid var(--md-tint-line); box-shadow:var(--md-card-shadow); color:var(--md-ink); }
-.member-dashboard .md-acc-personal .md-acc-label{ color:#15803d; }
-.member-dashboard .md-acc-personal .md-acc-ic{ background:#d3eedd; color:#15803d; }
+.member-dashboard .md-acc-personal .md-acc-label{ color:var(--md-forest); }
+.member-dashboard .md-acc-personal .md-acc-ic{ background:var(--md-pale); color:var(--md-forest); }
 .member-dashboard .md-acc-personal .md-acc-sub, .member-dashboard .md-acc-personal small{ color:var(--md-muted); }
 
-/* ---------- Buttons: three clearly different greens ---------- */
+/* ---------- Buttons ---------- */
 .member-dashboard .md-btn{ display:inline-flex; align-items:center; justify-content:center; font-size:12.5px; font-weight:600; border-radius:9px; padding:9px 16px; white-space:nowrap; border:1px solid transparent; transition:background .2s ease, border-color .2s ease; }
 .member-dashboard .md-btn:focus-visible{ outline:2px solid var(--md-forest); outline-offset:2px; }
-.member-dashboard .md-btn-white{ background:#fff; color:#15803d; }
-.member-dashboard .md-btn-white:hover{ background:#f0fdf4; }
+.member-dashboard .md-btn-white{ background:#fff; color:var(--md-forest); }
+.member-dashboard .md-btn-white:hover{ background:var(--md-pale); }
 .member-dashboard .md-btn-green{ background:var(--md-emerald); color:#fff; }          /* Withdraw to M-Pesa */
-.member-dashboard .md-btn-green:hover{ background:#0b8a5f; }
+.member-dashboard .md-btn-green:hover{ background:#0b7d57; }
 .member-dashboard .md-btn-forest{ background:var(--md-forest); color:#fff; }          /* Make Contribution */
-.member-dashboard .md-btn-forest:hover{ background:#0f3d21; }
+.member-dashboard .md-btn-forest:hover{ background:#043d19; }
 
 /* ---------- Stats row (chama photo first) ---------- */
 .member-dashboard .md-stats{ display:grid; grid-template-columns:minmax(0,1.15fr) repeat(4,minmax(0,1fr)); gap:14px; }
-.member-dashboard .md-photo{ position:relative; min-height:128px; border-radius:16px; overflow:hidden; border:1px solid var(--md-tint-line); background:#1f7a45; box-shadow:var(--md-card-shadow); }
+.member-dashboard .md-photo{ position:relative; min-height:128px; border-radius:16px; overflow:hidden; border:1px solid var(--md-tint-line); background:var(--md-forest); box-shadow:var(--md-card-shadow); }
 .member-dashboard .md-photo img, .member-dashboard .md-photo-art{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+/* recolour the placeholder picture to the Chairman greens */
+.member-dashboard .md-photo-art rect{ fill:#065b26; }
+.member-dashboard .md-photo-art circle:nth-of-type(1){ fill:#0a6e30; }
+.member-dashboard .md-photo-art circle:nth-of-type(2){ fill:#044a1e; }
+.member-dashboard .md-photo-art circle:nth-of-type(3){ fill:#0f9d6b; }
 .member-dashboard .md-photo-name{ position:absolute; left:10px; right:10px; bottom:10px; background:rgba(17,24,39,.72); color:#fff; font-size:13px; font-weight:600; border-radius:8px; padding:7px 12px; }
 .member-dashboard .md-stat{ display:flex; flex-direction:column; min-width:0; background:var(--md-tint); border:1px solid var(--md-tint-line); border-radius:16px; box-shadow:var(--md-card-shadow); padding:14px 16px; }
 .member-dashboard .md-stat-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
 .member-dashboard .md-stat small{ font-size:11.5px; color:var(--md-muted); }
-.member-dashboard .md-stat-ic{ flex:none; width:30px; height:30px; border-radius:50%; background:var(--md-green); color:#fff; display:grid; place-items:center; }
+.member-dashboard .md-stat-ic{ flex:none; width:30px; height:30px; border-radius:50%;  filter: brightness(0) saturate(100%) invert(48%) sepia(79%)
+    saturate(400%) hue-rotate(75deg) brightness(95%) contrast(90%); color:#fff; display:grid; place-items:center; }
 .member-dashboard .md-stat b{ font-size:21px; font-weight:700; color:var(--md-ink); line-height:1.2; margin-top:4px; overflow-wrap:anywhere; }
 .member-dashboard .md-stat em{ font-style:normal; font-size:11.5px; font-weight:500; color:var(--md-muted); margin-top:auto; padding-top:10px; }
-.member-dashboard .md-stat .md-good{ color:#15803d; font-weight:700; }
-.member-dashboard .md-stat .md-warn{ color:#d97706; font-weight:700; }
+.member-dashboard .md-stat .md-good{ color:var(--md-forest); font-weight:700; }
+.member-dashboard .md-stat .md-warn{ color:#b76e00; font-weight:700; }
 
 /* ---------- Cards ---------- */
 .member-dashboard .md-two{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
 .member-dashboard .md-card{ background:var(--md-tint); border:1px solid var(--md-tint-line); border-radius:16px; box-shadow:var(--md-card-shadow); padding:20px 22px; min-width:0; display:flex; flex-direction:column; }
 .member-dashboard .md-card-head{ display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:16px; }
 .member-dashboard .md-card-head h2{ font-size:15.5px; font-weight:700; color:var(--md-ink); }
-.member-dashboard .md-link{ font-size:12px; font-weight:600; color:#15803d; white-space:nowrap; }
+.member-dashboard .md-link{ font-size:12px; font-weight:600; color:var(--md-forest); white-space:nowrap; }
 .member-dashboard .md-link:hover{ text-decoration:underline; }
 .member-dashboard .md-pill{ display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; border-radius:10px; padding:4px 12px; }
-.member-dashboard .md-pill-pending{ background:#fff4dc; color:#b45f06; border:1px solid #f6dca3; }
+.member-dashboard .md-pill-pending{ background:#fff0d6; color:#b76e00; border:1px solid #f5d49a; }
 .member-dashboard .md-pill-pending i{ width:7px; height:7px; border-radius:50%; background:currentColor; }
-.member-dashboard .md-pill-slot{ background:#d3eedd; color:var(--md-forest); }
+.member-dashboard .md-pill-slot{ background:var(--md-pale); color:var(--md-forest); border:1px solid var(--md-pale-line); }
 
 .member-dashboard .md-info3{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; padding-bottom:16px; border-bottom:1px solid var(--md-row); }
 .member-dashboard .md-info3 small{ display:block; font-size:11.5px; color:var(--md-muted); }
@@ -101,7 +108,7 @@ html:has(.member-dashboard) body{ background:#ffffff; }
 .member-dashboard .md-card-foot{ display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-top:auto; padding-top:16px; }
 .member-dashboard .md-card-foot small{ font-size:12px; color:var(--md-muted); }
 .member-dashboard .md-card-foot .md-btn{ padding:11px 22px; font-size:13.5px; }
-.member-dashboard .md-recipient{ font-size:14px; font-weight:700; color:#15803d; }
+.member-dashboard .md-recipient{ font-size:14px; font-weight:700; color:var(--md-forest); }
 
 /* ---------- Activity ---------- */
 .member-dashboard .md-activity{ list-style:none; display:flex; flex-direction:column; }
@@ -111,20 +118,39 @@ html:has(.member-dashboard) body{ background:#ffffff; }
 .member-dashboard .md-activity b{ display:block; font-size:13.5px; font-weight:600; color:var(--md-ink); }
 .member-dashboard .md-activity small{ display:block; font-size:11.5px; color:var(--md-muted); margin-top:2px; }
 .member-dashboard .md-amt{ font-size:13.5px; font-weight:700; white-space:nowrap; }
-.member-dashboard .md-amt-in{ color:#15803d; }
+.member-dashboard .md-amt-in{ color:var(--md-forest); }
 .member-dashboard .md-amt-out{ color:var(--md-ink); }
 
 /* ---------- Announcements ---------- */
-.member-dashboard .md-news{ display:flex; flex-direction:column; gap:10px; }
-.member-dashboard .md-news-i{ background:var(--md-panel); border:1px solid var(--md-tint-line); border-radius:10px; padding:12px 14px; }
-.member-dashboard .md-news-top{ display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.member-dashboard .md-news {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.member-dashboard .md-news-i {
+    background: var(--md-panel);
+    border: 1px solid var(--md-tint-line);
+    border-radius: 10px;
+    padding: 14px 16px;
+}
+
+.member-dashboard .md-news-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 0;
+    margin-bottom: 20px;
+}
 .member-dashboard .md-news-tag{ font-size:11px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; }
-.member-dashboard .md-news-chair{ color:#15803d; }
+.member-dashboard .md-news-announcement{ color:var(--md-forest); }
+.member-dashboard .md-news-chair{ color:var(--md-forest); }
 .member-dashboard .md-news-meeting{ color:#4b5563; }
-.member-dashboard .md-news-reminder{ color:#d97706; }
+.member-dashboard .md-news-reminder{ color:#b76e00; }
 .member-dashboard .md-news-top time{ font-size:11.5px; color:var(--md-muted); }
 .member-dashboard .md-news-i b{ display:block; font-size:13.5px; font-weight:700; color:var(--md-ink); margin-top:5px; }
-.member-dashboard .md-news-i p{ font-size:12px; color:var(--md-muted); margin-top:2px; }
+.member-dashboard .md-news-i p{ font-size:12px; color:var(--md-muted); margin-top:5px; }
 
 /* ---------- Responsive ---------- */
 @media (max-width:1180px){
@@ -148,6 +174,68 @@ html:has(.member-dashboard) body{ background:#ffffff; }
 @media (prefers-reduced-motion:reduce){
   .member-dashboard .md-btn{ transition:none; }
 }
+
+/* ==========================================================
+   PHONE: statistics as a full-width swipe slider (CSS only, no JavaScript)
+   Every card fills the whole screen width on its own, in this order:
+   1 Profile picture, 2 Total Members, 3 Total Collected,
+   4 Outstanding, 5 Current Round.
+   Five dots sit BELOW the cards (not inside them). A dark dot slides
+   along the row while you swipe, and slides back when you swipe back.
+   Desktop and tablet are unchanged.
+   ========================================================== */
+.member-dashboard .md-stats-wrap{ min-width:0; timeline-scope:--md-st; }
+.member-dashboard .md-stats-dots{ display:none; }
+
+@media (max-width:700px){
+  .member-dashboard .md-stats{
+    display:flex; flex-wrap:nowrap; align-items:stretch; gap:12px;
+    width:100%; max-width:100%;
+    overflow-x:auto; overflow-y:hidden;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior-x:contain;                    /* swiping here never scrolls the page sideways */
+    scrollbar-width:none; -ms-overflow-style:none;    /* hide the scrollbar, keep swiping */
+    padding:2px 2px 10px;                             /* room so card shadows are not cut off */
+    scroll-timeline:--md-st x;                        /* the dots follow this scroll */
+  }
+  .member-dashboard .md-stats::-webkit-scrollbar{ display:none; }
+
+  /* each card is exactly one screen wide, so two cards never share the screen */
+  .member-dashboard .md-stats > .md-photo,
+  .member-dashboard .md-stats > .md-stat{
+    flex:0 0 100%; width:100%; min-width:100%; max-width:100%;
+    scroll-snap-align:center; scroll-snap-stop:always;
+    min-height:170px;
+  }
+  .member-dashboard .md-photo{ min-height:190px; }
+
+  .member-dashboard .md-stat{ padding:18px 20px; }
+  .member-dashboard .md-stat small{ font-size:13px; }
+  .member-dashboard .md-stat-ic{ width:34px; height:34px; }
+  .member-dashboard .md-stat b{ font-size:28px; white-space:nowrap; margin-top:8px; }
+  .member-dashboard .md-stat em{ font-size:13px; padding-top:8px; }
+
+  /* the dots below the cards. Shown only where the browser can link them to the swipe
+     (Chrome, Edge, Samsung Internet, Safari 26+). Swiping itself works everywhere. */
+  @supports (animation-timeline: --md-st){
+    .member-dashboard .md-stats-dots{
+      display:flex; gap:8px; align-items:center;
+      position:relative; width:72px; height:8px; margin:4px auto 0;
+    }
+    .member-dashboard .md-dot{ flex:none; width:8px; height:8px; border-radius:50%; background:var(--md-pale-line); }
+    /* the dark dot that slides along while you swipe */
+    .member-dashboard .md-stats-dots::after{
+      content:""; position:absolute; left:0; top:0; width:8px; height:8px; border-radius:50%;
+      background:var(--md-forest);
+      animation:md-dot-slide linear both;
+      animation-duration:1ms;
+      animation-timeline:--md-st;
+    }
+  }
+}
+/* 4 steps x 16px = from the first dot to the fifth dot */
+@keyframes md-dot-slide{ from{ transform:translateX(0); } to{ transform:translateX(64px); } }
 
 /* ==========================================================
    PHONE: savings + personal account as a swipe carousel
@@ -175,10 +263,58 @@ html:has(.member-dashboard) body{ background:#ffffff; }
   .member-dashboard .md-acc-savings{ order:2; }
 
   /* small progress bar under the cards */
-  .member-dashboard .md-acc-ind{ display:block; position:relative; width:64px; height:5px; margin:12px auto 0; border-radius:5px; background:#cfe5d7; overflow:hidden; }
+  .member-dashboard .md-acc-ind{ display:block; position:relative; width:64px; height:5px; margin:12px auto 0; border-radius:5px; background:var(--md-pale-line); overflow:hidden; }
   .member-dashboard .md-acc-thumb{ display:block; width:50%; height:100%; border-radius:5px; background:var(--md-green); }
   @supports (animation-timeline: --md-acc){
     .member-dashboard .md-acc-thumb{ animation:md-thumb linear both; animation-timeline:--md-acc; }
   }
 }
 @keyframes md-thumb{ from{ transform:translateX(0); } to{ transform:translateX(100%); } }
+
+/* ---------- Empty announcements ---------- */
+.md-news-empty {
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px 20px;
+    border: 1px dashed #cfcfe0;
+    border-radius: 14px;
+    background: #fafaff;
+}
+
+.md-news-empty-icon {
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #e8f8f0;
+    color: #065b26;
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.md-news-empty h3 {
+    font-size: 14px;
+    font-weight: 700;
+    color: #111827;
+    margin: 0 0 7px;
+}
+
+.md-news-empty p {
+    max-width: 260px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #64748b;
+    margin: 0;
+}
+
+.md-news-empty-icon img {
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+}

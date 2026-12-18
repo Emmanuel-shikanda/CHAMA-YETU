@@ -11,12 +11,7 @@
 <%
   /* Sample data. Pass `transferCandidates` from your route (every member EXCEPT the current chairman).
      Set `photo` to an image URL to show a photo instead of initials. */
-  const candidates = (typeof transferCandidates !== 'undefined') ? transferCandidates : [
-    { id:'m2', name:'Grace Achieng', no:'#CHM-002', since:'Jan 2024', role:'Member',         status:'Active', photo:'' },
-    { id:'m3', name:'Halima Omar',   no:'#CHM-003', since:'Jan 2024', role:'Member',         status:'Active', photo:'' },
-    { id:'m4', name:'Brian Mwangi',  no:'#CHM-004', since:'Jan 2024', role:'Backup Manager', status:'Active', photo:'' },
-    { id:'m6', name:'Peter Otieno',  no:'#CHM-006', since:'Feb 2024', role:'Member',         status:'Active', photo:'' }
-  ];
+  const candidates = transferCandidates || []
   const initials = n => n.split(' ').map(w => w[0]).join('').slice(0,2).toUpperCase();
 
   /* Punishments used by the "Edit Punishment" forms. Keep the ids (1-4) matching the
@@ -77,8 +72,7 @@
             <input
     type="hidden"
     name="rules[<%= index %>][id]"
-    value="<%= rule._id %>"
->
+    value="<%= rule._id %>">
 
             <span class="rl-num"><%= index + 1 %></span>
 
@@ -171,7 +165,16 @@
     <div class="rl-card-body">
      <div class="rl-role" id="chairman-card">
       <div class="rl-role-top">
-       <span class="rl-crown"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5zM5.5 20.5h13V22h-13z"/></svg></span>
+     <span class="rl-dialog-ic">
+    <% if (chama.chairman.profilePicture) { %>
+        <img src="<%= chama.chairman.profilePicture %>" alt="Chairman" class="r1-chairman-photo">
+    <% } else { %>
+        <span class="rl-crown">
+            <%= chama.chairman.fullname.substring(0,2).toUpperCase() %>
+        </span>
+    <% } %>
+</span>
+    
        <div class="rl-role-t"><h3>Chairman</h3></div>
        <span class="rl-assigned">1 Assigned</span>
       </div>
@@ -200,16 +203,16 @@
     <a href="#chairman-card" class="rl-modal-bg" aria-label="Close form"></a>
     <div class="rl-dialog">
      <div class="rl-dialog-head">
-      <span class="rl-dialog-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5zM5.5 20.5h13V22h-13z"/></svg></span>
+      <span class="rl-dialog-ic"><img src="<%=chama.chairman.profilePicture || '/assets/images/default-profile.png' %>" alt="chairman-profile" class="r1-chairman-photo"><</span>
       <div><h2 id="tc-title">Transfer Chairman Position</h2><p>Select an existing chama member to take over the chairman responsibilities.</p></div>
       <a href="#chairman-card" class="rl-x" aria-label="Close">&times;</a>
      </div>
 
-     <form action="/rules/transfer-chairman" method="POST" class="rl-tc-form">
+     <form action="/manager/<%= chama._id %>/rules/change-chairman" method="POST" class="rl-tc-form">
       <p class="rl-tc-label">Select new chairman <span><%= candidates.length %> eligible members</span></p>
       <div class="rl-tc-list">
        <% candidates.forEach(function(m, i){ %>
-        <input type="radio" class="rl-radio" name="newChairman" id="tc-<%= m.id %>" value="<%= m.id %>" <%= i === 0 ? 'required' : '' %>>
+        <input type="radio" class="rl-radio" name="newChairman" id="tc-<%= m.id %>" value="<%= m.id %>" >
         <label for="tc-<%= m.id %>" class="rl-tc-row">
          <span class="rl-tc-av"><% if (m.photo) { %><img src="<%= m.photo %>" alt="<%= m.name %>"><% } else { %><%= initials(m.name) %><% } %></span>
          <span class="rl-tc-info"><b><%= m.name %></b><small><%= m.no %> &middot; Member since <%= m.since %><% if (m.role !== 'Member') { %> &middot; <%= m.role %><% } %></small></span>
@@ -224,7 +227,7 @@
        <textarea id="tc-reason" name="reason" rows="3" maxlength="300" placeholder="e.g. Chairman stepping down, group-agreed leadership change, or chairman unable to continue."></textarea>
       </div>
 
-      <p class="rl-tc-note">Prototype only: confirming does not change anyone's role yet.</p>
+     
 
       <div class="rl-tc-actions">
        <a href="#chairman-card" class="rl-btn rl-btn-light">Cancel</a>
@@ -402,6 +405,12 @@ if( errorMessage === 'rules-not-found') {
 if( errorMessage === 'invalid-rule') {
     showMessage('Invalid rule provided.', 'error');
 }
+
+if( errorMessage === 'reason-too-long') {
+    showMessage('the transfer reason cannot exceed 300 characters', 'error');
+}
+
+
 
 
 

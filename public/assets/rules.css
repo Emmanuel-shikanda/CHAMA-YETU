@@ -6,6 +6,13 @@
    ========================================================== */
 /* EMPTY RULES STATE */
 
+.r1-chairman-photo{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    object-fit:cover;
+    display:block;
+}
 
 .rl-delete-form {
     display: inline-flex;
@@ -279,7 +286,7 @@
 .rules-page .rl-modal:target .rl-dialog{ transform:none; }
 
 .rules-page .rl-dialog-head{ display:flex; align-items:flex-start; gap:14px; padding:20px 22px 16px; border-bottom:1px solid var(--border); background:linear-gradient(90deg,#e4f6ea,#fff); }
-.rules-page .rl-dialog-ic{ width:42px; height:42px; border-radius:12px; background:var(--rl-dark); color:#fff; display:grid; place-items:center; flex:none; }
+.rules-page .rl-dialog-ic{ width:42px; height:42px; border-radius:12px; background:none; color:#fff; display:grid; place-items:center; flex:none; }
 .rules-page .rl-dialog-head h2{ font-size:18px; font-weight:700; color:#0b3d1f; }
 .rules-page .rl-dialog-head p{ font-size:12.5px; color:#5b6b61; margin-top:3px; }
 .rules-page .rl-dialog-head > div{ flex:1; min-width:0; }
@@ -370,3 +377,17 @@
 .rules-page .rl-fm-field textarea:focus{ border-color:var(--green); background:#fff; box-shadow:0 0 0 3px rgba(22,163,74,.12); }
 .rules-page .rl-fm + .rl-tc-actions{ margin-top:20px; }
 
+.rules-page .rl-chairman-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #d6f1e0;
+    color: #087c38;
+    font-size: 17px;
+    font-weight: 700;
+    text-transform: uppercase;
+    flex-shrink: 0;
+}

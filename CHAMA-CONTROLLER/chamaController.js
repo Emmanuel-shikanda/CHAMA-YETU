@@ -2,7 +2,7 @@ let chamaModel = require('../model/chamaModel');
 
 let members= require('../model/chamaMemberModel');
 
-let notificationModel = require('../model/notificationsModule')
+
 
 
 module.exports.chama_get  = async  function(req,res){
@@ -18,19 +18,6 @@ let pendingMembers = await members.countDocuments({
   status:'pending'
 })
 
-
-
-
-let unread = await notificationModel.countDocuments({
-    recipient:res.locals.user._id,
-    isRead:false,
-    $or:[
-        {chama:selectedChama._id},
-        {chama:{$exists:false}}
-    ]
-});
-
-let unreadCount = unread;
 
  let totalMembers = await members.countDocuments({
     chama:chamaId,
@@ -50,7 +37,6 @@ return res.render('manager',{
 user:res.locals.user,
 chama:selectedChama,
 totalMembers:totalMembers,
-unreadCount:unreadCount,
 pendingMembers:pendingMembers
 })
 
