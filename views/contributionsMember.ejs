@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHAMA-YETU | My Contributions</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/manager.css">
+<link rel="stylesheet" href="/assets/dashSide.css">
+<link rel="stylesheet" href="/assets/members.css">
+<link rel="stylesheet" href="/assets/contributions.css">
+<link rel="stylesheet" href="/assets/contributionMembers.css">
+<link rel="stylesheet" href="/assets/logout-modal.css">
+<link rel="stylesheet" href="/assets/sidebar.css">
+</head>
+<body>
+<div class="app">
+
+  <%- include('partials/dashSide', { activePage: 'contributions' }) %>
+
+ <div class="main">
+  <%- include('partials/navbar') %>
+
+  <main class="members-page contrib-page dashboard">
+   <!-- Steps for the contribute pop-ups (CSS only). Keep these radios before the card and the pop-ups. -->
+   <input type="radio" name="cx-step" id="cx-s-closed" class="cx-step" checked>
+   <input type="radio" name="cx-step" id="cx-s-form" class="cx-step">
+   <input type="radio" name="cx-step" id="cx-s-prompt" class="cx-step">
+
+   <div class="head"><div><h1>Contributions</h1></div></div>
+
+   <!-- SUMMARY CARDS (dummy data) -->
+   <section class="cx-stats">
+    <article class="cx-stat">
+     <div class="cx-stat-top"><span class="cx-label">Required<br>So Far</span><i class="cx-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg></i></div>
+     <b class="cx-amt">KES 45,000</b><small class="cx-sub">3 rounds × KES 15,000</small>
+    </article>
+    <article class="cx-stat cx-strong">
+     <div class="cx-stat-top"><span class="cx-label">Total<br>Paid</span><i class="cx-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M16 15h2"/></svg></i></div>
+     <b class="cx-amt cx-g">KES 40,000</b><small class="cx-sub cx-chip cx-chip-g">88.9% paid</small>
+    </article>
+    <article class="cx-stat cx-red">
+     <div class="cx-stat-top"><span class="cx-label">Balance Due</span><i class="cx-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i></div>
+     <b class="cx-amt cx-r">KES 5,000</b><small class="cx-sub cx-chip cx-chip-r">Round 3 partly paid</small>
+    </article>
+    <article class="cx-stat">
+     <div class="cx-stat-top"><span class="cx-label">Current Cycle</span><i class="cx-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 1-15.5 6.2M3 12A9 9 0 0 1 18.5 5.8M18 2v4h-4M6 22v-4h4"/></svg></i></div>
+     <b class="cx-amt">Round 3 of 5</b><small class="cx-sub">Due 28 Nov 2026</small>
+    </article>
+   </section>
+
+   <!-- Phones only: dots that follow the swipe of the four cards above -->
+   <div class="cx-nav" aria-hidden="true">
+    <span class="cx-nav-dot"></span>
+    <span class="cx-nav-dot"></span>
+    <span class="cx-nav-dot"></span>
+    <span class="cx-nav-dot"></span>
+   </div>
+
+   <!-- CONTRIBUTE NOW (dummy data) -->
+   <section class="cx-pay-card">
+    <span class="cx-pay-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M16 15h2"/></svg></span>
+    <div class="cx-pay-text">
+     <span class="cx-st cx-st-partial">Contribution not complete</span>
+     <h2>You need to contribute <b>KES 5,000</b> for Round 3</h2>
+     <p>Your contribution for this round is KES 15,000. You have paid KES 10,000 so far. Please pay the balance by <b>28 Nov 2026</b>.</p>
+    </div>
+    <div class="cx-pay-act">
+     <label for="cx-s-form" class="cx-pay-btn" role="button" tabindex="0">Contribute</label>
+     <small>Pay with <b>M-Pesa</b></small>
+    </div>
+   </section>
+
+   <!-- THIS ROUND PROGRESS -->
+   <section class="cx-card cx-progress">
+    <div class="cx-card-head">
+     <h2>My Round 3 Progress</h2>
+     <span class="cx-st cx-st-partial">Partial</span>
+    </div>
+    <div class="cx-bar-wrap">
+     <div class="cx-bar" role="progressbar" aria-valuenow="67" aria-valuemin="0" aria-valuemax="100" aria-label="Round 3 contribution progress"><span style="width:67%"></span></div>
+     <p class="cx-bar-text"><b>KES 10,000</b> paid of <b>KES 15,000</b>. Balance <b>KES 5,000</b> due by 28 Nov 2026.</p>
+    </div>
+   </section>
+
+   <!-- MY CONTRIBUTION STATUS BY ROUND -->
+   <section class="cx-card">
+    <div class="cx-card-head">
+     <h2>My Contribution Status</h2>
+    </div>
+    <table class="cx-table">
+     <thead><tr><th>ROUND</th><th>DUE DATE</th><th>REQUIRED AMOUNT</th><th>PAID AMOUNT</th><th>BALANCE</th><th>STATUS</th></tr></thead>
+     <tbody>
+      <tr><td><b>Round 1</b></td><td class="cx-muted">28 Sep 2026</td><td class="cx-money">KES 15,000</td><td class="cx-money">KES 15,000</td><td class="cx-money">KES 0</td><td><span class="cx-st cx-st-paid">Paid</span></td></tr>
+      <tr><td><b>Round 2</b></td><td class="cx-muted">28 Oct 2026</td><td class="cx-money">KES 15,000</td><td class="cx-money">KES 15,000</td><td class="cx-money">KES 0</td><td><span class="cx-st cx-st-paid">Paid</span></td></tr>
+      <tr class="cx-row-now"><td><b>Round 3</b> <em class="cx-now">Current</em></td><td class="cx-muted">28 Nov 2026</td><td class="cx-money">KES 15,000</td><td class="cx-money">KES 10,000</td><td class="cx-money">KES 5,000</td><td><span class="cx-st cx-st-partial">Partial</span></td></tr>
+      <tr><td><b>Round 4</b></td><td class="cx-muted">28 Dec 2026</td><td class="cx-money">KES 15,000</td><td class="cx-money">KES 0</td><td class="cx-money">KES 15,000</td><td><span class="cx-st cx-st-upcoming">Upcoming</span></td></tr>
+      <tr><td><b>Round 5</b></td><td class="cx-muted">28 Jan 2027</td><td class="cx-money">KES 15,000</td><td class="cx-money">KES 0</td><td class="cx-money">KES 15,000</td><td><span class="cx-st cx-st-upcoming">Upcoming</span></td></tr>
+     </tbody>
+    </table>
+   </section>
+
+   <!-- MY PAYMENT HISTORY -->
+   <section class="cx-card cx-last">
+    <div class="cx-card-head">
+     <h2>My Payment History</h2>
+    </div>
+    <table class="cx-table">
+     <thead><tr><th>REFERENCE</th><th>ROUND</th><th>AMOUNT</th><th>METHOD</th><th>DATE</th><th>STATUS</th></tr></thead>
+     <tbody>
+      <tr><td class="cx-ref">SKL4P9A2TQ</td><td class="cx-muted">Round 3</td><td class="cx-money">KES 10,000</td><td class="cx-muted">M-Pesa</td><td class="cx-muted">21 Nov 2026</td><td><span class="cx-st cx-st-paid">Confirmed</span></td></tr>
+      <tr><td class="cx-ref">SJA7M2K8WD</td><td class="cx-muted">Round 2</td><td class="cx-money">KES 15,000</td><td class="cx-muted">M-Pesa</td><td class="cx-muted">26 Oct 2026</td><td><span class="cx-st cx-st-paid">Confirmed</span></td></tr>
+      <tr><td class="cx-ref">SIF3C6R1NB</td><td class="cx-muted">Round 1</td><td class="cx-money">KES 15,000</td><td class="cx-muted">M-Pesa</td><td class="cx-muted">26 Sep 2026</td><td><span class="cx-st cx-st-paid">Confirmed</span></td></tr>
+     </tbody>
+    </table>
+   </section>
+
+   <!-- POP-UP 1: contribution form (M-Pesa only) -->
+   <div class="cx-modal cx-modal-form" role="dialog" aria-modal="true" aria-labelledby="cx-form-title">
+    <label for="cx-s-closed" class="cx-backdrop" aria-label="Close"></label>
+    <div class="cx-dialog">
+     <label for="cx-s-closed" class="cx-x" role="button" aria-label="Close">&times;</label>
+     <h2 id="cx-form-title">Make a Contribution</h2>
+     <p class="cx-d-sub">Round 3 of 5 &middot; Balance due <b>KES 5,000</b></p>
+
+     <div class="cx-method"><span class="cx-method-badge">M-PESA</span><span>Payment method</span></div>
+
+     <!-- Design only: a plain box. Backend: make this a real <form action="..." method="POST"> -->
+     <div class="cx-form">
+      <div class="cx-field">
+       <label for="cx-amount">Amount to contribute (KES)</label>
+       <input type="number" id="cx-amount" name="amount" min="1" step="1" value="5000" inputmode="numeric" required>
+       <small>You can pay the full balance or a part of it.</small>
+      </div>
+      <div class="cx-field">
+       <label for="cx-phone">M-Pesa phone number</label>
+       <input type="tel" id="cx-phone" name="phone" value="0712345678" inputmode="tel" pattern="^(\+254|0)[17][0-9]{8}$|^\+254 ?[17][0-9]{2} ?[0-9]{3} ?[0-9]{3}$" required>
+       <small>An M-Pesa prompt will be sent to this number.</small>
+      </div>
+      <div class="cx-actions">
+       <label for="cx-s-closed" class="cx-cancel" role="button">Cancel</label>
+       <!-- Design only: this label shows the prompt screen. Replace it with <button type="submit" class="cx-go">Pay with M-Pesa</button> -->
+       <label for="cx-s-prompt" class="cx-go" role="button">Pay with M-Pesa</label>
+      </div>
+     </div>
+    </div>
+   </div>
+
+   <!-- POP-UP 2: the M-Pesa prompt (shown after the form is sent) -->
+   <div class="cx-modal cx-modal-prompt" role="dialog" aria-modal="true" aria-labelledby="cx-prompt-title">
+    <label for="cx-s-closed" class="cx-backdrop" aria-label="Close"></label>
+    <div class="cx-dialog cx-dialog-center">
+     <label for="cx-s-closed" class="cx-x" role="button" aria-label="Close">&times;</label>
+     <span class="cx-phone-ring"><span class="cx-phone-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span></span>
+     <h2 id="cx-prompt-title">Check your phone</h2>
+     <p class="cx-d-sub">We sent an M-Pesa prompt to <b>0712 345 678</b> for <b>KES 5,000</b>.</p>
+     <ol class="cx-steps">
+      <li><span>1</span>Open the M-Pesa message on your phone</li>
+      <li><span>2</span>Enter your M-Pesa PIN</li>
+      <li><span>3</span>Wait for the confirmation message</li>
+     </ol>
+     <p class="cx-wait"><i class="cx-dots"><b></b><b></b><b></b></i> Waiting for your payment</p>
+     <div class="cx-actions cx-actions-center">
+      <label for="cx-s-closed" class="cx-cancel" role="button">Close</label>
+     </div>
+     <small class="cx-d-note">If you did not get the prompt, close this and try again.</small>
+    </div>
+   </div>
+  </main>
+ </div>
+</div>
+<%- include('partials/logoout-modal') %>
+<script src="/assets/logoutModal.js"></script>
+</body>
+</html>

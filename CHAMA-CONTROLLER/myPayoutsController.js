@@ -52,3 +52,78 @@ return res.status(500).send('errro occured');
 
 
 }
+
+module.exports.membersPayouts_get = async function(req,res){
+let membership = await chamaMemberModel.findOne({
+user:res.locals.user._id,
+chama:req.params.id
+
+})
+
+    res.render('membersPayouts', {
+        chama: res.locals.chama,
+        user: res.locals.user,
+        membership:membership,
+
+        pot: 'KES 9,000',
+        round: 2,
+        totalRounds: 12,
+        nextRecipient: 'John Doe',
+        payoutDate: '25 Dec 2026',
+
+        slots: [
+            {
+                slot: 1,
+                name: 'John Doe',
+                status: 'paid',
+                amount: 'KES 9,000',
+                photo: '',
+                isMe: false
+            },
+            {
+                slot: 2,
+                name: 'Your Name',
+                status: 'current',
+                amount: 'KES 9,000',
+                photo: '',
+                isMe: true
+            },
+            {
+                slot: 3,
+                name: 'Jane Doe',
+                status: 'upcoming',
+                amount: 'KES 9,000',
+                photo: '',
+                isMe: false
+            }
+        ]
+    });
+};
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

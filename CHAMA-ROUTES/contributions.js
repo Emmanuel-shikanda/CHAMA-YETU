@@ -4,6 +4,8 @@ let contributions = Route();
 
 let contributionsController = require('../CHAMA-CONTROLLER/contributionsController');
 
+let activeMembers = require('../middleware/activeMember')
+
 
 let {routerProtection,checkUser} = require('../middleware/routerprotection');
 
@@ -18,6 +20,8 @@ contributions.get('/manager/:id/contributions',routerProtection,checkUser,chairm
 contributions.post('/contributions',contributionsController.contributions_post);
 
 
+
+contributions.get('/dashMember/:id/memberPortal/:membershipId/contributions',routerProtection,checkUser,activeMembers,contributionsController.membercontributions_get)
 
 
 

@@ -1,0 +1,169 @@
+/* CHAMA-YETU: Contributions (member view). Load AFTER /assets/contributions.css
+   Adds only what the member page needs. */
+
+/* round progress bar */
+.contrib-page .cx-bar-wrap{ padding:4px 8px 16px; }
+.contrib-page .cx-bar{ height:10px; background:#e3f9ec; border-radius:99px; overflow:hidden; }
+.contrib-page .cx-bar span{ display:block; height:100%; background:linear-gradient(90deg,#16A34A,#15803d); border-radius:99px; }
+.contrib-page .cx-bar-text{ margin:10px 0 0; font-size:12.5px; color:#64748b; line-height:1.5; }
+.contrib-page .cx-bar-text b{ color:#0f172a; }
+.contrib-page .cx-progress{ padding-bottom:0; }
+
+/* upcoming rounds */
+.contrib-page .cx-st-upcoming{ background:#e6f4fd; color:#0284c7; }
+
+/* current round row + tag */
+.contrib-page .cx-table tbody tr.cx-row-now{ background:#f1faf4; }
+.contrib-page .cx-now{
+  font-style:normal; font-size:10.5px; font-weight:700; color:#fff; background:#15803d;
+  border-radius:99px; padding:2px 8px; margin-left:6px; vertical-align:middle;
+}
+
+/* M-Pesa reference */
+.contrib-page .cx-table .cx-ref{ font-family:ui-monospace,Consolas,monospace; font-size:12px; color:#334155; }
+
+@media (max-width:560px){
+  .contrib-page .cx-bar-wrap{ padding:4px 4px 14px; }
+}
+
+
+/* ==========================================================
+   CONTRIBUTE NOW: card + M-Pesa form + phone prompt (no JavaScript)
+   ========================================================== */
+.contrib-page .cx-step{ position:absolute; width:0; height:0; opacity:0; pointer-events:none; }
+
+/* ----- the "you need to contribute" card ----- */
+.contrib-page .cx-pay-card{
+  display:flex; align-items:center; gap:18px; flex-wrap:wrap; min-width:0; margin:0 0 20px; padding:20px 22px;
+  background:linear-gradient(135deg, rgba(236,253,243,.95), rgba(255,255,255,.8));
+  -webkit-backdrop-filter:blur(14px) saturate(160%); backdrop-filter:blur(14px) saturate(160%);
+  border:1px solid #bbf0cf; border-radius:16px;
+  box-shadow:0 8px 28px rgba(15,42,26,.08), inset 0 1px 0 rgba(255,255,255,.8);
+}
+.contrib-page .cx-pay-ic{ flex:none; width:52px; height:52px; border-radius:14px; display:grid; place-items:center; background:#d3f3e0; color:#15803d; }
+.contrib-page .cx-pay-text{ flex:1; min-width:220px; }
+.contrib-page .cx-pay-text h2{ margin:10px 0 0; font-size:17px; font-weight:700; color:#0f172a; line-height:1.35; }
+.contrib-page .cx-pay-text h2 b{ color:#15803d; }
+.contrib-page .cx-pay-text p{ margin:6px 0 0; font-size:12.5px; line-height:1.6; color:#64748b; }
+.contrib-page .cx-pay-text p b{ color:#0f172a; }
+.contrib-page .cx-pay-act{ flex:none; display:flex; flex-direction:column; align-items:center; gap:6px; }
+.contrib-page .cx-pay-act small{ font-size:11px; color:#64748b; }
+.contrib-page .cx-pay-act small b{ color:#15803d; }
+.contrib-page .cx-pay-btn{
+  display:inline-block; cursor:pointer; padding:13px 34px; font-size:14px; font-weight:700; color:#fff;
+  background:#16A34A; border-radius:12px; box-shadow:0 4px 12px rgba(22,163,74,.28); transition:background .2s ease, transform .2s ease;
+}
+.contrib-page .cx-pay-btn:hover{ background:#15803d; transform:translateY(-1px); }
+
+/* ----- pop-ups ----- */
+.cx-modal{ display:none; position:fixed; inset:0; z-index:1000; align-items:center; justify-content:center; padding:16px; }
+#cx-s-form:checked ~ .cx-modal-form,
+#cx-s-prompt:checked ~ .cx-modal-prompt{ display:flex; }
+body:has(#cx-s-form:checked), body:has(#cx-s-prompt:checked){ overflow:hidden; }
+.cx-backdrop{ position:absolute; inset:0; background:rgba(15,23,42,.45); cursor:default; }
+.cx-dialog{
+  position:relative; width:100%; max-width:440px; max-height:calc(100vh - 32px); max-height:calc(100dvh - 32px); overflow-y:auto;
+  padding:26px 24px 22px; border-radius:18px; background:#fff; border:1px solid #bbf0cf;
+  box-shadow:0 18px 50px rgba(15,42,26,.28); color:#0f172a;
+  font-family:"Plus Jakarta Sans","Segoe UI",Arial,sans-serif; animation:cx-in .2s ease-out;
+}
+@keyframes cx-in{ from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:none; } }
+.cx-dialog *{ box-sizing:border-box; }
+.cx-dialog h2{ margin:0; padding-right:34px; font-size:19px; font-weight:700; }
+.cx-d-sub{ margin:6px 0 0; font-size:13px; color:#64748b; line-height:1.5; }
+.cx-d-sub b{ color:#0f172a; }
+.cx-x{ position:absolute; top:14px; right:14px; width:30px; height:30px; display:grid; place-items:center; cursor:pointer; font-size:22px; line-height:1; color:#475569; background:#eef0f6; border-radius:50%; }
+.cx-x:hover{ background:#ecfdf3; color:#15803d; }
+
+.cx-method{ display:flex; align-items:center; gap:10px; margin:16px 0 0; padding:10px 12px; font-size:12.5px; color:#475569; background:#ecfdf3; border:1px solid #bbf0cf; border-radius:10px; }
+.cx-method-badge{ font-size:12px; font-weight:800; letter-spacing:.04em; color:#fff; background:#16A34A; border-radius:6px; padding:3px 9px; }
+
+.cx-form{ display:flex; flex-direction:column; gap:14px; margin-top:16px; }
+.cx-field label{ display:block; margin-bottom:6px; font-size:12.5px; font-weight:600; }
+.cx-field input{ width:100%; padding:11px 14px; font:inherit; font-size:14px; color:#0f172a; background:#fff; border:1px solid #dfe3ea; border-radius:10px; outline:0; }
+.cx-field input:focus{ border-color:#16A34A; box-shadow:0 0 0 3px rgba(22,163,74,.15); }
+.cx-field small{ display:block; margin-top:5px; font-size:11.5px; color:#64748b; }
+.cx-actions{ display:flex; justify-content:flex-end; gap:10px; margin-top:4px; }
+.cx-actions-center{ justify-content:center; }
+.cx-cancel{ cursor:pointer; padding:11px 18px; font-size:13.5px; font-weight:600; color:#334155; background:#fff; border:1px solid #dfe3ea; border-radius:10px; }
+.cx-cancel:hover{ background:#f6f7fa; }
+.cx-go{ cursor:pointer; padding:11px 20px; font-size:13.5px; font-weight:700; color:#fff; background:#16A34A; border:0; border-radius:10px; transition:background .2s ease; }
+.cx-go:hover{ background:#15803d; }
+
+/* ----- phone prompt screen ----- */
+.cx-dialog-center{ text-align:center; }
+.cx-dialog-center h2{ padding-right:0; margin-top:16px; }
+.cx-phone-ring{ position:relative; display:inline-grid; place-items:center; width:84px; height:84px; margin-top:6px; }
+.cx-phone-ring::before{ content:""; position:absolute; inset:0; border-radius:50%; background:#d3f3e0; animation:cx-pulse 1.8s ease-out infinite; }
+.cx-phone-ic{ position:relative; width:64px; height:64px; border-radius:50%; display:grid; place-items:center; background:#16A34A; color:#fff; }
+@keyframes cx-pulse{ 0%{ transform:scale(.8); opacity:.9; } 100%{ transform:scale(1.25); opacity:0; } }
+
+.cx-steps{ list-style:none; margin:18px 0 0; padding:0; display:flex; flex-direction:column; gap:10px; text-align:left; }
+.cx-steps li{ display:flex; align-items:center; gap:12px; font-size:13px; color:#334155; padding:10px 12px; background:#f7faf8; border:1px solid #eef0f4; border-radius:10px; }
+.cx-steps li span{ flex:none; width:24px; height:24px; border-radius:50%; display:grid; place-items:center; font-size:12px; font-weight:700; color:#15803d; background:#d3f3e0; }
+.cx-wait{ display:flex; justify-content:center; align-items:center; gap:10px; margin:16px 0 0; font-size:12.5px; font-weight:600; color:#15803d; }
+.cx-dots{ display:inline-flex; gap:4px; }
+.cx-dots b{ width:7px; height:7px; border-radius:50%; background:#16A34A; animation:cx-blink 1.2s ease-in-out infinite; }
+.cx-dots b:nth-child(2){ animation-delay:.2s; } .cx-dots b:nth-child(3){ animation-delay:.4s; }
+@keyframes cx-blink{ 0%,80%,100%{ opacity:.25; } 40%{ opacity:1; } }
+.cx-d-note{ display:block; margin-top:14px; font-size:11.5px; color:#64748b; }
+.cx-dialog-center .cx-actions{ margin-top:18px; }
+
+@media (max-width:560px){
+  .contrib-page .cx-pay-card{ padding:16px; }
+  .contrib-page .cx-pay-act{ width:100%; }
+  .contrib-page .cx-pay-btn{ width:100%; text-align:center; }
+  .cx-dialog{ padding:22px 16px 18px; }
+  .cx-field input{ font-size:16px; }          /* stops iPhone zoom */
+  .cx-actions{ flex-direction:column-reverse; }
+  .cx-cancel, .cx-go{ width:100%; text-align:center; }
+}
+@media (prefers-reduced-motion:reduce){
+  .cx-dialog, .cx-phone-ring::before, .cx-dots b{ animation:none; }
+  .contrib-page .cx-pay-btn{ transition:none; }
+}
+
+
+/* ==========================================================
+   PHONE ONLY: summary cards swipe one at a time, with dots
+   (desktop and tablet are not changed)
+   ========================================================== */
+.contrib-page .cx-nav{ display:none; }
+
+@media (max-width:560px){
+  .contrib-page{ min-width:0; }
+
+  .contrib-page .cx-stats{
+    display:flex; flex-wrap:nowrap; gap:12px;
+    width:100%; max-width:100%; min-width:0; margin:0 0 8px;
+    overflow-x:auto; overflow-y:hidden;
+    scroll-snap-type:x mandatory; overscroll-behavior-x:contain;
+    -webkit-overflow-scrolling:touch; scrollbar-width:none;
+  }
+  .contrib-page .cx-stats::-webkit-scrollbar{ display:none; }
+  .contrib-page .cx-stats .cx-stat{
+    flex:0 0 100%; min-width:0;
+    scroll-snap-align:start; scroll-snap-stop:always;
+  }
+
+  /* dots show only where the browser can move them with CSS */
+  @supports (animation-timeline: --a) and (timeline-scope: --a){
+    .contrib-page{ timeline-scope:--cx-stats; }
+    .contrib-page .cx-stats{ scroll-timeline:--cx-stats inline; }
+    .contrib-page .cx-nav{ display:flex; justify-content:center; align-items:center; gap:8px; margin:0 0 20px; }
+    .contrib-page .cx-nav-dot{
+      width:8px; height:8px; border-radius:8px; background:#bbf0cf;
+      animation:linear both; animation-timeline:--cx-stats;
+    }
+    .contrib-page .cx-nav-dot:nth-child(1){ animation-name:cx-n1; }
+    .contrib-page .cx-nav-dot:nth-child(2){ animation-name:cx-n2; }
+    .contrib-page .cx-nav-dot:nth-child(3){ animation-name:cx-n3; }
+    .contrib-page .cx-nav-dot:nth-child(4){ animation-name:cx-n4; }
+  }
+}
+
+/* each dot is active for its own part of the swipe (0% = first card, 100% = last) */
+@keyframes cx-n1{ 0%,16.6%{ width:20px; background:#16A34A; } 16.7%,100%{ width:8px; background:#bbf0cf; } }
+@keyframes cx-n2{ 0%,16.6%{ width:8px; background:#bbf0cf; } 16.7%,50%{ width:20px; background:#16A34A; } 50.1%,100%{ width:8px; background:#bbf0cf; } }
+@keyframes cx-n3{ 0%,50%{ width:8px; background:#bbf0cf; } 50.1%,83.3%{ width:20px; background:#16A34A; } 83.4%,100%{ width:8px; background:#bbf0cf; } }
+@keyframes cx-n4{ 0%,83.3%{ width:8px; background:#bbf0cf; } 83.4%,100%{ width:20px; background:#16A34A; } }

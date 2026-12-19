@@ -635,3 +635,159 @@
         grid-template-columns: minmax(0, 1fr);
     }
 }
+
+/* ==========================================================
+   REQUEST TO LEAVE CHAMA (member profile)
+   Paste at the bottom of assets/Myprofile.css
+   ========================================================== */
+.profile-page .lv-card{
+  padding:0; overflow:hidden;
+  background:linear-gradient(135deg, rgba(236,253,243,.85), rgba(255,255,255,.7));
+  -webkit-backdrop-filter:blur(14px) saturate(160%);
+  backdrop-filter:blur(14px) saturate(160%);
+  border:1px solid rgba(22,163,74,.2);
+  box-shadow:0 8px 28px rgba(15,42,26,.08), inset 0 1px 0 rgba(255,255,255,.8);
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .profile-page .lv-card{ background:#f4fcf7; }
+}
+
+.profile-page .lv-box > summary{
+  list-style:none; cursor:pointer; display:flex; align-items:center; gap:14px; padding:16px 20px;
+}
+.profile-page .lv-box > summary::-webkit-details-marker{ display:none; }
+.profile-page .lv-box > summary:focus-visible{ outline:2px solid #16a34a; outline-offset:-2px; border-radius:14px; }
+
+.profile-page .lv-ic{
+  flex:none; width:40px; height:40px; border-radius:50%; display:grid; place-items:center;
+  background:#dff5e7; color:#15803d;
+}
+.profile-page .lv-title{ flex:1; min-width:0; }
+.profile-page .lv-title b{ display:block; font-size:15px; font-weight:700; color:#0f172a; }
+.profile-page .lv-title small{ display:block; margin-top:2px; font-size:12.5px; color:#64748b; }
+.profile-page .lv-chev{ flex:none; color:#16a34a; transition:transform .25s ease; }
+.profile-page .lv-box[open] .lv-chev{ transform:rotate(180deg); }
+
+.profile-page .lv-status{ flex:none; font-size:11.5px; font-weight:700; padding:3px 10px; border-radius:99px; border:1px solid; }
+.profile-page .lv-pending{ background:#fff4e0; color:#b76e00; border-color:#f5d49a; }
+.profile-page .lv-approved{ background:#ecfdf3; color:#15803d; border-color:#bbf0cf; }
+.profile-page .lv-rejected{ background:#f1f3f7; color:#475569; border-color:#dfe3ea; }
+
+.profile-page .lv-body{ padding:4px 20px 20px; border-top:1px solid rgba(22,163,74,.15); animation:lv-in .22s ease-out; }
+@keyframes lv-in{ from{ opacity:0; transform:translateY(-6px); } to{ opacity:1; transform:none; } }
+.profile-page .lv-desc{ margin:14px 0 0; font-size:13px; line-height:1.6; color:#334155; }
+
+.profile-page .lv-note{
+  display:flex; align-items:flex-start; gap:8px; margin:12px 0 0; padding:10px 12px;
+  font-size:12.5px; line-height:1.5; color:#15803d;
+  background:rgba(236,253,243,.9); border:1px solid #bbf0cf; border-radius:10px;
+}
+.profile-page .lv-note svg{ flex:none; margin-top:2px; }
+
+.profile-page .lv-msg{ margin:12px 0 0; padding:10px 12px; font-size:12.5px; line-height:1.5; border-radius:10px; border:1px solid; }
+.profile-page .lv-msg-pending{ background:#fff4e0; color:#92580a; border-color:#f5d49a; }
+.profile-page .lv-msg-approved{ background:#ecfdf3; color:#15803d; border-color:#bbf0cf; }
+.profile-page .lv-msg-rejected{ background:#f1f3f7; color:#475569; border-color:#dfe3ea; }
+
+.profile-page .lv-form{ display:flex; flex-direction:column; gap:8px; margin-top:16px; }
+.profile-page .lv-form label{ font-size:12.5px; font-weight:600; color:#0f172a; }
+.profile-page .lv-form textarea{
+  width:100%; min-height:100px; resize:vertical; padding:11px 14px;
+  font:inherit; font-size:13.5px; color:#0f172a;
+  background:rgba(255,255,255,.85); border:1px solid #dfe3ea; border-radius:10px; outline:0;
+}
+.profile-page .lv-form textarea:focus{ border-color:#16a34a; box-shadow:0 0 0 3px rgba(22,163,74,.15); background:#fff; }
+.profile-page .lv-btn{
+  align-self:flex-start; margin-top:4px; padding:11px 20px; cursor:pointer;
+  font:inherit; font-size:13.5px; font-weight:600; color:#fff;
+  background:#16a34a; border:0; border-radius:10px; transition:background .2s ease;
+}
+.profile-page .lv-btn:hover{ background:#15803d; }
+.profile-page .lv-btn:focus-visible{ outline:2px solid #15803d; outline-offset:2px; }
+
+@media (max-width:560px){
+  .profile-page .lv-box > summary{ padding:14px; gap:10px; }
+  .profile-page .lv-body{ padding:4px 14px 16px; }
+  .profile-page .lv-form textarea{ font-size:16px; }   /* stops iPhone zoom */
+  .profile-page .lv-btn{ width:100%; align-self:stretch; }
+}
+@media (prefers-reduced-motion:reduce){
+  .profile-page .lv-chev{ transition:none; }
+  .profile-page .lv-body{ animation:none; }
+}
+/* ==========================================================
+   LEAVE CHAMA (member profile): card + pop-up form
+   ========================================================== */
+.profile-page .lv-toggle{ position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; }
+.profile-page .lv-toggle:focus-visible ~ .lv-card .lv-open{ outline:2px solid #15803d; outline-offset:2px; }
+
+/* ----- the card with the button ----- */
+.profile-page .lv-card{
+  display:flex; align-items:center; gap:16px; flex-wrap:wrap; padding:18px 20px;
+  background:linear-gradient(135deg, rgba(236,253,243,.85), rgba(255,255,255,.7));
+  -webkit-backdrop-filter:blur(14px) saturate(160%); backdrop-filter:blur(14px) saturate(160%);
+  border:1px solid rgba(22,163,74,.2);
+  box-shadow:0 8px 28px rgba(15,42,26,.08), inset 0 1px 0 rgba(255,255,255,.8);
+}
+.profile-page .lv-ic{ flex:none; width:44px; height:44px; border-radius:50%; display:grid; place-items:center; background:#dff5e7; color:#15803d; }
+.profile-page .lv-text{ flex:1; min-width:220px; }
+.profile-page .lv-text h2{ margin:0; font-size:15px; font-weight:700; color:#0f172a; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.profile-page .lv-text p{ margin:4px 0 0; font-size:12.5px; line-height:1.55; color:#64748b; }
+.profile-page .lv-open{
+  flex:none; cursor:pointer; padding:11px 20px; font-size:13.5px; font-weight:600; color:#15803d;
+  background:#fff; border:1px solid #16a34a; border-radius:10px; transition:background .2s ease, color .2s ease;
+}
+.profile-page .lv-open:hover{ background:#16a34a; color:#fff; }
+.profile-page .lv-open-off{ cursor:default; color:#92580a; border-color:#f5d49a; background:#fff4e0; }
+.profile-page .lv-open-off:hover{ background:#fff4e0; color:#92580a; }
+
+.profile-page .lv-status{ font-size:11.5px; font-weight:700; padding:3px 10px; border-radius:99px; border:1px solid; }
+.profile-page .lv-pending{ background:#fff4e0; color:#b76e00; border-color:#f5d49a; }
+.profile-page .lv-approved{ background:#ecfdf3; color:#15803d; border-color:#bbf0cf; }
+.profile-page .lv-rejected{ background:#f1f3f7; color:#475569; border-color:#dfe3ea; }
+.profile-page .lv-text .lv-msg{ display:inline-block; padding:6px 10px; border-radius:8px; border:1px solid; }
+.profile-page .lv-msg-pending{ background:#fff4e0; color:#92580a; border-color:#f5d49a; }
+.profile-page .lv-msg-approved{ background:#ecfdf3; color:#15803d; border-color:#bbf0cf; }
+.profile-page .lv-msg-rejected{ background:#f1f3f7; color:#475569; border-color:#dfe3ea; }
+
+/* ----- the pop-up (opens on top of the page) ----- */
+.lv-modal{ display:none; position:fixed; inset:0; z-index:1000; align-items:center; justify-content:center; padding:16px; }
+.lv-toggle:checked ~ .lv-modal{ display:flex; }
+body:has(.lv-toggle:checked){ overflow:hidden; }
+.lv-backdrop{ position:absolute; inset:0; background:rgba(15,23,42,.45); cursor:default; }
+.lv-dialog{
+  position:relative; width:100%; max-width:480px; max-height:calc(100vh - 32px); max-height:calc(100dvh - 32px); overflow-y:auto;
+  padding:26px 24px 22px; border-radius:16px;
+  background:rgba(255,255,255,.96); border:1px solid rgba(22,163,74,.25);
+  box-shadow:0 18px 50px rgba(15,42,26,.28);
+  font-family:"Plus Jakarta Sans","Segoe UI",Arial,sans-serif; color:#0f172a;
+  animation:lv-in .2s ease-out;
+}
+@keyframes lv-in{ from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:none; } }
+.lv-dialog *{ box-sizing:border-box; }
+.lv-dialog h2{ margin:0; padding-right:36px; font-size:19px; font-weight:700; }
+.lv-x{ position:absolute; top:14px; right:14px; width:30px; height:30px; display:grid; place-items:center; cursor:pointer; font-size:22px; line-height:1; color:#475569; background:#eef0f6; border-radius:50%; }
+.lv-x:hover{ background:#ecfdf3; color:#15803d; }
+.lv-desc{ margin:10px 0 0; font-size:13px; line-height:1.6; color:#334155; }
+.lv-note{ display:flex; align-items:flex-start; gap:8px; margin:12px 0 0; padding:10px 12px; font-size:12.5px; line-height:1.5; color:#15803d; background:#ecfdf3; border:1px solid #bbf0cf; border-radius:10px; }
+.lv-note svg{ flex:none; margin-top:2px; }
+.lv-form{ display:flex; flex-direction:column; gap:8px; margin-top:16px; }
+.lv-form > label{ font-size:12.5px; font-weight:600; }
+.lv-form textarea{ width:100%; min-height:110px; resize:vertical; padding:11px 14px; font:inherit; font-size:13.5px; color:#0f172a; background:#fff; border:1px solid #dfe3ea; border-radius:10px; outline:0; }
+.lv-form textarea:focus{ border-color:#16a34a; box-shadow:0 0 0 3px rgba(22,163,74,.15); }
+.lv-actions{ display:flex; justify-content:flex-end; gap:10px; margin-top:8px; }
+.lv-cancel{ cursor:pointer; padding:11px 18px; font-size:13.5px; font-weight:600; color:#334155; background:#fff; border:1px solid #dfe3ea; border-radius:10px; }
+.lv-cancel:hover{ background:#f6f7fa; }
+.lv-btn{ cursor:pointer; padding:11px 20px; font:inherit; font-size:13.5px; font-weight:600; color:#fff; background:#16a34a; border:0; border-radius:10px; transition:background .2s ease; }
+.lv-btn:hover{ background:red; }
+.lv-btn:focus-visible{ outline:2px solid #15803d; outline-offset:2px; }
+
+@media (max-width:560px){
+  .profile-page .lv-card{ padding:16px 14px; }
+  .profile-page .lv-open{ width:100%; text-align:center; }
+  .lv-dialog{ padding:22px 16px 18px; }
+  .lv-form textarea{ font-size:16px; }   /* stops iPhone zoom */
+  .lv-actions{ flex-direction:column-reverse; }
+  .lv-cancel, .lv-btn{ width:100%; text-align:center; }
+}
+@media (prefers-reduced-motion:reduce){ .lv-dialog{ animation:none; } }

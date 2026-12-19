@@ -1,0 +1,55 @@
+/* ==========================================================
+   CHAMA-YETU: PAYOUTS (member view). Load AFTER /assets/payouts.css
+   Only adds what the member page needs. Scoped to .payouts-page.
+   ========================================================== */
+
+/* "You" tag */
+.payouts-page .po-you{
+  font-style:normal; font-size:10.5px; font-weight:700; letter-spacing:.02em;
+  color:var(--white); background:var(--green-dark); border-radius:99px; padding:2px 9px;
+}
+.payouts-page .po-slot-me .po-you{ position:absolute; top:-9px; left:50%; transform:translateX(-50%); }
+.payouts-page .po-you-inline{ margin-left:2px; }
+
+/* your slot in the progress row and in the table */
+.payouts-page .po-slot-me{ box-shadow:0 0 0 3px rgba(22,163,74,.25), 0 8px 22px rgba(22,163,74,.18); border-color:var(--green); }
+.payouts-page .po-row-me{ background:#f1faf4; }
+.payouts-page .po-row-me td{ font-weight:600; }
+
+/* "Your Payout" card (frosted green) */
+.payouts-page .po-me{
+  display:flex; align-items:center; gap:16px; flex-wrap:wrap; padding:18px 22px; min-width:0;
+  background:linear-gradient(135deg, rgba(236,253,243,.9), rgba(255,255,255,.75));
+  -webkit-backdrop-filter:blur(14px) saturate(160%); backdrop-filter:blur(14px) saturate(160%);
+  border:1px solid rgba(22,163,74,.22); border-radius:16px;
+  box-shadow:0 8px 28px rgba(15,42,26,.08), inset 0 1px 0 rgba(255,255,255,.8);
+}
+.payouts-page .po-me-ic{ flex:none; width:44px; height:44px; border-radius:50%; display:grid; place-items:center; background:#dff5e7; color:var(--green-dark); }
+.payouts-page .po-me-text{ flex:1; min-width:200px; }
+.payouts-page .po-me-text h2{ font-size:16px; font-weight:700; color:var(--text); }
+.payouts-page .po-me-text p{ font-size:12.5px; color:var(--muted); margin-top:3px; line-height:1.5; }
+.payouts-page .po-me-facts{ display:flex; gap:26px; flex-wrap:wrap; }
+.payouts-page .po-me-facts small{ display:block; font-size:12px; color:var(--muted); margin-bottom:3px; }
+.payouts-page .po-me-facts b{ font-size:16px; font-weight:700; color:var(--text); }
+
+/* empty state */
+.payouts-page .po-empty{ padding:34px 20px; text-align:center; }
+.payouts-page .po-empty h2{ font-size:17px; color:var(--text); }
+.payouts-page .po-empty p{ font-size:13px; color:var(--muted); margin-top:6px; }
+
+/* the member table has one column less */
+.payouts-page .po-table-member{ min-width:520px; }
+
+@media (max-width:560px){
+  .payouts-page .po-me{ padding:16px; }
+  .payouts-page .po-me-facts{ gap:18px; width:100%; }
+  .payouts-page .po-table-member th, .payouts-page .po-table-member td{ padding-left:14px; padding-right:14px; }
+}
+
+/* the row of slots grows with the number of members (no inline style needed) */
+.payouts-page .po-track{
+  grid-template-columns:none;
+  grid-auto-flow:column;
+  grid-auto-columns:minmax(124px,1fr);
+  min-width:max-content;
+}

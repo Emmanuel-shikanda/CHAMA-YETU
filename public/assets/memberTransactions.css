@@ -1,0 +1,110 @@
+/* ==========================================================
+   CHAMA-YETU: TRANSACTIONS (member view)
+   Load AFTER /assets/transactions.css. Everything else (colours, cards, tabs,
+   table, pills) comes from that file, so this page matches the chairman's.
+   ========================================================== */
+
+/* the member table has the same 8 columns, with Round instead of Member */
+.transactions-page .tx-table{ min-width:820px; }
+
+/* message when the selected filter has no rows */
+.transactions-page .tx-none{ display:none; margin:0; padding:34px 18px; text-align:center; font-size:13.5px; color:#4b6b58; }
+#tx-contribution:checked ~ .tx-card:not(:has(tbody tr[data-type="contribution"])) .tx-none,
+#tx-payout:checked ~ .tx-card:not(:has(tbody tr[data-type="payout"])) .tx-none,
+#tx-completed:checked ~ .tx-card:not(:has(tbody tr[data-status="completed"])) .tx-none,
+#tx-pending:checked ~ .tx-card:not(:has(tbody tr[data-status="pending"])) .tx-none,
+#tx-failed:checked ~ .tx-card:not(:has(tbody tr[data-status="failed"])) .tx-none{ display:block; }
+
+
+/* ==========================================================
+   SUMMARY CARDS: no coloured left border, swipe carousel on phones
+   ========================================================== */
+
+/* remove the coloured strip on the left of every card (all screen sizes) */
+.transactions-page .tx-stat::before{ display:none; }
+.transactions-page .tx-stat{ padding:16px 18px; }
+
+.transactions-page .tx-nav{ display:none; }
+
+@media (max-width:640px){
+  /* four cards in one row, one card per screen, swipe left and right */
+  .transactions-page{ min-width:0; }
+  .transactions-page .tx-stats{
+    display:flex; flex-wrap:nowrap; gap:12px;
+    width:100%; max-width:100%; min-width:0; padding:2px 0;
+    overflow-x:auto; overflow-y:hidden;
+    scroll-snap-type:x mandatory; overscroll-behavior-x:contain;
+    -webkit-overflow-scrolling:touch; scrollbar-width:none;
+  }
+  .transactions-page .tx-stats::-webkit-scrollbar{ display:none; }
+  .transactions-page .tx-stats .tx-stat{
+    flex:0 0 100%; min-width:0;
+    scroll-snap-align:start; scroll-snap-stop:always;
+  }
+  .transactions-page .tx-stat:hover{ transform:none; box-shadow:none; }
+
+  /* dots show only where the browser can move them with CSS */
+  @supports (animation-timeline: --a) and (timeline-scope: --a){
+    .transactions-page{ timeline-scope:--tx-stats; }
+    .transactions-page .tx-stats{ scroll-timeline:--tx-stats inline; }
+    .transactions-page .tx-nav{ display:flex; justify-content:center; align-items:center; gap:8px; margin-top:-6px; }
+    .transactions-page .tx-nav-dot{
+      width:8px; height:8px; border-radius:8px; background:#bfe6cd;
+      animation:linear both; animation-timeline:--tx-stats;
+    }
+    .transactions-page .tx-nav-dot:nth-child(1){ animation-name:tx-n1; }
+    .transactions-page .tx-nav-dot:nth-child(2){ animation-name:tx-n2; }
+    .transactions-page .tx-nav-dot:nth-child(3){ animation-name:tx-n3; }
+    .transactions-page .tx-nav-dot:nth-child(4){ animation-name:tx-n4; }
+  }
+}
+
+/* each dot is active for its own part of the swipe (0% = first card, 100% = last) */
+@keyframes tx-n1{ 0%,16.6%{ width:20px; background:#16A34A; } 16.7%,100%{ width:8px; background:#bfe6cd; } }
+@keyframes tx-n2{ 0%,16.6%{ width:8px; background:#bfe6cd; } 16.7%,50%{ width:20px; background:#16A34A; } 50.1%,100%{ width:8px; background:#bfe6cd; } }
+@keyframes tx-n3{ 0%,50%{ width:8px; background:#bfe6cd; } 50.1%,83.3%{ width:20px; background:#16A34A; } 83.4%,100%{ width:8px; background:#bfe6cd; } }
+@keyframes tx-n4{ 0%,83.3%{ width:8px; background:#bfe6cd; } 83.4%,100%{ width:20px; background:#16A34A; } }
+
+
+/* ==========================================================
+   HEADER, FILTER BAR (phones) AND TABLE: simple and clean
+   ========================================================== */
+
+/* header: no green left border, same light border all round */
+.transactions-page .tx-head{ border:1px solid var(--border); }
+
+/* table section: plain white, no borders, no shadow */
+.transactions-page .tx-card{ background:#fff; border:0; box-shadow:none; }
+.transactions-page .tx-table th{ background:#fff; border-bottom:0; }
+.transactions-page .tx-table td{ border-bottom:0; }
+.transactions-page .tx-foot{ background:#fff; border-top:0; }
+
+/* ----- phones: tidy header and filter bar ----- */
+@media (max-width:640px){
+
+  /* header: title on top, date range and Export side by side */
+  .transactions-page .tx-head{ padding:14px 16px; }
+  .transactions-page .tx-head-tools{ width:100%; flex-wrap:nowrap; }
+  .transactions-page .tx-select{ flex:1; min-width:0; }
+  .transactions-page .tx-select select{ width:100%; }
+  .transactions-page .tx-export{ flex:none; }
+
+  /* filter bar: search on top (full width), then one row of tabs you can swipe */
+  .transactions-page .tx-filter{
+    flex-direction:column; align-items:stretch; flex-wrap:nowrap; gap:10px; padding:12px;
+  }
+  .transactions-page .tx-search{ order:-1; flex:none; width:100%; min-width:0; }
+  .transactions-page .tx-search input{ font-size:16px; }   /* stops iPhone zoom */
+  .transactions-page .tx-tabs{
+    flex-wrap:nowrap; gap:8px; width:100%; min-width:0;
+    overflow-x:auto; overflow-y:hidden; padding:2px 2px 6px;
+    -webkit-overflow-scrolling:touch; scrollbar-width:none;
+  }
+  .transactions-page .tx-tabs::-webkit-scrollbar{ display:none; }
+  .transactions-page .tx-tabs label{ flex:none; padding:8px 14px; background:#fff; border-color:var(--tx-line); }
+
+  /* table: a little tighter so more fits on the screen */
+  .transactions-page .tx-table th,
+  .transactions-page .tx-table td{ padding-left:14px; padding-right:14px; }
+  .transactions-page .tx-foot{ padding:12px 14px; }
+}

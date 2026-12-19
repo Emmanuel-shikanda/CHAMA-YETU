@@ -11,9 +11,9 @@
 
 .settings-page{
   --st-ink:#0b3d1f;
-  --st-line:#cfe9d8;
-  --st-pale:#f1faf4;
-  --st-soft:0 8px 22px rgba(22,163,74,.11), 0 2px 6px rgba(15,61,34,.05);
+  --st-line:#ffffff;
+  --st-pale:#ffffff;
+  --st-soft:0 8px 22px rgba(22,163,74,.11), 0 2px 6px rgba(65, 234, 135, 0.05);
   font-family:"Plus Jakarta Sans","Poppins","Segoe UI",Arial,sans-serif;
   display:flex; flex-direction:column; gap:18px;
   padding:0 0 24px; min-width:0;
@@ -48,7 +48,7 @@
 #st-cycles:checked ~ .st-layout label[for="st-cycles"],
 #st-members:checked ~ .st-layout label[for="st-members"],
 #st-security:checked ~ .st-layout label[for="st-security"],
-#st-payments:checked ~ .st-layout label[for="st-payments"]{ background:#e4f6ea; border-color:#9fd8b4; }
+#st-payments:checked ~ .st-layout label[for="st-payments"]{ background:#ffff; border-color:#c1dfcc; }
 #st-chama:checked ~ .st-layout label[for="st-chama"] .st-ic,
 #st-cycles:checked ~ .st-layout label[for="st-cycles"] .st-ic,
 #st-members:checked ~ .st-layout label[for="st-members"] .st-ic,

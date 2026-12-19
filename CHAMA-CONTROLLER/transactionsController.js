@@ -51,6 +51,53 @@ return res.redirect('/manager/'+ req.params.id)
 
 }
 
+module.exports.membertransactions_get = async function(req,res){
+
+try{
+
+    let membership = await members.findOne({
+     _id:req.params.membershipId,
+     user:res.locals.user._id,
+     chama:req.params.id,
+     status:'active'
+    })
+
+    if(!membership){
+
+        return res.redirect('/dashboard');
+    }
+
+let totalMembers = await members.countDocuments({
+    chama:req.params.id,
+    status:'active'
+})
+
+
+
+    res.render('memberTransactions',{
+     chama:res.locals.chama,
+     user:res.locals.user,
+     membership:membership,
+     totalmembers:totalMembers
+    })
+
+
+
+}
+catch(err){
+
+console.log('member transactions error:',err);
+
+return res.redirect('/dashboard')
+
+
+}
+
+
+
+
+}
+
 
 
 

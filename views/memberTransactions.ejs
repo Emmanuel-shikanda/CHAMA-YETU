@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHAMA-YETU | Transactions</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/manager.css">
+<link rel="stylesheet" href="/assets/dashSide.css">
+<link rel="stylesheet" href="/assets/transactions.css">
+<link rel="stylesheet" href="/assets/memberTransactions.css">
+<link rel="stylesheet" href="/assets/logout-modal.css">
+<link rel="stylesheet" href="/assets/sidebar.css">
+</head><body>
+<%
+  /* Sample data. Pass `transactions` from your route to replace it.
+     MEMBER LOGIC: only this member's own transactions (their contributions and the payouts they received).
+     type: contribution | payout    status: completed | pending | failed
+     amount is a number; round is the round number the payment belongs to. */
+  const rows = (typeof transactions !== 'undefined' && transactions) ? transactions : [
+    { type:'contribution', round:3, amount:5000,  date:'24 Nov 2026', method:'M-Pesa', ref:'SKM5Q8A1ZN', status:'pending'   },
+    { type:'contribution', round:3, amount:5000,  date:'22 Nov 2026', method:'M-Pesa', ref:'SKF2R7B6YC', status:'failed'    },
+    { type:'contribution', round:3, amount:10000, date:'21 Nov 2026', method:'M-Pesa', ref:'SKL4P9A2TQ', status:'completed' },
+    { type:'contribution', round:2, amount:15000, date:'26 Oct 2026', method:'M-Pesa', ref:'SJA7M2K8WD', status:'completed' },
+    { type:'contribution', round:1, amount:15000, date:'26 Sep 2026', method:'M-Pesa', ref:'SIF3C6R1NB', status:'completed' }
+  ];
+  const statusLabel = { completed:'Completed', pending:'Pending', failed:'Failed' };
+  const fmt = n => 'KES ' + Number(n).toLocaleString('en-US');
+  const sum = list => list.reduce((t, r) => t + Number(r.amount), 0);
+
+  const paidIn    = rows.filter(r => r.type === 'contribution' && r.status === 'completed');
+  const paidOut   = rows.filter(r => r.type === 'payout' && r.status === 'completed');
+  const waiting   = rows.filter(r => r.status === 'pending');
+%>
+<div class="app">
+
+  <%- include('partials/dashSide', { activePage: 'transactions' }) %>
+
+ <div class="main">
+
+  <%- include('partials/navbar') %>
+
+  <!-- MAIN CONTENT: MY TRANSACTIONS (member view) -->
+  <main class="transactions-page">
+
+   <!-- Header card -->
+   <header class="tx-head">
+    <div class="tx-head-t">
+     <span class="tx-eyebrow"></span>
+     <h1>Transactions</h1>
+     <p>Your contributions and payouts in this chama.</p>
+    </div>
+    <form class="tx-head-tools" action="/transactions" method="GET">
+     <label class="tx-select">
+      <select name="range" aria-label="Date range">
+       <option value="30" selected>Last 30 Days</option>
+       <option value="7">Last 7 Days</option>
+       <option value="90">Last 90 Days</option>
+       <option value="all">All time</option>
+      </select>
+     </label>
+     <a href="/transactions/export" class="tx-export">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+      Export
+     </a>
+    </form>
+   </header>
+
+   <!-- Summary cards (worked out from this member's own rows) -->
+   <div class="tx-stats">
+    <div class="tx-stat tx-s1">
+     <div class="tx-stat-top"><small>My Contributions</small><span class="tx-stat-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M6 13l6 6 6-6"/></svg></span></div>
+     <b><%= fmt(sum(paidIn)) %></b><em><%= paidIn.length %> verified <%= paidIn.length === 1 ? 'deposit' : 'deposits' %></em>
+    </div>
+    <div class="tx-stat tx-s2">
+     <div class="tx-stat-top"><small>Payouts Received</small><span class="tx-stat-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5M6 11l6-6 6 6"/></svg></span></div>
+     <b><%= fmt(sum(paidOut)) %></b><em><%= paidOut.length ? paidOut.length + (paidOut.length === 1 ? ' payout received' : ' payouts received') : 'No payout received yet' %></em>
+    </div>
+    <div class="tx-stat tx-s3">
+     <div class="tx-stat-top"><small>Pending Payments</small><span class="tx-stat-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></div>
+     <b><%= fmt(sum(waiting)) %></b><em><%= waiting.length ? 'Awaiting confirmation' : 'Nothing pending' %></em>
+    </div>
+    <div class="tx-stat tx-s4">
+     <div class="tx-stat-top"><small>Total Transactions</small><span class="tx-stat-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h12a2 2 0 012 2v14H7a2 2 0 01-2-2zM9 9h6M9 13h6"/></svg></span></div>
+     <b><%= rows.length %></b><em>Recorded entries</em>
+    </div>
+   </div>
+
+   <!-- Phones only: dots that follow the swipe of the four cards above -->
+   <div class="tx-nav" aria-hidden="true">
+    <span class="tx-nav-dot"></span>
+    <span class="tx-nav-dot"></span>
+    <span class="tx-nav-dot"></span>
+    <span class="tx-nav-dot"></span>
+   </div>
+
+   <!-- CSS-only filter radios. Keep them directly before .tx-filter and .tx-card -->
+   <input type="radio" name="tx-tab" id="tx-all" checked>
+   <input type="radio" name="tx-tab" id="tx-contribution">
+   <input type="radio" name="tx-tab" id="tx-payout">
+   <input type="radio" name="tx-tab" id="tx-completed">
+   <input type="radio" name="tx-tab" id="tx-pending">
+   <input type="radio" name="tx-tab" id="tx-failed">
+
+   <!-- Filter bar -->
+   <div class="tx-filter">
+    <div class="tx-tabs">
+     <label for="tx-all">All Transactions</label>
+     <label for="tx-contribution">Contributions</label>
+     <label for="tx-payout">Payouts</label>
+     <label for="tx-completed">Completed</label>
+     <label for="tx-pending">Pending</label>
+     <label for="tx-failed">Failed</label>
+    </div>
+    <form class="tx-search" action="/transactions" method="GET" role="search">
+     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6b8f78" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+     <input type="search" name="q" placeholder="Search by reference..." aria-label="Search your transactions">
+    </form>
+   </div>
+
+   <!-- Table -->
+   <section class="tx-card">
+    <div class="tx-table-wrap">
+     <table class="tx-table">
+      <thead><tr><th>Transaction</th><th>Round</th><th>Amount</th><th>Date</th><th>Method</th><th>Reference</th><th>Status</th><th class="r">Action</th></tr></thead>
+      <tbody>
+       <% rows.forEach(function(t){ %>
+       <tr data-type="<%= t.type %>" data-status="<%= t.status %>">
+        <td>
+         <span class="tx-type tx-type-<%= t.type %>">
+          <% if (t.type === 'payout') { %>
+           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5M6 11l6-6 6 6"/></svg> Payout
+          <% } else { %>
+           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M6 13l6 6 6-6"/></svg> Contribution
+          <% } %>
+         </span>
+        </td>
+        <td><b>Round <%= t.round %></b></td>
+        <td class="tx-amt"><%= fmt(t.amount) %></td>
+        <td><%= t.date %></td>
+        <td><span class="tx-method"><%= t.method %></span></td>
+        <td class="tx-ref"><%= t.ref %></td>
+        <td><span class="tx-pill tx-pill-<%= t.status %>"><i></i><%= statusLabel[t.status] %></span></td>
+        <td class="r"><a href="/transactions/<%= t.ref %>" class="tx-view">View</a></td>
+       </tr>
+       <% }) %>
+      </tbody>
+     </table>
+    </div>
+
+    <!-- shown by CSS when the chosen filter has no rows -->
+    <p class="tx-none">You have no transactions in this view yet.</p>
+
+    <div class="tx-foot">
+     <span>Showing <b><%= rows.length ? '1-' + rows.length : '0' %></b> of <b><%= rows.length %></b> transactions</span>
+    </div>
+   </section>
+
+  </main>
+ </div>
+</div>
+
+ <%- include('partials/logoout-modal') %>
+<script src="/assets/logoutModal.js"></script>
+
+</body>
+</html>

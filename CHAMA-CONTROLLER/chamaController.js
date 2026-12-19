@@ -57,7 +57,6 @@ let userId = res.locals.user._id;
   });
 
 
-
 return res.status(500).render('dashboard',{
     user:res.locals.user,
     chama:chamas,
