@@ -28,7 +28,10 @@
 
  <div class="main">
 
-  <%- include('partials/navbar') %>
+  <%- include('partials/navbar',{
+    portal:'member',
+    membership:membership
+  }) %>
 
   <!-- MAIN CONTENT: PAYOUTS (read-only, for members) -->
   <main class="payouts-page">
@@ -56,6 +59,14 @@
      <span class="po-stat-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M16 3v4M8 3v4M3 11h18"/><path d="M9 16l2 2 4-4"/></svg></span>
      <div><small>Payout Date</small><b><%= typeof payoutDate !== 'undefined' ? payoutDate : '-' %></b></div>
     </div>
+   </div>
+
+   <!-- Phones only: dots that follow the swipe of the four cards above -->
+   <div class="po-nav" aria-hidden="true">
+    <span class="po-nav-dot"></span>
+    <span class="po-nav-dot"></span>
+    <span class="po-nav-dot"></span>
+    <span class="po-nav-dot"></span>
    </div>
 
    <% if (mine) { %>

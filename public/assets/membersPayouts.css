@@ -53,3 +53,49 @@
   grid-auto-columns:minmax(124px,1fr);
   min-width:max-content;
 }
+
+
+/* ==========================================================
+   PHONE ONLY: the four summary cards swipe one at a time, with dots
+   (desktop and tablet are not changed)
+   ========================================================== */
+.payouts-page .po-nav{ display:none; }
+
+@media (max-width:560px){
+  .payouts-page{ min-width:0; }
+
+  .payouts-page .po-stats{
+    display:flex; flex-wrap:nowrap; gap:12px;
+    width:100%; max-width:100%; min-width:0; padding:2px 0;
+    overflow-x:auto; overflow-y:hidden;
+    scroll-snap-type:x mandatory; overscroll-behavior-x:contain;
+    -webkit-overflow-scrolling:touch; scrollbar-width:none;
+  }
+  .payouts-page .po-stats::-webkit-scrollbar{ display:none; }
+  .payouts-page .po-stats .po-stat{
+    flex:0 0 100%; min-width:0;
+    scroll-snap-align:start; scroll-snap-stop:always;
+  }
+  .payouts-page .po-stat:hover{ transform:none; box-shadow:var(--shadow); }
+
+  /* dots show only where the browser can move them with CSS */
+  @supports (animation-timeline: --a) and (timeline-scope: --a){
+    .payouts-page{ timeline-scope:--po-stats; }
+    .payouts-page .po-stats{ scroll-timeline:--po-stats inline; }
+    .payouts-page .po-nav{ display:flex; justify-content:center; align-items:center; gap:8px; margin-top:-8px; }
+    .payouts-page .po-nav-dot{
+      width:8px; height:8px; border-radius:8px; background:#bfe6cd;
+      animation:linear both; animation-timeline:--po-stats;
+    }
+    .payouts-page .po-nav-dot:nth-child(1){ animation-name:po-n1; }
+    .payouts-page .po-nav-dot:nth-child(2){ animation-name:po-n2; }
+    .payouts-page .po-nav-dot:nth-child(3){ animation-name:po-n3; }
+    .payouts-page .po-nav-dot:nth-child(4){ animation-name:po-n4; }
+  }
+}
+
+/* each dot is active for its own part of the swipe (0% = first card, 100% = last) */
+@keyframes po-n1{ 0%,16.6%{ width:20px; background:#16A34A; } 16.7%,100%{ width:8px; background:#bfe6cd; } }
+@keyframes po-n2{ 0%,16.6%{ width:8px; background:#bfe6cd; } 16.7%,50%{ width:20px; background:#16A34A; } 50.1%,100%{ width:8px; background:#bfe6cd; } }
+@keyframes po-n3{ 0%,50%{ width:8px; background:#bfe6cd; } 50.1%,83.3%{ width:20px; background:#16A34A; } 83.4%,100%{ width:8px; background:#bfe6cd; } }
+@keyframes po-n4{ 0%,83.3%{ width:8px; background:#bfe6cd; } 83.4%,100%{ width:20px; background:#16A34A; } }

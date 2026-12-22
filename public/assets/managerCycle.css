@@ -1,0 +1,321 @@
+/* CHAMA-YETU · Cycles Management page (content area only).
+   Load AFTER /assets/manager.css. Everything is scoped to .cycles-page,
+   so it will not change your sidebar, navbar or other pages.
+   Same colour variables as members.css. */
+
+.cy-slot-input {
+    width: 65px;
+    height: 36px;
+    padding: 0 4px;
+    border: 1px solid rgba(34, 197, 94, 0.25);
+    border-radius: 9px;
+    background: rgba(34, 197, 94, 0.06);
+    color: #166534;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.cy-slot-input:focus {
+    border-color: #16a34a;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.12);
+}
+
+.cy-m-act {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+}
+
+.cy-slot-input:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.cycles-page{--g:#16A34A;--g-d:#15803d;--g-l:#ecfdf3;--card:#fff;--ink:#0f172a;--mut:#64748b;--line:#e8eaf3;--lav:#eef0fb;
+  --or:#d97706;--or-l:#ffe6bf;--bl:#3b4cc0;--bl-l:#e3e7fb;--brown:#7a4a07;
+  display:block;width:100%;min-width:0;padding:24px 30px 40px;font-size:13.5px;color:var(--ink);font-family:inherit;overflow-x:clip}
+.cycles-page *{box-sizing:border-box}
+.cycles-page a{text-decoration:none}
+.cycles-page h1,.cycles-page h2{margin:0}
+
+/* ---------- Heading ---------- */
+.cycles-page .cy-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:20px;animation:cy-down .5s ease both}
+.cycles-page .cy-tags{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.cycles-page .cy-chama{font-size:11.5px;font-weight:600;color:var(--g-d);background:#cdf0da;border:1px solid #a9e2bf;border-radius:99px;padding:4px 12px}
+.cycles-page .cy-verified{font-size:11.5px;color:var(--mut)}
+.cycles-page h1{font-size:clamp(26px,3vw,34px);font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.cycles-page .cy-head p{margin:8px 0 0;color:var(--mut);font-size:13.5px;max-width:620px}
+.cycles-page .cy-create{display:inline-flex;align-items:center;gap:10px;background:var(--g);color:#fff;font-size:14px;font-weight:600;border-radius:12px;padding:13px 22px;box-shadow:0 8px 18px rgba(22,163,74,.28);transition:background .2s ease,transform .15s ease,box-shadow .2s ease}
+.cycles-page .cy-create:hover{background:var(--g-d);box-shadow:0 10px 22px rgba(22,163,74,.34)}
+.cycles-page .cy-create:active{transform:scale(.97)}
+.cycles-page .cy-create:focus-visible,.cycles-page .cy-view:focus-visible,.cycles-page .cy-start:focus-visible,.cycles-page .cy-apply:focus-visible{outline:2px solid var(--g-d);outline-offset:2px}
+
+/* ---------- Summary cards ---------- */
+.cycles-page .cy-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:22px}
+.cycles-page .cy-stat{display:flex;flex-direction:column;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 3px rgba(15,23,42,.04);padding:16px 18px 18px;
+  animation:cy-up .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*80ms + 120ms);transition:transform .25s ease,box-shadow .25s ease}
+.cycles-page .cy-stat:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(15,23,42,.09)}
+.cycles-page .cy-stat-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.cycles-page .cy-stat small{font-size:12px;font-weight:600;color:#334155}
+.cycles-page .cy-stat b{font-size:clamp(28px,2.6vw,34px);font-weight:700;line-height:1.15;letter-spacing:-.02em;color:#0f172a}
+.cycles-page .cy-b-sub{font-size:.8em}
+.cycles-page .cy-stat em{display:block;font-style:normal;font-size:11.5px;color:var(--mut);margin-top:8px;line-height:1.4}
+.cycles-page .cy-good{color:var(--g-d)!important;font-weight:600}
+.cycles-page .cy-tile{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;transition:transform .25s ease}
+.cycles-page .cy-stat:hover .cy-tile{transform:scale(1.08) rotate(-4deg)}
+.cycles-page .cy-tile-blue{background:#e3e7fb;color:#27408b}
+.cycles-page .cy-tile-green{background:#d3f4e0;color:#14633a}
+.cycles-page .cy-tile-orange{background:#ffe3bd;color:var(--brown)}
+
+/* active (live) cycle card */
+.cycles-page .cy-stat-live{border:1.5px solid var(--g);background:#f3fbf6;box-shadow:0 8px 20px rgba(22,163,74,.14)}
+.cycles-page .cy-live{font-size:10.5px;font-weight:700;color:#14633a;background:#c9f0d9;border-radius:99px;padding:3px 10px}
+.cycles-page .cy-live-title{font-size:clamp(16px,1.5vw,19px)!important;line-height:1.3!important;letter-spacing:-.01em!important}
+.cycles-page .cy-progress{display:block;width:100%;height:7px;margin-top:14px;border:0;border-radius:99px;overflow:hidden;background:#e1e4f3;-webkit-appearance:none;appearance:none}
+.cycles-page .cy-progress::-webkit-progress-bar{background:#e1e4f3;border-radius:99px}
+.cycles-page .cy-progress::-webkit-progress-value{background:var(--g);border-radius:99px}
+.cycles-page .cy-progress::-moz-progress-bar{background:var(--g);border-radius:99px}
+
+/* ---------- Table card ---------- */
+.cycles-page .cy-card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 1px 3px rgba(15,23,42,.04);overflow:hidden;animation:cy-up .55s ease both;animation-delay:.45s}
+.cycles-page .cy-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;padding:20px 22px 16px}
+.cycles-page .cy-card-head h2{font-size:17px;font-weight:700}
+.cycles-page .cy-card-head p{margin:5px 0 0;font-size:12px;color:var(--mut)}
+.cycles-page .cy-filter{display:flex;gap:8px;margin:0}
+.cycles-page .cy-select select{appearance:none;-webkit-appearance:none;font:600 13px inherit;font-family:inherit;color:#303a52;background:var(--lav) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center;border:1.5px solid transparent;border-radius:11px;padding:10px 36px 10px 14px;min-width:150px;cursor:pointer;outline:0;transition:border-color .2s ease,box-shadow .2s ease,background-color .2s ease}
+.cycles-page .cy-select select:hover{background-color:#e3e6f8}
+.cycles-page .cy-select select:focus{background-color:#fff;border-color:var(--g);box-shadow:0 0 0 4px rgba(22,163,74,.13)}
+.cycles-page .cy-apply{border:0;border-radius:11px;background:var(--g);color:#fff;font:600 13px inherit;font-family:inherit;padding:0 18px;cursor:pointer;transition:background .2s ease,transform .15s ease}
+.cycles-page .cy-apply:hover{background:var(--g-d)}
+.cycles-page .cy-apply:active{transform:scale(.97)}
+
+.cycles-page .cy-table-wrap{width:100%}
+.cycles-page .cy-table{width:100%;border-collapse:collapse}
+.cycles-page .cy-table th{text-align:left;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#4b5671;background:#f4f5fc;padding:14px 16px;line-height:1.4}
+.cycles-page .cy-table td{padding:16px;border-top:1px solid var(--line);vertical-align:middle;font-size:13px;color:#334155;line-height:1.45}
+.cycles-page .cy-table .r{text-align:right}
+.cycles-page .cy-table tbody tr{animation:cy-row .5s ease both;animation-delay:.6s;transition:background .2s ease}
+.cycles-page .cy-table tbody tr:nth-child(2){animation-delay:.67s}
+.cycles-page .cy-table tbody tr:nth-child(3){animation-delay:.74s}
+.cycles-page .cy-table tbody tr:nth-child(4){animation-delay:.81s}
+.cycles-page .cy-table tbody tr:nth-child(5){animation-delay:.88s}
+.cycles-page .cy-table tbody tr:nth-child(6){animation-delay:.95s}
+.cycles-page .cy-table tbody tr:nth-child(n+7){animation-delay:1s}
+.cycles-page .cy-table tbody tr:hover{background:#f6fbf8}
+.cycles-page .cy-table tbody tr:not(.cy-empty):hover td:first-child{box-shadow:inset 3px 0 0 var(--g)}
+.cycles-page .c-num b{font-weight:700;color:#0f172a;white-space:nowrap}
+.cycles-page .c-name{font-weight:600;color:#0f172a;min-width:150px}
+.cycles-page .c-part{color:var(--mut)}
+.cycles-page .c-amt b{font-weight:700;color:#0f172a;white-space:nowrap}
+.cycles-page .c-start{white-space:nowrap}
+
+.cycles-page .cy-pill{display:inline-block;font-size:11.5px;font-weight:700;padding:5px 13px;border-radius:99px;white-space:nowrap}
+.cycles-page .cy-pill-draft{background:var(--bl-l);color:#2f3f9e}
+.cycles-page .cy-pill-ready{background:#7cf0a6;color:#064e2b}
+.cycles-page .cy-pill-active{background:#c9f0d9;color:#14633a}
+.cycles-page .cy-pill-completed{background:#bdf0d1;color:#14633a}
+
+.cycles-page .c-act{white-space:nowrap}
+.cycles-page .cy-view{display:inline-block;font-size:12.5px;font-weight:700;color:var(--g-d);padding:7px 10px;border-radius:9px;transition:background .2s ease}
+.cycles-page .cy-view:hover{background:var(--g-l)}
+.cycles-page .cy-start-form{display:inline;margin:0}
+.cycles-page .cy-start{border:0;border-radius:9px;background:var(--g);color:#fff;font:700 12.5px inherit;font-family:inherit;padding:8px 14px;margin-left:6px;cursor:pointer;transition:background .2s ease,transform .15s ease,box-shadow .2s ease}
+.cycles-page .cy-start:hover{background:var(--g-d);box-shadow:0 6px 14px rgba(22,163,74,.28)}
+.cycles-page .cy-start:active{transform:scale(.96)}
+
+.cycles-page .cy-empty td{text-align:center;color:var(--mut);padding:40px 16px}
+
+/* ---------- Animations (opacity and transform only, light on slow devices) ---------- */
+@keyframes cy-up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes cy-down{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+@keyframes cy-row{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+
+/* ---------- Responsive ---------- */
+@media(max-width:1280px){
+  .cycles-page .cy-table th,.cycles-page .cy-table td{padding-left:12px;padding-right:12px}
+}
+@media(max-width:1100px){
+  .cycles-page .cy-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  /* tablets and phones: each cycle becomes its own roomy card (nothing squeezed) */
+  .cycles-page .cy-card{background:transparent;border:0;box-shadow:none;overflow:visible}
+  .cycles-page .cy-card-head{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:14px;padding:16px 18px}
+  .cycles-page .cy-table thead{display:none}
+  .cycles-page .cy-table,.cycles-page .cy-table tbody{display:block}
+  .cycles-page .cy-table tbody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .cycles-page .cy-table tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 3px rgba(15,23,42,.04);padding:16px 16px 14px;animation-name:cy-up;transition:transform .25s ease,box-shadow .25s ease}
+  .cycles-page .cy-table tbody tr:hover{background:#fff;transform:translateY(-3px);box-shadow:0 12px 24px rgba(15,23,42,.09)}
+  .cycles-page .cy-table tbody tr:not(.cy-empty):hover td:first-child{box-shadow:none}
+  .cycles-page .cy-table td{display:block;border:0;padding:0}
+  .cycles-page .c-num{grid-column:1;grid-row:1}
+  .cycles-page .c-status{grid-column:2;grid-row:1;justify-self:end}
+  .cycles-page .c-name{grid-column:1/-1;grid-row:2;font-size:15.5px;margin-top:4px;min-width:0}
+  .cycles-page .c-part,.cycles-page .c-amt,.cycles-page .c-freq,.cycles-page .c-start{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;font-size:12.5px;padding-top:6px;border-top:1px dashed var(--line)}
+  .cycles-page .c-part{grid-row:3;margin-top:6px}
+  .cycles-page .c-amt{grid-row:4}
+  .cycles-page .c-freq{grid-row:5}
+  .cycles-page .c-start{grid-row:6}
+  .cycles-page .c-part::before,.cycles-page .c-amt::before,.cycles-page .c-freq::before,.cycles-page .c-start::before{content:attr(data-label);font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#94a3b8}
+  .cycles-page .c-act{grid-column:1/-1;grid-row:7;display:flex;gap:8px;margin-top:6px;text-align:left}
+  .cycles-page .cy-view{flex:1;text-align:center;background:var(--g-l);padding:10px 12px}
+  .cycles-page .cy-start-form{display:block;flex:1}
+  .cycles-page .cy-start{width:100%;margin:0;padding:10px 12px}
+  .cycles-page .cy-empty{grid-column:1/-1}
+  .cycles-page .cy-empty td{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:34px 16px}
+}
+@media(max-width:820px){
+  .cycles-page{padding:18px 14px 32px}
+  .cycles-page .cy-table tbody{grid-template-columns:minmax(0,1fr)}
+  .cycles-page .cy-create{width:100%;justify-content:center}
+}
+@media(max-width:480px){
+  .cycles-page .cy-stats{gap:10px}
+  .cycles-page .cy-stat{padding:14px}
+  .cycles-page .cy-filter{width:100%}
+  .cycles-page .cy-select{flex:1}
+  .cycles-page .cy-select select{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  .cycles-page *,.cycles-page *::before{animation:none!important;transition:none!important}
+}
+
+/* ==========================================================
+   CREATE NEW CYCLE FORM (pop-up, opens with :target, no JavaScript)
+   ========================================================== */
+.cycles-page .cy-create{scroll-margin:100px}
+
+.cycles-page .cy-modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px;visibility:hidden;opacity:0;pointer-events:none;transition:opacity .25s ease,visibility 0s linear .25s}
+.cycles-page .cy-modal:target{visibility:visible;opacity:1;pointer-events:auto;transition:opacity .25s ease,visibility 0s}
+.cycles-page .cy-modal-bg{position:absolute;inset:0;background:rgba(15,23,42,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);cursor:default}
+.cycles-page .cy-dialog{position:relative;display:flex;flex-direction:column;width:min(640px,100%);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);background:#fff;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.28);overflow:hidden;transform:translateY(14px) scale(.97);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.cycles-page .cy-modal:target .cy-dialog{transform:none}
+
+.cycles-page .cy-dialog-head{flex:none;display:flex;align-items:flex-start;gap:14px;padding:20px 22px 16px;border-bottom:1px solid var(--line);background:#f4fbf7}
+.cycles-page .cy-dialog-ic{flex:none;width:42px;height:42px;border-radius:12px;background:var(--g);color:#fff;display:grid;place-items:center}
+.cycles-page .cy-dialog-head > div{flex:1;min-width:0}
+.cycles-page .cy-dialog-head h2{font-size:18px;font-weight:700}
+.cycles-page .cy-dialog-head p{margin:4px 0 0;font-size:12.5px;color:var(--mut);line-height:1.5}
+.cycles-page .cy-x{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:22px;line-height:1;color:var(--mut);transition:background .2s ease}
+.cycles-page .cy-x:hover{background:#eef0f4;color:var(--ink)}
+
+.cycles-page .cy-form{display:flex;flex-direction:column;min-height:0}
+.cycles-page .cy-form-body{flex:1;min-height:0;overflow-y:auto;padding:20px 22px}
+
+/* fields */
+.cycles-page .cy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cycles-page .cy-span2{grid-column:1/-1}
+.cycles-page .cy-field label{display:block;font-size:12.5px;font-weight:700;margin-bottom:6px;color:#1e293b}
+.cycles-page .cy-field input,.cycles-page .cy-field select{width:100%;font:inherit;font-size:13.5px;color:var(--ink);background:#f7fbf8;border:1.5px solid #d7e8dd;border-radius:11px;padding:11px 13px;outline:0;transition:border-color .2s ease,box-shadow .2s ease,background .2s ease}
+.cycles-page .cy-field input:focus,.cycles-page .cy-field select:focus{border-color:var(--g);background:#fff;box-shadow:0 0 0 4px rgba(22,163,74,.13)}
+.cycles-page .cy-field small{display:block;margin-top:6px;font-size:11.5px;line-height:1.5;color:var(--mut)}
+.cycles-page .cy-field small b{color:var(--g-d)}
+.cycles-page .cy-money{display:flex;align-items:stretch;border:1.5px solid #d7e8dd;border-radius:11px;background:#f7fbf8;overflow:hidden;transition:border-color .2s ease,box-shadow .2s ease,background .2s ease}
+.cycles-page .cy-money:focus-within{border-color:var(--g);background:#fff;box-shadow:0 0 0 4px rgba(22,163,74,.13)}
+.cycles-page .cy-money span{display:grid;place-items:center;padding:0 12px;font-size:12px;font-weight:700;color:var(--g-d);background:#e4f5ea}
+.cycles-page .cy-money input{border:0;border-radius:0;background:transparent;box-shadow:none!important}
+
+/* participating members */
+.cycles-page .cy-m-wrap{margin-top:22px;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;counter-reset:cySel}
+.cycles-page .cy-m-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;background:#f4f5fc;border-bottom:1px solid var(--line)}
+.cycles-page .cy-m-head h3{margin:0;font-size:13.5px;font-weight:700}
+.cycles-page .cy-m-head span{font-size:11.5px;color:var(--mut)}
+.cycles-page .cy-m-list{max-height:260px;overflow-y:auto;padding:6px}
+.cycles-page .cy-m-input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.cycles-page .cy-m-input:checked{counter-increment:cySel}
+
+.cycles-page .cy-m-row{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:11px;cursor:pointer;transition:background .2s ease,opacity .2s ease}
+.cycles-page .cy-m-row:hover{background:#f3fbf6}
+.cycles-page .cy-m-av{flex:none;width:36px;height:36px;border-radius:50%;background:var(--g);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;overflow:hidden;transition:background .2s ease}
+.cycles-page .cy-m-av img{width:100%;height:100%;object-fit:cover;display:block}
+.cycles-page .cy-m-info{flex:1;min-width:0}
+.cycles-page .cy-m-info b{display:block;font-size:13px;font-weight:600;color:#0f172a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cycles-page .cy-m-info small{display:block;font-size:11px;color:var(--mut)}
+.cycles-page .cy-m-act{flex:none;font-size:11.5px;font-weight:700;border-radius:99px;padding:5px 13px;border:1.5px solid;transition:background .2s ease,color .2s ease}
+
+/* ticked = taking part: the button says Remove */
+.cycles-page .cy-m-input:checked + .cy-m-row .cy-m-act{color:#b42318;border-color:#f3b4b4;background:#fff}
+.cycles-page .cy-m-input:checked + .cy-m-row .cy-m-act::after{content:"Remove"}
+.cycles-page .cy-m-input:checked + .cy-m-row:hover .cy-m-act{background:#fef2f2}
+/* not ticked = left out: row fades and the button says Add back */
+.cycles-page .cy-m-input:not(:checked) + .cy-m-row{opacity:.6}
+.cycles-page .cy-m-input:not(:checked) + .cy-m-row .cy-m-av{background:#9aa5b4}
+.cycles-page .cy-m-input:not(:checked) + .cy-m-row .cy-m-info b{text-decoration:line-through;color:var(--mut)}
+.cycles-page .cy-m-input:not(:checked) + .cy-m-row .cy-m-act{color:var(--g-d);border-color:#a9e2bf;background:#ecfdf3}
+.cycles-page .cy-m-input:not(:checked) + .cy-m-row .cy-m-act::after{content:"Add back"}
+.cycles-page .cy-m-input:focus-visible + .cy-m-row{outline:2px solid var(--g-d);outline-offset:-2px}
+
+/* live count, worked out by CSS counters (no JavaScript) */
+.cycles-page .cy-m-sum{margin:0;padding:11px 14px;font-size:12.5px;font-weight:600;color:var(--g-d);background:#f4fbf7;border-top:1px solid var(--line)}
+.cycles-page .cy-m-sum::before{content:counter(cySel) " of " attr(data-total) " members participating"}
+
+.cycles-page .cy-dialog-foot{flex:none;display:flex;justify-content:flex-end;gap:10px;padding:14px 22px;border-top:1px solid var(--line);background:#fff}
+.cycles-page .cy-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-size:13.5px;font-weight:600;border-radius:11px;padding:11px 22px;cursor:pointer;border:1.5px solid transparent;transition:background .2s ease,transform .15s ease,box-shadow .2s ease}
+.cycles-page .cy-btn:active{transform:scale(.97)}
+.cycles-page .cy-btn:focus-visible,.cycles-page .cy-x:focus-visible{outline:2px solid var(--g-d);outline-offset:2px}
+.cycles-page .cy-btn-green{background:var(--g);color:#fff}
+.cycles-page .cy-btn-green:hover{background:var(--g-d);box-shadow:0 6px 14px rgba(22,163,74,.28)}
+.cycles-page .cy-btn-light{background:#fff;color:var(--ink);border-color:#d3d8e0}
+.cycles-page .cy-btn-light:hover{background:#f3f5f7}
+
+@media(max-width:560px){
+  .cycles-page .cy-modal{padding:10px}
+  .cycles-page .cy-dialog-head,.cycles-page .cy-form-body,.cycles-page .cy-dialog-foot{padding-left:16px;padding-right:16px}
+  .cycles-page .cy-grid{grid-template-columns:minmax(0,1fr)}
+  .cycles-page .cy-m-list{max-height:230px}
+  .cycles-page .cy-dialog-foot{flex-direction:column-reverse}
+  .cycles-page .cy-btn{width:100%}
+  /* 16px stops iPhones zooming in when a field is tapped */
+  .cycles-page .cy-field input,.cycles-page .cy-field select{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  .cycles-page .cy-modal,.cycles-page .cy-dialog,.cycles-page .cy-m-row,.cycles-page .cy-m-act{transition:none!important}
+}
+
+/* ==========================================================
+   PHONE: summary cards as a swipe slider (CSS only, no JavaScript)
+   One card fills the width at a time, in a single straight line, so the
+   four cards no longer take up the whole screen. Four dots sit below the
+   cards, and a dark dot slides along them while you swipe.
+   Desktop and tablet are unchanged.
+   ========================================================== */
+.cycles-page .cy-stats-wrap{min-width:0;timeline-scope:--cy-st;margin-bottom:22px}
+.cycles-page .cy-stats-wrap .cy-stats{margin-bottom:0}
+.cycles-page .cy-stats-dots{display:none}
+
+@media(max-width:700px){
+  .cycles-page .cy-stats{
+    display:flex;flex-wrap:nowrap;align-items:stretch;gap:12px;
+    width:100%;max-width:100%;
+    overflow-x:auto;overflow-y:hidden;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior-x:contain;                    /* swiping here never scrolls the page sideways */
+    scrollbar-width:none;-ms-overflow-style:none;     /* hide the scrollbar, keep swiping */
+    padding:2px 2px 10px;
+    scroll-timeline:--cy-st x;                        /* the dots follow this scroll */
+  }
+  .cycles-page .cy-stats::-webkit-scrollbar{display:none}
+
+  /* each card is exactly one screen wide, so two cards never share the screen */
+  .cycles-page .cy-stats > .cy-stat{flex:0 0 100%;width:100%;min-width:100%;max-width:100%;scroll-snap-align:center;scroll-snap-stop:always;min-height:130px}
+  .cycles-page .cy-stats > .cy-stat:hover{transform:none}
+
+  /* dots below the cards (shown where the browser can link them to the swipe:
+     Chrome, Edge, Samsung Internet, Safari 26+. Swiping works everywhere.) */
+  @supports (animation-timeline: --cy-st){
+    .cycles-page .cy-stats-dots{display:flex;gap:8px;align-items:center;position:relative;width:56px;height:8px;margin:2px auto 0}
+    .cycles-page .cy-dot{flex:none;width:8px;height:8px;border-radius:50%;background:#c9eedb}
+    .cycles-page .cy-stats-dots::after{
+      content:"";position:absolute;left:0;top:0;width:8px;height:8px;border-radius:50%;
+      background:#065b26;
+      animation:cy-dot-slide linear both;animation-duration:1ms;animation-timeline:--cy-st;
+    }
+  }
+}
+/* 3 steps x 16px = from the first dot to the fourth dot */
+@keyframes cy-dot-slide{from{transform:translateX(0)}to{transform:translateX(48px)}}

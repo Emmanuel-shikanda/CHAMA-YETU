@@ -19,7 +19,10 @@
 
  <div class="main">
 
-  <%- include('partials/navbar') %>
+  <%- include('partials/navbar',{
+    portal:'member',
+    membership:membership
+  }) %>
   <%- include('partials/global-message') %>
 
   <main class="fellow-page">

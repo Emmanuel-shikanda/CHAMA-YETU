@@ -17,6 +17,7 @@ try{
         status:'active'
     })
 
+  
     if(!membership){
         return res.status(403).send('Access denied');
     }

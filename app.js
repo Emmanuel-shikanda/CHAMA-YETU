@@ -28,6 +28,8 @@ let joincode = require('./CHAMA-ROUTES/joincodeRoute');
 
 let disputes = require('./CHAMA-ROUTES/disputesRoutes');
 
+let cycle = require('./CHAMA-ROUTES/cycleroute');
+
 
 
 
@@ -142,6 +144,9 @@ app.use(transactions);
 app.use(joincode);
 
 app.use(disputes);
+
+app.use(cycle);
+
 
 
 maincontroller(app);

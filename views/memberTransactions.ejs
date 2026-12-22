@@ -35,7 +35,10 @@
 
  <div class="main">
 
-  <%- include('partials/navbar') %>
+  <%- include('partials/navbar',{
+    portal:'member',
+    membership:membership
+  }) %>
 
   <!-- MAIN CONTENT: MY TRANSACTIONS (member view) -->
   <main class="transactions-page">

@@ -17,7 +17,10 @@
   <%- include('partials/dashSide', { activePage: 'contributions' }) %>
 
  <div class="main">
-  <%- include('partials/navbar') %>
+  <%- include('partials/navbar',{
+    portal:'member',
+    membership:membership
+  }) %>
 
   <main class="members-page contrib-page dashboard">
    <!-- Steps for the contribute pop-ups (CSS only). Keep these radios before the card and the pop-ups. -->
