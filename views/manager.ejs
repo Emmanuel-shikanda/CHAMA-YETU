@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CHAMA-YETU | Chairman Dashboard</title>
-<link rel="stylesheet" href="/assets/manager.css">
+<link rel="stylesheet" href="/assets/manager.css?v=2">
 <link rel="stylesheet" href="/assets/sidebar.css">
 <link rel="stylesheet" href="/assets/logout-modal.css">
 
@@ -43,7 +43,10 @@
           </div>
         </article>
 
-        <!-- Statistic cards -->
+        <!-- Statistic cards.
+             On phones these six cards become a one-card-at-a-time swipe carousel
+             with dots underneath (CSS only). On desktop and tablet nothing changes. -->
+        <div class="stats-wrap">
         <div class="stats-grid">
 
           <article class="stat-card">
@@ -102,6 +105,11 @@
           </article>
 
         </div>
+        <!-- Dots under the cards (phones only, hidden on desktop and tablet) -->
+        <div class="stats-dots" aria-hidden="true">
+          <span class="stats-dot"></span><span class="stats-dot"></span><span class="stats-dot"></span><span class="stats-dot"></span><span class="stats-dot"></span><span class="stats-dot"></span>
+        </div>
+        </div>
       </section>
 
       <!-- Cycle Overview -->
@@ -113,7 +121,6 @@
           </div>
           <div class="overview-chips">
             <span class="chip chip-green">Cycle 4 of 12 &mdash; Active</span>
-            <span class="chip chip-green">Current Beneficiary: <strong>Grace Achieng (Round 4 &bull; KES 180,000)</strong></span>
             <span class="chip chip-green">Next: Halima Omar (Round 5)</span>
           </div>
         </div>
@@ -161,7 +168,7 @@
             <h2 class="card-title">Recent Transactions</h2>
             <p class="card-sub">Latest financial activities for Harambee Wealth Circle</p>
           </div>
-          <a href="#" class="view-all">View All Transactions &rarr;</a>
+          <a href="/manager/<%= chama.id %>/transactions" class="view-all">View All Transactions &rarr;</a>
         </div>
 
         <div class="table-wrap">

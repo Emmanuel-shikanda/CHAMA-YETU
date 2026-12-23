@@ -360,8 +360,6 @@ let readField = req.path.includes('/member-notifications/')
 
 
 
-
-
 await notificationModel.updateMany(
     {
         chama:chamaId,

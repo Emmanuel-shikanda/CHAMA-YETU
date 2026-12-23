@@ -16,6 +16,10 @@ try{
         return res.status(404).send('chama not found');
     }
 
+    let cycleList = await cyclemodel.find({
+        chama:req.params.id
+    }).sort({cycleNumber:-1})
+
     let activeMember =  await chamaMemberModel.countDocuments({
         chama:req.params.id,
         status:'active'
@@ -38,7 +42,23 @@ try{
   chama:selectedChama,
   activeMembers:activeMember,
   suspendedMembers:suspendedMembers,
-  cycles:[],
+  cycles: cycleList.map(function(cycle){
+    return {
+        number: cycle.cycleNumber,
+        name: cycle.name,
+        participants: cycle.members.length,
+        capacity: selectedChama.maxMembers,
+        amount: 'KES ' + cycle.contributionAmount.toLocaleString('en-KE'),
+        frequency: cycle.frequency,
+        start: cycle.startDate.toISOString().slice(0, 10),
+        end: '-',
+        status: cycle.status,
+        round: cycle.currentRound,
+        totalRounds: cycle.totalRounds
+    };
+}),
+  success:req.query.success || null,
+error:req.query.error || null,
   memberList: memberList.map(function(member){
     return{
         id:member._id,
@@ -65,12 +85,29 @@ catch(err){
 module.exports.createCycle_Post = async function(req,res){
 try{
 
+let existingCycle = await cyclemodel.findOne({
+chama:req.params.id,
+status:{$in: ['ready','active']}
+});
+
+if(existingCycle){
+        return res.redirect('/manager/' +chamaId+ '/cycles?error=you have an unfinished cycle already exists');
+}
+
+
+
+
+
 let name = req.body.name;
 let amount = Number(req.body.amount);
 let frequency = req.body.frequency;
 let startDate = req.body.start;
 
 let members = req.body.members || [];
+
+
+let slots = req.body.slots || {};
+
 
 if(!Array.isArray(members)){
     members = [members];
@@ -119,7 +156,6 @@ status:'active'
 })
 
 
-
 if(validMembers.length !== members.length){
     return res.redirect('/manager/' +chamaId+ '/cycles?error=invalid-date');
 }
@@ -129,11 +165,52 @@ let cycleNumber = await cyclemodel.countDocuments({
     chama:chamaId
 }) + 1;
 
-let totalRounds = validMembers.reduce(function(total,member){
-    return total + member.requestedSlots;
+let totalRounds = 0
+let cycleMembers = []
+
+
+for(let member of validMembers){
+
+let selectedSlots = Number(slots[member._id]);
+
+
+if(!Number.isInteger(selectedSlots)){
+
+return res.redirect('/manager/' +chamaId+ '/cycles?error=invalid-slots');
+
+}
+
+if(selectedSlots < 1){
+   return res.redirect('/manager/' + chamaId + '/cycles?error=invalid-slots'); 
+}
+
+if(selectedSlots > member.requestedSlots){
+   return res.redirect('/manager/' + chamaId + '/cycles?error=invalid-slots'); 
+}
+
+cycleMembers.push({
+    member:member._id,
+    slots:selectedSlots
 })
 
+totalRounds += selectedSlots;
 
+}
+
+let newCycle = new cyclemodel({
+chama:chamaId,
+cycleNumber:cycleNumber,
+name:name,
+contributionAmount:amount,
+frequency:frequency,
+startDate:selectedDate,
+members:cycleMembers,
+totalRounds:totalRounds
+})
+
+await newCycle.save();
+
+return res.redirect('/manager/' +chamaId+ '/cycles?success=created');
 
 
 }

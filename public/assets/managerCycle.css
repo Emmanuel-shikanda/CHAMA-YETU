@@ -3,6 +3,65 @@
    so it will not change your sidebar, navbar or other pages.
    Same colour variables as members.css. */
 
+
+/* Excluded Days */
+.cycles-page #excluded-days {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    width: 100%;
+}
+
+.cycles-page .cy-excluded-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.cycles-page .cy-excluded-options label {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    width: 100%;
+    padding: 11px 14px;
+    margin: 0;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 10px;
+    color: #166534;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s ease, border-color .2s ease;
+}
+
+.cycles-page .cy-excluded-options label:hover {
+    background: #dcfce7;
+    border-color: #86efac;
+}
+
+.cycles-page .cy-excluded-options input[type="checkbox"] {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 0;
+    padding: 0;
+    accent-color: #16a34a;
+    cursor: pointer;
+}
+
+.cycles-page #excluded-days small {
+    display: block;
+    width: 100%;
+    margin-top: 2px;
+    color: #64748b;
+    font-size: 11.5px;
+    line-height: 1.5;
+}
+
 .cy-slot-input {
     width: 65px;
     height: 36px;
@@ -54,7 +113,7 @@
 .cycles-page .cy-create{display:inline-flex;align-items:center;gap:10px;background:var(--g);color:#fff;font-size:14px;font-weight:600;border-radius:12px;padding:13px 22px;box-shadow:0 8px 18px rgba(22,163,74,.28);transition:background .2s ease,transform .15s ease,box-shadow .2s ease}
 .cycles-page .cy-create:hover{background:var(--g-d);box-shadow:0 10px 22px rgba(22,163,74,.34)}
 .cycles-page .cy-create:active{transform:scale(.97)}
-.cycles-page .cy-create:focus-visible,.cycles-page .cy-view:focus-visible,.cycles-page .cy-start:focus-visible,.cycles-page .cy-apply:focus-visible{outline:2px solid var(--g-d);outline-offset:2px}
+.cycles-page .cy-create:focus-visible,.cycles-page .cy-name-link:focus-visible,.cycles-page .cy-start:focus-visible,.cycles-page .cy-apply:focus-visible{outline:2px solid var(--g-d);outline-offset:2px}
 
 /* ---------- Summary cards ---------- */
 .cycles-page .cy-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:22px}
@@ -95,11 +154,22 @@
 .cycles-page .cy-apply:hover{background:var(--g-d)}
 .cycles-page .cy-apply:active{transform:scale(.97)}
 
+/* ---------- Cycles table: 7 evenly arranged columns ----------
+   Fixed layout + set column widths = the headings and the values always
+   line up, on every screen width. Text wraps inside its own column. */
 .cycles-page .cy-table-wrap{width:100%}
-.cycles-page .cy-table{width:100%;border-collapse:collapse}
-.cycles-page .cy-table th{text-align:left;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#4b5671;background:#f4f5fc;padding:14px 16px;line-height:1.4}
-.cycles-page .cy-table td{padding:16px;border-top:1px solid var(--line);vertical-align:middle;font-size:13px;color:#334155;line-height:1.45}
-.cycles-page .cy-table .r{text-align:right}
+.cycles-page .cy-table{width:100%;border-collapse:collapse;table-layout:fixed}
+.cycles-page .cy-table th:nth-child(1){width:24%}   /* Cycle Name */
+.cycles-page .cy-table th:nth-child(2){width:13%}   /* Participating Members */
+.cycles-page .cy-table th:nth-child(3){width:14%}   /* Contribution Amount */
+.cycles-page .cy-table th:nth-child(4){width:10%}   /* Frequency */
+.cycles-page .cy-table th:nth-child(5){width:11%}   /* Start Date */
+.cycles-page .cy-table th:nth-child(6){width:11%}   /* End Date */
+.cycles-page .cy-table th:nth-child(7){width:17%}   /* Current Status */
+.cycles-page .cy-table th{text-align:left;vertical-align:middle;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#4b5671;background:#f4f5fc;padding:14px 14px;line-height:1.4}
+.cycles-page .cy-table td{text-align:left;padding:16px 14px;border-top:1px solid var(--line);vertical-align:middle;font-size:13px;color:#334155;line-height:1.45;overflow-wrap:anywhere}
+.cycles-page .cy-table th:first-child,.cycles-page .cy-table td:first-child{padding-left:22px}
+.cycles-page .cy-table th:last-child,.cycles-page .cy-table td:last-child{padding-right:22px}
 .cycles-page .cy-table tbody tr{animation:cy-row .5s ease both;animation-delay:.6s;transition:background .2s ease}
 .cycles-page .cy-table tbody tr:nth-child(2){animation-delay:.67s}
 .cycles-page .cy-table tbody tr:nth-child(3){animation-delay:.74s}
@@ -109,23 +179,24 @@
 .cycles-page .cy-table tbody tr:nth-child(n+7){animation-delay:1s}
 .cycles-page .cy-table tbody tr:hover{background:#f6fbf8}
 .cycles-page .cy-table tbody tr:not(.cy-empty):hover td:first-child{box-shadow:inset 3px 0 0 var(--g)}
-.cycles-page .c-num b{font-weight:700;color:#0f172a;white-space:nowrap}
-.cycles-page .c-name{font-weight:600;color:#0f172a;min-width:150px}
-.cycles-page .c-part{color:var(--mut)}
+
+.cycles-page .cy-name-link{font-weight:700;color:#0f172a;transition:color .2s ease}
+.cycles-page .cy-name-link:hover{color:var(--g-d);text-decoration:underline}
+.cycles-page .c-part{color:var(--mut);white-space:nowrap}
 .cycles-page .c-amt b{font-weight:700;color:#0f172a;white-space:nowrap}
-.cycles-page .c-start{white-space:nowrap}
+.cycles-page .c-freq{white-space:nowrap}
+.cycles-page .c-start,.cycles-page .c-end{white-space:nowrap}
 
-.cycles-page .cy-pill{display:inline-block;font-size:11.5px;font-weight:700;padding:5px 13px;border-radius:99px;white-space:nowrap}
+/* status pill, with the Start Cycle button under it when a cycle is ready */
+.cycles-page .cy-status-box{display:flex;flex-direction:column;align-items:center;gap:8px}
+.cycles-page .cy-pill{display:inline-block;font-size:11.5px;font-weight:700;padding:0;border-radius:99px;white-space:nowrap}
 .cycles-page .cy-pill-draft{background:var(--bl-l);color:#2f3f9e}
-.cycles-page .cy-pill-ready{background:#7cf0a6;color:#064e2b}
-.cycles-page .cy-pill-active{background:#c9f0d9;color:#14633a}
-.cycles-page .cy-pill-completed{background:#bdf0d1;color:#14633a}
+.cycles-page .cy-pill-ready{color:#064e2b}
+.cycles-page .cy-pill-active{color:#14633a}
+.cycles-page .cy-pill-completed{color:#14633a}
 
-.cycles-page .c-act{white-space:nowrap}
-.cycles-page .cy-view{display:inline-block;font-size:12.5px;font-weight:700;color:var(--g-d);padding:7px 10px;border-radius:9px;transition:background .2s ease}
-.cycles-page .cy-view:hover{background:var(--g-l)}
-.cycles-page .cy-start-form{display:inline;margin:0}
-.cycles-page .cy-start{border:0;border-radius:9px;background:var(--g);color:#fff;font:700 12.5px inherit;font-family:inherit;padding:8px 14px;margin-left:6px;cursor:pointer;transition:background .2s ease,transform .15s ease,box-shadow .2s ease}
+.cycles-page .cy-start-form{display:block;margin:0}
+.cycles-page .cy-start{border:0;border-radius:9px;background:var(--g);color:#fff;font:700 12.5px inherit;font-family:inherit;padding:8px 14px;cursor:pointer;transition:background .2s ease,transform .15s ease,box-shadow .2s ease}
 .cycles-page .cy-start:hover{background:var(--g-d);box-shadow:0 6px 14px rgba(22,163,74,.28)}
 .cycles-page .cy-start:active{transform:scale(.96)}
 
@@ -138,7 +209,9 @@
 
 /* ---------- Responsive ---------- */
 @media(max-width:1280px){
-  .cycles-page .cy-table th,.cycles-page .cy-table td{padding-left:12px;padding-right:12px}
+  .cycles-page .cy-table th,.cycles-page .cy-table td{padding-left:10px;padding-right:10px}
+  .cycles-page .cy-table th:first-child,.cycles-page .cy-table td:first-child{padding-left:18px}
+  .cycles-page .cy-table th:last-child,.cycles-page .cy-table td:last-child{padding-right:18px}
 }
 @media(max-width:1100px){
   .cycles-page .cy-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -151,27 +224,61 @@
   .cycles-page .cy-table tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 3px rgba(15,23,42,.04);padding:16px 16px 14px;animation-name:cy-up;transition:transform .25s ease,box-shadow .25s ease}
   .cycles-page .cy-table tbody tr:hover{background:#fff;transform:translateY(-3px);box-shadow:0 12px 24px rgba(15,23,42,.09)}
   .cycles-page .cy-table tbody tr:not(.cy-empty):hover td:first-child{box-shadow:none}
-  .cycles-page .cy-table td{display:block;border:0;padding:0}
-  .cycles-page .c-num{grid-column:1;grid-row:1}
-  .cycles-page .c-status{grid-column:2;grid-row:1;justify-self:end}
-  .cycles-page .c-name{grid-column:1/-1;grid-row:2;font-size:15.5px;margin-top:4px;min-width:0}
-  .cycles-page .c-part,.cycles-page .c-amt,.cycles-page .c-freq,.cycles-page .c-start{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;font-size:12.5px;padding-top:6px;border-top:1px dashed var(--line)}
-  .cycles-page .c-part{grid-row:3;margin-top:6px}
-  .cycles-page .c-amt{grid-row:4}
-  .cycles-page .c-freq{grid-row:5}
-  .cycles-page .c-start{grid-row:6}
-  .cycles-page .c-part::before,.cycles-page .c-amt::before,.cycles-page .c-freq::before,.cycles-page .c-start::before{content:attr(data-label);font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#94a3b8}
-  .cycles-page .c-act{grid-column:1/-1;grid-row:7;display:flex;gap:8px;margin-top:6px;text-align:left}
-  .cycles-page .cy-view{flex:1;text-align:center;background:var(--g-l);padding:10px 12px}
-  .cycles-page .cy-start-form{display:block;flex:1}
-  .cycles-page .cy-start{width:100%;margin:0;padding:10px 12px}
-  .cycles-page .cy-empty{grid-column:1/-1}
-  .cycles-page .cy-empty td{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:34px 16px}
+  .cycles-page .cy-table td,
+  .cycles-page .cy-table td:first-child,
+  .cycles-page .cy-table td:last-child{display:block;border:0;padding:0}
+
+  /* top line: cycle name (left) and status (right) */
+  .cycles-page .c-name{grid-column:1;grid-row:1;font-size:15.5px;line-height:1.35}
+  .cycles-page .c-status{display:contents}
+  .cycles-page .cy-status-box{display:contents}
+  .cycles-page .cy-pill{grid-column:2;grid-row:1;justify-self:end}
+
+  /* then one tidy label / value line each */
+  .cycles-page .c-part,.cycles-page .c-amt,.cycles-page .c-freq,.cycles-page .c-start,.cycles-page .c-end{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12.5px;padding-top:7px;border-top:1px dashed var(--line)}
+  .cycles-page .c-part{grid-row:2;margin-top:6px}
+  .cycles-page .c-amt{grid-row:3}
+  .cycles-page .c-freq{grid-row:4}
+  .cycles-page .c-start{grid-row:5}
+  .cycles-page .c-end{grid-row:6}
+  .cycles-page .c-part::before,.cycles-page .c-amt::before,.cycles-page .c-freq::before,.cycles-page .c-start::before,.cycles-page .c-end::before{content:attr(data-label);font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#94a3b8}
+
+  /* Start Cycle (only on ready cycles) sits full width at the bottom */
+/* Compact Start Cycle button on tablet and phone */
+.cycles-page .cy-start-form{
+    grid-column:1/-1;
+    grid-row:7;
+    justify-self:end;
+    margin-top:6px;
+}
+
+.cycles-page .cy-start{
+    width:auto;
+    min-width:110px;
+    padding:8px 16px;
+    font-size:12px;
+    border-radius:9px;
+}
+.cycles-page .cy-status-box{display:flex;flex-direction:column;align-items:center;gap:8px}
+.cycles-page .cy-pill{display:inline-block;font-size:11.5px;font-weight:700;padding:0;border-radius:99px;white-space:nowrap}
+.cycles-page .cy-pill-draft{background:var(--bl-l);color:#2f3f9e}
+.cycles-page .cy-pill-ready{color:#064e2b}
+.cycles-page .cy-pill-active{color:#14633a}
+.cycles-page .cy-pill-completed{color:#14633a}
+.cycles-page .cy-empty{grid-column:1/-1}
+.cycles-page .cy-empty td{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:34px 16px}
 }
 @media(max-width:820px){
   .cycles-page{padding:18px 14px 32px}
   .cycles-page .cy-table tbody{grid-template-columns:minmax(0,1fr)}
   .cycles-page .cy-create{width:100%;justify-content:center}
+  .cycles-page .cy-status-box{display:flex;flex-direction:column;align-items:center;gap:8px}
+.cycles-page .cy-pill{display:inline-block;font-size:11.5px;font-weight:700;padding:0;border-radius:99px;white-space:nowrap}
+.cycles-page .cy-pill-draft{background:var(--bl-l);color:#2f3f9e}
+.cycles-page .cy-pill-ready{color:#064e2b}
+.cycles-page .cy-pill-active{color:#14633a}
+.cycles-page .cy-pill-completed{color:#14633a}
+
 }
 @media(max-width:480px){
   .cycles-page .cy-stats{gap:10px}
@@ -179,6 +286,13 @@
   .cycles-page .cy-filter{width:100%}
   .cycles-page .cy-select{flex:1}
   .cycles-page .cy-select select{width:100%}
+  .cycles-page .cy-status-box{display:flex;flex-direction:column;align-items:center;gap:8px}
+.cycles-page .cy-pill{display:inline-block;font-size:11.5px;font-weight:700;padding:0;border-radius:99px;white-space:nowrap}
+.cycles-page .cy-pill-draft{background:var(--bl-l);color:#2f3f9e}
+.cycles-page .cy-pill-ready{color:#064e2b}
+.cycles-page .cy-pill-active{color:#14633a}
+.cycles-page .cy-pill-completed{color:#14633a}
+
 }
 @media(prefers-reduced-motion:reduce){
   .cycles-page *,.cycles-page *::before{animation:none!important;transition:none!important}
@@ -220,7 +334,7 @@
 .cycles-page .cy-money input{border:0;border-radius:0;background:transparent;box-shadow:none!important}
 
 /* participating members */
-.cycles-page .cy-m-wrap{margin-top:22px;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;counter-reset:cySel}
+.cycles-page .cy-m-wrap{width:100%; grid-column:1/-1;margin-top:22px;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;counter-reset:cySel}
 .cycles-page .cy-m-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;background:#f4f5fc;border-bottom:1px solid var(--line)}
 .cycles-page .cy-m-head h3{margin:0;font-size:13.5px;font-weight:700}
 .cycles-page .cy-m-head span{font-size:11.5px;color:var(--mut)}
@@ -319,3 +433,4 @@
 }
 /* 3 steps x 16px = from the first dot to the fourth dot */
 @keyframes cy-dot-slide{from{transform:translateX(0)}to{transform:translateX(48px)}}
+

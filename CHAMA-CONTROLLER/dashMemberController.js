@@ -13,14 +13,9 @@ module.exports.dashMemebr_get= async function(req,res){
 
 let selectedChama =  await chamaModel.findById(req.params.id);
 
-console.log('Selected Chama:', selectedChama);
-
-console.log('Chama ID:', selectedChama._id);
-
 if(!selectedChama){
  return res.redirect('/dashboard')
 }
-
 
 
 
@@ -49,8 +44,6 @@ isRead:false
 .sort({createdAt:-1})
 .limit(5);
 
-console.log('CHAMA ID BEFORE RENDER:', selectedChama._id);
-console.log('CHAMA OBJECT BEFORE RENDER:', selectedChama);
 
 res.render('memberDash',{
     user:res.locals.user,

@@ -35,10 +35,20 @@ startDate:{
     type:Date,
     required:true
 },
+
 members:[{
+member:{
 type:mongoose.Schema.Types.ObjectId,
-ref:'chamaMemberModel',
+ref:'members',
 required:true
+},
+
+slots:{
+type:Number,
+required:true,
+min:1
+}
+
 
 }],
 status:{

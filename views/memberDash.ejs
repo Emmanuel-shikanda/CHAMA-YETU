@@ -106,7 +106,7 @@
       <div><small>Frequency</small><b>Monthly</b></div>
       <div><small>Next Due Date</small><b>28 Nov 2026</b></div>
      </div>
-     <div class="md-card-foot"><small>Round 4 contribution</small><a href="/contributions/new" class="md-btn md-btn-forest">Make Contribution</a></div>
+     <div class="md-card-foot"><small>Round 4 contribution</small><a href="/dashMember/<%=chamaId%>/memberPortal/<%= membership._id%>/contributions" class="md-btn md-btn-forest">Make Contribution</a></div>
     </section>
     <section class="md-card">
      <div class="md-card-head"><h2>My Payout Information</h2><span class="md-pill md-pill-slot">Slot #4</span></div>
@@ -122,7 +122,7 @@
    <!-- Activity + announcements -->
    <div class="md-two">
     <section class="md-card">
-     <div class="md-card-head"><h2>Recent Activity</h2><a href="/transactions" class="md-link">View All Transactions</a></div>
+     <div class="md-card-head"><h2>Recent Activity</h2><a href="/dashMember/<%=chamaId%>/memberPortal/<%= membership._id%>/transactions" class="md-link">View All Transactions</a></div>
      <ul class="md-activity">
       <% activityList.forEach(function(a){ %>
       <li><div><b><%= a.title %></b><small><%= a.date %></small></div><span class="md-amt md-amt-<%= a.dir %>"><%= a.amount %></span></li>

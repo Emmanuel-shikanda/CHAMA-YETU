@@ -20,6 +20,7 @@
     font-weight: 700;
     border-radius: 50%;
     flex-shrink: 0;
+
 }
 .ms-sidebar{
   --ms-glass:rgba(26, 193, 99, 0.947);      /* glass tint: change this to recolour (last number = see-through) */
@@ -35,7 +36,7 @@
   border-radius:20px; padding:20px 14px;
   overflow-y:auto; overflow-x:hidden;
 }
-.ms-sidebar *{ box-sizing:border-box; }
+.ms-sidebar *{ box-sizing:border-box; overflow:hidden;height: auto;}
 .ms-sidebar a{ color:inherit; text-decoration:none; }
 
 /* ---------- Logo ---------- */
