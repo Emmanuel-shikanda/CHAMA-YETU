@@ -115,43 +115,57 @@
 
                 </div>
 
-                <div class="mv-actions">
+               <div class="mv-actions">
 
-                   <% if (m.status === 'suspended') { %>
+    <% if (String(m.user._id) !== String(user._id)) { %>
 
-    <form action="/manager/<%= chamaId %>/members/<%= m._id %>/restore" method="post">
-        <button type="submit" class="mv-reactivate-btn">
-    Reactivate Member
-</button>
-    </form>
+        <% if (m.status === 'suspended') { %>
 
-<% } else { %>
+            <form action="/manager/<%= chamaId %>/members/<%= m._id %>/restore" method="post">
+                <button type="submit" class="mv-reactivate-btn">
+                    Reactivate Member
+                </button>
+            </form>
 
-     <form action="/manager/<%= chamaId %>/members/<%= m._id %>/suspend" method="post">
-                        <button type="submit" class="mv-btn mv-btn-suspend">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg>
-                            Suspend Member
-                        </button>
-                    </form>
+        <% } else { %>
 
-<% } %>
-                 <% if (m.status === 'blocked') { %>
-                    <form action="/manager/<%= chamaId %>/members/<%= m._id %>/unblock" method="post">
-                        <button type="submit" class="mv-btn mv-btn-unblock">
-                            unblockmember
-                        </button>
-                    </form>
-                   <% }else{%>
-   <form action="/manager/<%= chamaId %>/members/<%= m._id %>/block" method="post">
-                        <button type="submit" class="mv-btn mv-btn-block">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.7 5.7l12.6 12.6"/></svg>
-                            Block Member
-                        </button>
-                    </form>
+            <form action="/manager/<%= chamaId %>/members/<%= m._id %>/suspend" method="post">
+                <button type="submit" class="mv-btn mv-btn-suspend">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M10 9v6M14 9v6"/>
+                    </svg>
+                    Suspend Member
+                </button>
+            </form>
 
-                 <% } %>
+        <% } %>
 
-                </div>
+        <% if (m.status === 'blocked') { %>
+
+            <form action="/manager/<%= chamaId %>/members/<%= m._id %>/unblock" method="post">
+                <button type="submit" class="mv-btn mv-btn-unblock">
+                    Unblock Member
+                </button>
+            </form>
+
+        <% } else { %>
+
+            <form action="/manager/<%= chamaId %>/members/<%= m._id %>/block" method="post">
+                <button type="submit" class="mv-btn mv-btn-block">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M5.7 5.7l12.6 12.6"/>
+                    </svg>
+                    Block Member
+                </button>
+            </form>
+
+        <% } %>
+
+    <% } %>
+
+</div>
 
             </section>
 

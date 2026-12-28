@@ -26,7 +26,7 @@ frequency:{
     enum:['daily','weekly','biweekly',"monthly"],
     required: true
 },
-exludedDays:{
+excludedDays:{
     type:[String],
     enum:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
     default:[]
@@ -35,7 +35,10 @@ startDate:{
     type:Date,
     required:true
 },
-
+endDate:{
+    type:Date,
+    default:null
+},
 members:[{
 member:{
 type:mongoose.Schema.Types.ObjectId,
@@ -61,6 +64,30 @@ currentRound:{
     default:0,
     min:0
 },
+
+rounds:[{
+
+roundNumber:{
+    type:Number,
+    required:true
+},
+member:{
+    type:mongoose.Schema.Types.ObjectId,
+    ref:'members',
+    required:true
+},
+scheduledDate:{
+    type:Date,
+    required:true
+},
+status:{
+    type:String,
+    enum:['upcoming','current','completed'],
+    default:'upcoming'
+}
+
+}],
+
 totalRounds:{
     type:Number,
     required:true,
@@ -72,10 +99,7 @@ totalRounds:{
 
 
 
-
 let cyclemodel = mongoose.model('cyclemodel',cycleSchema);
-
-
 
 
 module.exports=cyclemodel;

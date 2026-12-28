@@ -207,7 +207,9 @@
                                             <% } else if(member.status === 'active') { %>
 
                                                 <a href="#">Send Reminder</a>
-                                                <a href="#">Manage Membership</a>
+                                         <form action="/manager/<%= chama._id %>/viewMember/<%= member._id %>" method="GET">
+                                                <button type="submit">manage membership</button>
+                                              </form>
 
                                             <% } else if(member.status === 'suspended') { %>
 
@@ -217,7 +219,9 @@
     Reactivate Member
 </button>
     </form>
-                                                <a href="#">Manage Membership</a>
+                                             <form action="/manager/<%= chama._id %>/viewMember/<%= member._id %>" method="GET">
+                                                <button type="submit">manage membership</button>
+                                              </form>
 
                                             <% } else if(member.status === 'exited') { %>
 

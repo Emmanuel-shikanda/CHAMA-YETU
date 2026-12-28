@@ -5,6 +5,13 @@
    ========================================================== */
 
 /* page background (same lavender-white as the Chairman dashboard) */
+
+.nt-message {
+    white-space: pre-line;
+    line-height: 1.7;
+}
+
+
 html:has(.member-dashboard) body{ background:#f8f7ff; }
 
 .member-dashboard{

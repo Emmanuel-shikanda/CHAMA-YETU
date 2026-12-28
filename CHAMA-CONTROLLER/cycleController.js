@@ -4,6 +4,11 @@ let chamaMemberModel = require ('../model/chamaMemberModel');
 
 let cyclemodel = require('../model/cycleModel');
 
+let notificationModel = require('../model/notificationsModule');
+
+let mongoose = require('mongoose');
+
+let updateCycleRounds = require('../cycleScheduler');
 
 
 module.exports.cycles_get = async function(req,res){
@@ -51,7 +56,9 @@ try{
         amount: 'KES ' + cycle.contributionAmount.toLocaleString('en-KE'),
         frequency: cycle.frequency,
         start: cycle.startDate.toISOString().slice(0, 10),
-        end: '-',
+        end: cycle.endDate
+            ?cycle.endDate.toISOString().slice(0,10)
+            :'-',
         status: cycle.status,
         round: cycle.currentRound,
         totalRounds: cycle.totalRounds
@@ -65,7 +72,8 @@ error:req.query.error || null,
         name:member.user.fullname,
         no:member.memberNumber,
         photo:member.user.profilePicture || '',
-        requestedSlots:member.requestedSlots
+        requestedSlots:member.requestedSlots,
+        isChairman:member.user._id.toString() === selectedChama.chairman.toString()
     };
   })
  })
@@ -82,7 +90,11 @@ catch(err){
 
 }
 
+
+
 module.exports.createCycle_Post = async function(req,res){
+    let chamaId = req.params.id;
+
 try{
 
 let existingCycle = await cyclemodel.findOne({
@@ -95,12 +107,10 @@ if(existingCycle){
 }
 
 
-
-
-
 let name = req.body.name;
 let amount = Number(req.body.amount);
 let frequency = req.body.frequency;
+let excludedDays = frequency === 'daily' ? (req.body.excludedDays || []) : [];
 let startDate = req.body.start;
 
 let members = req.body.members || [];
@@ -113,13 +123,39 @@ if(!Array.isArray(members)){
     members = [members];
 }
 
-let chamaId = req.params.id;
+
 
 let chama = await chamaModel.findById(chamaId);
 
 if(!chama){
     return res.redirect('dashboard');
 }
+
+let chairmanMembership = await
+chamaMemberModel.findOne({
+    chama:chamaId,
+    user:chama.chairman,
+    status:{$in:['active','suspended']}
+
+})
+
+if(!chairmanMembership || 
+    (chairmanMembership.status === 'suspended' &&
+        chairmanMembership.suspensionReason !== 'not-selected'
+    )){
+        return res.redirect('/manager/'+ chamaId + '/cycles?error=chairman-membership-not-found');
+    }
+
+let chairmanMemberId = chairmanMembership._id.toString();
+
+if(!members.some(function(id){
+    return id.toString()===
+    chairmanMemberId;
+})){
+    members.push(chairmanMemberId);
+}
+
+
 
 if(members.length < 3){
     return res.redirect('/manager/' +chamaId+ '/cycles?error=minimum-members');
@@ -140,6 +176,32 @@ if(!allowedFrequencies.includes(frequency)){
     return res.redirect('/manager/' +chamaId+ '/cycles?error=invalid-frequency');
 }
 
+
+let allowedDays = [
+'Monday',
+'Tuesday',
+'Wednesday',
+'Thursday',
+'Friday',
+'Saturday',
+'Sunday'
+]
+
+if(!Array.isArray(excludedDays)){
+   excludedDays = [excludedDays];
+}
+
+
+if(!excludedDays.every(function(day){
+    return allowedDays.includes(day);
+})){
+    return res.redirect('/manager/' +chamaId+ '/cycles?error=invalid-days');  
+}
+
+if(frequency === 'daily' && excludedDays.length === 7){
+   return res.redirect('/manager/' +chamaId+ '/cycles?error=all-days-excluded');   
+}
+
 let selectedDate = new Date(startDate);
 let today = new Date();
 
@@ -152,12 +214,18 @@ if(!startDate || isNaN(selectedDate.getTime()) || selectedDate < today){
 let validMembers = await chamaMemberModel.find({
 _id:{$in:members},
 chama:chamaId,
-status:'active'
+$or:[
+    {status:'active'},
+    {
+        status:'suspended',
+        suspensionReason:'not-selected'
+    }
+]
 })
 
 
 if(validMembers.length !== members.length){
-    return res.redirect('/manager/' +chamaId+ '/cycles?error=invalid-date');
+    return res.redirect('/manager/' +chamaId+ '/cycles?error=invalid-members');
 }
 
 
@@ -203,12 +271,113 @@ cycleNumber:cycleNumber,
 name:name,
 contributionAmount:amount,
 frequency:frequency,
+excludedDays:frequency === 'daily' ?  excludedDays :[],
 startDate:selectedDate,
 members:cycleMembers,
-totalRounds:totalRounds
+totalRounds:totalRounds,
+
 })
 
 await newCycle.save();
+
+await chamaMemberModel.updateMany(
+    {
+        chama:chamaId,
+        status:'active',
+        _id:{$nin:members}
+    },
+    {
+        $set:{
+            status:'suspended',
+            suspensionReason:'not-selected'
+        }
+    }
+)
+await chamaMemberModel.updateMany(
+   {
+   _id:{$in:members},
+   chama:chamaId,
+   status:'suspended',
+   suspensionReason:'not-selected'
+   },
+   {
+    $set:{
+        status:'active',
+        suspensionReason:null
+    }
+   }
+)
+
+//notification for selected participants.
+
+let batchId = new mongoose.Types.ObjectId();
+
+let notifications = validMembers.map(function(member){
+
+let allocatedMember = cycleMembers.find(function(item){
+    return item.member.toString()===member._id.toString();
+});
+
+return{
+batchId:batchId,
+chama:chamaId,
+recipient:member.user,
+audience:'member',
+title:'New cycle created: '+ name,
+message:
+    'The ' + name + ' cycle has been created. \n\n' +
+
+    'CYCLE DETAILS\n'+
+
+    'contribution: KES ' + amount.toLocaleString('en-KE') + '\n' +
+    'Frequency: ' + frequency + '\n' +
+    'start date :' + selectedDate.toISOString('en-KE').slice(0,10) + '\n\n' +
+
+    'YOUR PARTICIPATION\n'+
+
+    'slots requested: ' + member.requestedSlots + '\n' +
+    'slots allocated: ' + allocatedMember.slots + '\n\n' ,
+    category:'membership'
+
+};
+
+
+
+});
+
+await notificationModel.insertMany(notifications)
+
+//notification for selected chairman.
+
+let chairmanNotification = {
+batchId:batchId,
+chama:chamaId,
+recipient:chama.chairman,
+audience:'chairman',
+title:'cycle created successfully',
+message:
+    ' your cycle ' + name + ' cycle has been created successfully .\n\n' +
+
+    'CYCLE DETAILS\n\n'+
+
+    'contribution: KES ' + amount.toLocaleString('en-KE') + '\n' +
+    'Frequency: ' + frequency + '\n' +
+    'start date :' + selectedDate.toISOString('en-KE').slice(0,10) + '\n' +
+    'total rounds : ' + totalRounds,
+
+
+    category:'membership'
+
+};
+
+
+
+;
+
+await notificationModel.insertMany(chairmanNotification)
+
+
+
 
 return res.redirect('/manager/' +chamaId+ '/cycles?success=created');
 
@@ -223,6 +392,292 @@ return res.status(500).send('unable to create cycle');
 }
 }
 
+
+
+module.exports.startCycle_Post = async function(req,res){
+
+let chamaId = req.params.id;
+
+try{
+
+let cycle = await cyclemodel.findOne({
+chama:chamaId,
+cycleNumber:req.params.number
+})
+
+if(!cycle){
+    return res.redirect('/manager/' +chamaId+ '/cycles?error=cycle-not-found');
+}
+
+if(cycle.status !== 'ready'){
+     return res.redirect('/manager/' +chamaId+ '/cycles?error=cycle-not-ready');
+}
+
+let rounds = [];
+
+let currentDate = new Date(cycle.startDate);
+
+let roundNumber = 1;
+
+function getNextDate(date){
+
+    let nextDate = new Date (date);
+
+    if(cycle.frequency === 'daily'){
+        nextDate.setUTCDate(nextDate.getUTCDate() + 1);
+    }
+
+    else if(cycle.frequency === 'weekly'){
+        nextDate.setUTCDate(nextDate.getUTCDate() + 7);
+    }
+
+    else if(cycle.frequency === 'biweekly'){
+        nextDate.setUTCDate(nextDate.getUTCDate() + 14);
+    }
+
+
+    else if(cycle.frequency === 'monthly'){
+
+    let originalDay = nextDate.getUTCDate();
+
+    nextDate.setUTCDate(1);
+
+    nextDate.setUTCMonth(nextDate.getUTCMonth() + 1);
+
+    let lastDay = new Date(
+        Date.UTC(
+            nextDate.getFullYear(),
+            nextDate.getUTCMonth() + 1,
+            0
+        )
+    ).getUTCDate();
+
+    nextDate.setUTCDate(Math.min(originalDay,lastDay));
+
+    }
+
+return nextDate;
+
+}
+
+function isExcludedDay(date){
+
+let dayNumber = date.getUTCDay();
+
+
+let dayNames = [
+'Sunday',
+'Monday',
+'Tuesday',
+'Wednesday',
+'Thursday',
+'Friday',
+'Saturday'
+]
+
+let dayName = dayNames[dayNumber];
+
+return cycle.excludedDays.includes(dayName);
+
+
+}
+
+for(let cycleMember of cycle.members){
+
+for(let slot = 1; slot<=cycleMember.slots; slot++){
+
+    while(isExcludedDay(currentDate)){
+    currentDate = getNextDate(currentDate)
+    }
+    rounds.push({
+        roundNumber:roundNumber,
+        member: cycleMember.member,
+        scheduledDate: new Date(currentDate),
+        status:'upcoming'
+    })
+
+    roundNumber ++;
+
+    currentDate = getNextDate(currentDate);
+
+}
+
+
+}
+
+cycle.rounds = rounds;
+
+if(rounds.length > 0){
+    cycle.endDate = rounds[rounds.length - 1].scheduledDate;
+}
+
+cycle.status = 'active';
+
+cycle.currentRound = 0;
+
+await cycle.save();
+
+await updateCycleRounds();
+
+//get chama details
+
+let chama = await chamaModel.findById(chamaId);
+
+//get participating members
+
+
+let memberIds = cycle.members.map(function(item){
+    return item.member;
+})
+
+let participattingMembers = await chamaMemberModel.find({
+    _id:{$in:memberIds },
+    chama:chamaId,
+    status:'active'
+})
+
+//first contribution date
+
+let firstContributionDate = rounds[0].scheduledDate
+.toISOString()
+.slice(0,10)
+
+
+//notification for participating members
+
+let membershipBatchId = new mongoose.Types.ObjectId();
+
+let memberNotifications =  participattingMembers.map(function(member){
+    
+
+    let allocatedMember = cycle.members.find(function(item){
+        return item.member.toString()=== member._id.toString();
+    })
+
+
+return{
+batchId: membershipBatchId,
+chama:chamaId,
+recipient:member.user,
+audience:'member',
+title:'cycle started: '+ cycle.name,
+message:
+    'The ' + cycle.name + ' cycle has officially started.\n\n' +
+
+    'CYCLE DETAILS\n'+
+
+    'contribution: KES ' + cycle.contributionAmount.toLocaleString('en-KE') + '\n' +
+    'Frequency: ' + cycle.frequency + '\n' +
+   'First contribution date: ' + firstContributionDate + '\n\n' +
+
+    'YOUR PARTICIPATION\n'+
+
+    'Allocated slots: ' + allocatedMember.slots + '\n' +
+    'total cycle rounds ' + cycle.totalRounds,
+    
+    category:'contribution'
+};
+
+
+});
+
+if(memberNotifications.length > 0){
+await notificationModel.insertMany(memberNotifications);
+
+}
+
+
+//notification for the chairman
+
+
+if(chama && chama.chairman){
+
+await notificationModel.create({
+batchId: new mongoose.Types.ObjectId(),
+chama:chamaId,
+recipient:chama.chairman,
+audience:'chairman',
+title:'Cycle started Successsfully',
+message:
+    'your cycle' + cycle.name + ' has officially started.\n\n' +
+
+    'CYCLE DETAILS\n'+
+
+    'contribution: KES ' + cycle.contributionAmount.toLocaleString('en-KE') + '\n' +
+    'Frequency: ' + cycle.frequency + '\n' +
+   'First contribution date: ' + firstContributionDate + '\n\n' +
+   'total rounds: '+ cycle.totalRounds + '\n' +
+   'Expected completion date : '+
+   cycle.endDate.toISOString().slice(0,10),
+
+    category:'system'
+})
+
+
+}
+
+
+
+
+return res.redirect('/manager/' +chamaId+ '/cycles?success=cycle-started');
+
+
+}
+catch(err){
+
+
+console.log(err)
+return res.status(500).send('unable to start cycle');
+
+}
+
+
+}
+
+
+module.exports.deleteCycle_post = async function(req,res){
+    let chamaId = req.params.id;
+
+try{
+
+let cycle = await cyclemodel.findOne({
+    chama:chamaId,
+    cycleNumber:req.params.number
+});
+
+if(!cycle){
+  return res.redirect('/manager/' +chamaId+ '/cycles?error=cycle-not-found');  
+}
+
+if(cycle.status === 'active'){
+    return res.redirect('/manager/' +chamaId+ '/cycles?error=cycle-cannot-be-deleted');
+}
+
+await cyclemodel.findByIdAndDelete(cycle._id);
+
+
+ return res.redirect('/manager/' +chamaId+ '/cycles?success=cycle-deleted');
+
+
+}
+catch(err){
+
+console.log(err)
+
+ return res.status(500).send('unable to delete cycle');
+
+}
+
+
+
+
+
+
+
+
+
+
+}
 
 
 

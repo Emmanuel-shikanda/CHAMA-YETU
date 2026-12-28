@@ -2,7 +2,7 @@ let express = require('express');
 
 let cookieParser = require('cookie-parser')
 
-let {routerProtection,checkUser} = require('./middleware/routerprotection');
+let {checkUser} = require('./middleware/routerprotection');
 
 let maincontroller= require('./CHAMA-CONTROLLER/maincontroller');
 
@@ -36,7 +36,6 @@ let cycle = require('./CHAMA-ROUTES/cycleroute');
 require('dns').setServers(['8.8.8.8', '8.8.4.4']);
 
 
-
 //.env file connection
 
 require("dotenv").config();
@@ -52,6 +51,8 @@ const mongoose = require('mongoose');
 mongoose.connect(process.env.MONGO_URI)
 .then(function(){
 console.log('database-connected');
+
+require('./cycleScheduler');
 
 let PORT = process.env.PORT || 3000;
 

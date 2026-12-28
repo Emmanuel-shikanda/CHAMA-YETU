@@ -4,6 +4,11 @@
    Same look as the chairman page. The send form, delete button and
    other unused styles are removed. Members only receive notifications.
    ========================================================== */
+
+.nt-message {
+    white-space: pre-line;
+    line-height: 1.7;
+}
 .menu-button{
   display:none;
 }

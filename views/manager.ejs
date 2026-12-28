@@ -37,7 +37,9 @@
           <div class="profile-info">
             <h2><%= chama.chamaName %></h2>
             <p><%= chama.type %> / Member &bull; <%= chama.frequency %></p>
-            <p class="profile-draw">Next Draw: 28 Nov 2026</p>
+            <p class="profile-draw">Next Draw: <%= nextRound
+        ? new Date(nextRound.scheduledDate).toLocaleDateString('en-KE')
+        : 'Not scheduled' %></p>
             <span class="profile-tag profile-round">join code: <%= chama.joinCode %></span>
             <span class="profile-paid">10/12 Paid</span>
           </div>
@@ -52,21 +54,28 @@
           <article class="stat-card">
             <div class="stat-text">
               <p class="stat-label">Total Members</p>
-              <p class="stat-value"><%= totalMembers %></p>
+              <p class="stat-value"><%= registeredMembers %></p>
             </div>
             <img class="stat-icon" src="/assets/images/icons8-people-100.png" alt="Members">
             <p class="stat-note stat-green">100%  Verified</p>
           </article>
 
           <!-- Cash Collected card with CSS progress ring -->
-          <article class="stat-card">
-            <div class="stat-text">
-              <p class="stat-label">Collected </p>
-              <p class="stat-value">KES<br>150,000</p>
-            </div>
-            <div class="ring" style="--percent: 83;"><span>83%</span></div>
-            <p class="stat-note stat-green"><img src="/assets/images/icons8-payment-100.png" alt="Target"> Target: KES 180,000</p>
-          </article>
+        <article class="stat-card">
+    <div class="stat-text">
+        <p class="stat-label">Collected</p>
+        <p class="stat-value">KES<br>0</p>
+    </div>
+
+    <div class="ring" style="--percent: 0;">
+        <span>0%</span>
+    </div>
+
+    <p class="stat-note stat-green">
+        <img src="/assets/images/icons8-payment-100.png" alt="Target">
+        Target: KES 0
+    </p>
+</article>
 
           <article class="stat-card">
             <div class="stat-text">
@@ -77,23 +86,45 @@
             <p class="stat-note stat-orange"> 2 Members Pending</p>
           </article>
 
-          <article class="stat-card">
-            <div class="stat-text">
-              <p class="stat-label">Current Cycle</p>
-              <p class="stat-value">Round 4</p>
-            </div>
-            <img class="stat-icon" src="/assets/images/icons8-rotation-100.png" alt="Cycle">
-            <p class="stat-note">Target: KES 180,000</p>
-          </article>
+         <article class="stat-card">
+  <div class="stat-text">
+    <p class="stat-label">Current Cycle</p>
+    <p class="stat-value">
+      <%= activeCycle
+        ? (activeCycle.currentRound > 0
+          ? 'Round ' + activeCycle.currentRound + ' of ' + activeCycle.totalRounds
+          : 'Not Started')
+        : 'No Active Cycle' %>
+    </p>
+  </div>
 
-          <article class="stat-card">
-            <div class="stat-text">
-              <p class="stat-label">Next Payout</p>
-              <p class="stat-value">180,000</p>
-            </div>
-            <img class="stat-icon" src="/assets/images/icons8-next-100.png" alt="Payout">
-            <p class="stat-note">To: Grace Achieng</p>
-          </article>
+  <img class="stat-icon" src="/assets/images/icons8-rotation-100.png" alt="Cycle">
+
+  <p class="stat-note">
+    <%= activeCycle
+      ? activeCycle.name + ' • KES ' + activeCycle.contributionAmount
+      : 'No active cycle currently' %>
+  </p>
+</article>
+
+        <article class="stat-card">
+  <div class="stat-text">
+    <p class="stat-label">Next Payout</p>
+    <p class="stat-value">
+      <%= nextRound && activeCycle
+        ? 'KES ' + (activeCycle.contributionAmount * activeCycle.totalRounds).toLocaleString('en-KE')
+        : 'Not scheduled' %>
+    </p>
+  </div>
+
+  <img class="stat-icon" src="/assets/images/icons8-next-100.png" alt="Payout">
+
+  <p class="stat-note">
+    <%= nextRound && nextRound.member && nextRound.member.user
+      ? 'To: ' + nextRound.member.user.fullname
+      : 'No upcoming payout' %>
+  </p>
+</article>
 
           <article class="stat-card">
             <div class="stat-text">
@@ -115,23 +146,35 @@
       <!-- Cycle Overview -->
       <section class="card cycle-overview">
         <div class="overview-top">
-          <div>
-            <h2 class="card-title">Cycle Overview</h2>
-            <p class="card-sub">10 of 12 Members Contributed</p>
-          </div>
-          <div class="overview-chips">
-            <span class="chip chip-green">Cycle 4 of 12 &mdash; Active</span>
-            <span class="chip chip-green">Next: Halima Omar (Round 5)</span>
-          </div>
-        </div>
+    <div>
+        <h2 class="card-title">Cycle Overview</h2>
 
+        <p class="card-sub">
+            <%= activeCycle
+                ? 'Round ' + activeCycle.currentRound + ' of ' + activeCycle.totalRounds
+                : 'No active cycle' %>
+        </p>
+    </div>
+
+    <div class="overview-chips">
+        <span class="chip chip-green">
+            <%= activeCycle ? activeCycle.name + ' — Active' : 'No Active Cycle' %>
+        </span>
+
+        <span class="chip chip-green">
+            <%= nextRound && nextRound.member && nextRound.member.user
+                ? 'Next: ' + nextRound.member.user.fullname + ' (Round ' + nextRound.roundNumber + ')'
+                : 'No upcoming payout' %>
+        </span>
+    </div>
+</div>
         <div class="status-bar">
-          <span class="status-label">CONTRIBUTION STATUS:</span>
-          <span class="pill pill-paid">Paid: 10</span>
-          <span class="pill pill-pending">Pending: 1</span>
-          <span class="pill pill-unpaid">Unpaid: 1</span>
-          <span class="status-hint">Click any member row for full round details</span>
-        </div>
+    <span class="status-label">CONTRIBUTION STATUS:</span>
+
+    <span class="status-hint">
+        Payment tracking is not yet configured.
+    </span>
+</div>
 
         <div class="table-wrap">
           <table class="table">
@@ -144,19 +187,62 @@
               </tr>
             </thead>
             <tbody>
-              <tr><td>Slot #1 &bull; Turn 1</td><td>David Kimani <small>(Chairman)</small></td><td><span class="pill pill-paid">Paid (KES 15,000)</span></td><td><span class="pill pill-done">Done (Disbursed R1)</span></td></tr>
-              <tr><td>Slot #2 &bull; Turn 2</td><td>Kevin Odhiambo</td><td><span class="pill pill-paid">Paid (KES 15,000)</span></td><td><span class="pill pill-done">Done (Disbursed R2)</span></td></tr>
-              <tr><td>Slot #3 &bull; Turn 3</td><td>Peter Kamau <small>(Treasurer)</small></td><td><span class="pill pill-paid">Paid (KES 15,000)</span></td><td><span class="pill pill-done">Done (Disbursed R3)</span></td></tr>
-              <tr class="row-current"><td>Slot #4 &bull; Turn 4</td><td>Grace Achieng <small class="green">(Next Beneficiary)</small></td><td><span class="pill pill-paid">Paid (KES 15,000)</span></td><td><span class="pill pill-receiving">Receiving Now (R4 &bull; KES 180k)</span> <a href="#" class="details-link">Details &rarr;</a></td></tr>
-              <tr><td>Slot #5 &bull; Turn 5</td><td>Halima Omar</td><td><span class="pill pill-paid">Paid (KES 15,000)</span></td><td><span class="pill pill-scheduled">Scheduled (R5)</span></td></tr>
-              <tr><td>Slot #6 &bull; Turn 6</td><td>Mary Muthoni <small>(Secretary)</small></td><td><span class="pill pill-paid">Paid (KES 15,000)</span></td><td><span class="pill pill-scheduled">Scheduled (R6)</span></td></tr>
-              <tr><td>Slot #7 &bull; Turn 7</td><td>Emmanuel Onyango</td><td><span class="pill pill-paid">Paid (KES 15,000)</span></td><td><span class="pill pill-scheduled">Scheduled (R7)</span></td></tr>
-              <tr class="row-pending"><td>Slot #8 &bull; Turn 8</td><td>Faith Njeri</td><td><span class="pill pill-pending">Pending PIN</span></td><td><span class="pill pill-scheduled">Scheduled (R8)</span></td></tr>
-              <tr><td>Slot #9 &bull; Turn 9</td><td>Brian Kiprono</td><td><span class="pill pill-paid">Paid (KES 15,000)</span></td><td><span class="pill pill-scheduled">Scheduled (R9)</span></td></tr>
-              <tr><td>Slot #10 &bull; Turn 10</td><td>Wanjiku Kamau</td><td><span class="pill pill-paid">Paid (KES 15,000)</span></td><td><span class="pill pill-scheduled">Scheduled (R10)</span></td></tr>
-              <tr><td>Slot #11 &bull; Turn 11</td><td>John Karanja</td><td><span class="pill pill-unpaid">Unpaid (KES 15,000)</span></td><td><span class="pill pill-scheduled">Scheduled (R11)</span></td></tr>
-              <tr><td>Slot #12 &bull; Turn 12</td><td>Beatrice Chebet</td><td><span class="pill pill-paid">Paid (KES 15,000)</span></td><td><span class="pill pill-scheduled">Scheduled (R12)</span></td></tr>
-            </tbody>
+    <% if (activeCycle && activeCycle.rounds && activeCycle.rounds.length > 0) { %>
+
+        <% activeCycle.rounds.forEach(function(round) { %>
+
+            <tr class="<%= round.status === 'current' ? 'row-current' : '' %>">
+
+                <td>
+                    Slot #<%= round.roundNumber %> &bull;
+                    Turn <%= round.roundNumber %>
+                </td>
+
+                <td>
+                    <%= round.member && round.member.user
+                        ? round.member.user.fullname
+                        : 'Member not found' %>
+                </td>
+
+                <td>
+                    <span class="pill">
+                        KES <%= activeCycle.contributionAmount.toLocaleString('en-KE') %>
+                        (Not yet tracked)
+                    </span>
+                </td>
+
+                <td>
+                    <% if (round.status === 'completed') { %>
+
+                        <span class="pill pill-done">Round Completed</span>
+
+                    <% } else if (round.status === 'current') { %>
+
+                        <span class="pill pill-receiving">
+                            Current Turn (R<%= round.roundNumber %>)
+                        </span>
+
+                    <% } else { %>
+
+                        <span class="pill pill-scheduled">
+                            Scheduled (R<%= round.roundNumber %>)
+                        </span>
+
+                    <% } %>
+                </td>
+
+            </tr>
+
+        <% }); %>
+
+    <% } else { %>
+
+        <tr>
+            <td colspan="4">No active cycle rounds available.</td>
+        </tr>
+
+    <% } %>
+</tbody>
           </table>
         </div>
       </section>

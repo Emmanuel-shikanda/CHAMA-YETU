@@ -4,6 +4,7 @@
    Same colour variables as members.css. */
 
 
+   
 /* Excluded Days */
 .cycles-page #excluded-days {
     display: flex;
@@ -354,6 +355,17 @@
 /* ticked = taking part: the button says Remove */
 .cycles-page .cy-m-input:checked + .cy-m-row .cy-m-act{color:#b42318;border-color:#f3b4b4;background:#fff}
 .cycles-page .cy-m-input:checked + .cy-m-row .cy-m-act::after{content:"Remove"}
+/* Chairman is a compulsory participant */
+.cycles-page .cy-m-input:disabled:checked + .cy-m-row .cy-m-act::after{
+    content:"Required";
+}
+
+.cycles-page .cy-m-input:disabled:checked + .cy-m-row .cy-m-act{
+    color:var(--g-d);
+    border-color:#a9e2bf;
+    background:#ecfdf3;
+    cursor:default;
+}
 .cycles-page .cy-m-input:checked + .cy-m-row:hover .cy-m-act{background:#fef2f2}
 /* not ticked = left out: row fades and the button says Add back */
 .cycles-page .cy-m-input:not(:checked) + .cy-m-row{opacity:.6}
@@ -434,3 +446,132 @@
 /* 3 steps x 16px = from the first dot to the fourth dot */
 @keyframes cy-dot-slide{from{transform:translateX(0)}to{transform:translateX(48px)}}
 
+/* ==========================================================
+   CYCLE MENU FIX: the menu opens to the LEFT of the ⋮ button, inside the row,
+   so the table card can never cut it off (even with only one cycle).
+   Paste at the VERY BOTTOM of managerCycle.css, after the cycles-menu.css block.
+   ========================================================== */
+.cycles-page .cy-dropdown{
+  top:50%; bottom:auto; right:calc(100% + 8px);
+  transform:translateY(-50%);
+  flex-direction:row; align-items:center; gap:2px;
+  min-width:0; padding:4px; white-space:nowrap;
+  animation:cy-pop-left .15s ease-out both;
+}
+.cycles-page .cy-actions:focus-within .cy-dropdown,
+.cycles-page .cy-actions.open .cy-dropdown{display:flex}
+@keyframes cy-pop-left{from{opacity:0;transform:translate(6px,-50%)}to{opacity:1;transform:translateY(-50%)}}
+
+.cycles-page .cy-dropdown form{display:flex;margin:0}
+.cycles-page .cy-dropdown button{width:auto;padding:8px 12px}
+
+/* Delete sits beside Start Cycle with a thin divider */
+.cycles-page .cy-dropdown form + .cy-delete-btn{
+  margin:0; padding:8px 12px; border-top:0; border-radius:8px;
+  box-shadow:-1px 0 0 var(--line);
+}
+.cycles-page .cy-dropdown .cy-delete-btn:only-child{box-shadow:none}
+
+@media(prefers-reduced-motion:reduce){
+  .cycles-page .cy-dropdown{animation:none}
+}/* ==========================================================
+   CYCLE ACTIONS MENU: the ⋮ button, its dropdown, Start Cycle and Delete Cycle
+   Paste at the VERY BOTTOM of managerCycle.css (it must come after your other rules).
+   ========================================================== */
+
+/* status pill and the ⋮ button sit side by side */
+.cycles-page .cy-table .c-status{display:block}
+.cycles-page .cy-table .cy-status-box{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:8px}
+
+/* the dropdown must not be cut off by the rounded table card */
+.cycles-page .cy-card{overflow:visible}
+.cycles-page .cy-table thead th:first-child{border-top-left-radius:18px}
+.cycles-page .cy-table thead th:last-child{border-top-right-radius:18px}
+.cycles-page .cy-table tbody tr:has(.cy-actions:focus-within),
+.cycles-page .cy-table tbody tr:has(.cy-actions.open){position:relative;z-index:30}
+
+/* ----- the ⋮ button ----- */
+.cycles-page .cy-actions{position:relative;flex:none}
+.cycles-page .cy-menu-btn{
+  width:32px;height:32px;display:grid;place-items:center;padding:0;
+  font:700 20px/1 inherit;font-family:inherit;color:var(--mut);
+  background:transparent;border:1.5px solid transparent;border-radius:10px;cursor:pointer;
+  transition:background .2s ease,color .2s ease,border-color .2s ease;
+}
+.cycles-page .cy-menu-btn:hover,
+.cycles-page .cy-actions:focus-within .cy-menu-btn,
+.cycles-page .cy-actions.open .cy-menu-btn{background:var(--lav);color:var(--ink)}
+.cycles-page .cy-menu-btn:focus-visible{outline:2px solid var(--g-d);outline-offset:2px}
+
+/* ----- the dropdown ----- */
+.cycles-page .cy-dropdown{
+  display:none;position:absolute;right:0;top:calc(100% + 6px);z-index:40;
+  min-width:172px;padding:6px;background:#fff;border:1px solid var(--line);border-radius:12px;
+  box-shadow:0 14px 30px rgba(15,23,42,.16);animation:cy-pop .15s ease-out both;
+}
+.cycles-page .cy-actions:focus-within .cy-dropdown,
+.cycles-page .cy-actions.open .cy-dropdown{display:block}
+@keyframes cy-pop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+.cycles-page .cy-dropdown form{margin:0}
+.cycles-page .cy-dropdown button{
+  display:flex;align-items:center;gap:10px;width:100%;margin:0;padding:10px 12px;
+  font:600 12.5px inherit;font-family:inherit;text-align:left;color:var(--ink);
+  background:transparent;border:0;border-radius:8px;cursor:pointer;
+  transition:background .2s ease,color .2s ease;
+}
+.cycles-page .cy-dropdown button::before{content:"";flex:none;width:15px;height:15px;background-repeat:no-repeat;background-position:center;background-size:contain}
+
+/* Start Cycle: green */
+.cycles-page .cy-dropdown form button{color:var(--g-d)}
+.cycles-page .cy-dropdown form button:hover{background:var(--g-l)}
+.cycles-page .cy-dropdown form button::before{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2315803d'%3E%3Cpath d='M7 4l13 8-13 8z'/%3E%3C/svg%3E");
+}
+
+/* Delete Cycle: red, with a line above it to keep it apart */
+.cycles-page .cy-delete-btn{color:#b42318!important}
+.cycles-page .cy-delete-btn:hover{background:#fef2f2!important}
+.cycles-page .cy-delete-btn::before{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b42318' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h18M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6m5-3h4a2 2 0 012 2v1H8V5a2 2 0 012-2z'/%3E%3C/svg%3E");
+}
+.cycles-page .cy-dropdown form + .cy-delete-btn{margin-top:4px;border-top:1px solid var(--line);border-radius:0 0 8px 8px;padding-top:12px}
+.cycles-page .cy-dropdown button:focus-visible{outline:2px solid var(--g-d);outline-offset:-2px}
+
+/* ----- tablet and phone cards: status + ⋮ in the top-right corner of the card ----- */
+@media(max-width:1100px){
+  .cycles-page .cy-table .c-status{display:block;grid-column:2;grid-row:1;justify-self:end}
+  .cycles-page .cy-table .cy-status-box{display:flex;flex-direction:row;align-items:center;gap:6px}
+  .cycles-page .cy-table .cy-pill{grid-column:auto;grid-row:auto}
+}
+@media(prefers-reduced-motion:reduce){
+  .cycles-page .cy-dropdown{animation:none}
+}/* ==========================================================
+   CYCLE MENU FIX: the menu opens to the LEFT of the ⋮ button, inside the row,
+   so the table card can never cut it off (even with only one cycle).
+   Paste at the VERY BOTTOM of managerCycle.css, after the cycles-menu.css block.
+   ========================================================== */
+.cycles-page .cy-dropdown{
+  top:50%; bottom:auto; right:calc(100% + 8px);
+  transform:translateY(-50%);
+  flex-direction:row; align-items:center; gap:2px;
+  min-width:0; padding:4px; white-space:nowrap;
+  animation:cy-pop-left .15s ease-out both;
+}
+.cycles-page .cy-actions:focus-within .cy-dropdown,
+.cycles-page .cy-actions.open .cy-dropdown{display:flex}
+@keyframes cy-pop-left{from{opacity:0;transform:translate(6px,-50%)}to{opacity:1;transform:translateY(-50%)}}
+
+.cycles-page .cy-dropdown form{display:flex;margin:0}
+.cycles-page .cy-dropdown button{width:auto;padding:8px 12px}
+
+/* Delete sits beside Start Cycle with a thin divider */
+.cycles-page .cy-dropdown form + .cy-delete-btn{
+  margin:0; padding:8px 12px; border-top:0; border-radius:8px;
+  box-shadow:-1px 0 0 var(--line);
+}
+.cycles-page .cy-dropdown .cy-delete-btn:only-child{box-shadow:none}
+
+@media(prefers-reduced-motion:reduce){
+  .cycles-page .cy-dropdown{animation:none}
+}

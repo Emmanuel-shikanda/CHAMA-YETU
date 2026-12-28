@@ -193,16 +193,43 @@ const chamaName = (typeof chama !== 'undefined' && chama && chama.chamaName)
                                     <td class="c-freq"  data-label="Frequency"><%= c.frequency %></td>
                                     <td class="c-start" data-label="Start Date"><%= c.start %></td>
                                     <td class="c-end"   data-label="End Date"><%= c.end || '-' %></td>
-                                    <td class="c-status">
-                                        <div class="cy-status-box">
-                                            <span class="cy-pill cy-pill-<%= c.status %>"><%= statusLabel[c.status] || c.status %></span>
-                                            <% if (c.status === 'ready') { %>
-                                                <form action="/cycles/<%= c.number %>/start" method="POST" class="cy-start-form">
-                                                    <button type="submit" class="cy-start">Start Cycle</button>
-                                                </form>
-                                            <% } %>
-                                        </div>
-                                    </td>
+<td class="c-status">
+    <div class="cy-status-box">
+
+        <span class="cy-pill cy-pill-<%= c.status %>">
+            <%= statusLabel[c.status] || c.status %>
+        </span>
+
+        <% if (c.status !== 'active') { %>
+        <div class="cy-actions">
+
+            <button type="button" class="cy-menu-btn" aria-label="Cycle actions">
+                &#8942;
+            </button>
+
+            <div class="cy-dropdown">
+
+                <% if (c.status === 'ready') { %>
+                    <form action="/manager/<%= chama._id %>/cycles/<%= c.number %>/start-cycle" method="POST">
+                        <button type="submit">Start Cycle</button>
+                    </form>
+                <% } %>
+                    
+
+            <button
+    type="button"
+    class="cy-delete-btn"
+    data-url="/manager/<%= chama._id %>/cycles/<%= c.number %>/delete-cycle"
+    data-method="POST">
+    Delete Cycle
+</button>
+            </div>
+
+        </div>
+        <% } %>
+
+    </div>
+</td>
 
                                 </tr>
 
@@ -276,6 +303,7 @@ const chamaName = (typeof chama !== 'undefined' && chama && chama.chamaName)
                               <div class="cy-field cy-span2" id="excluded-days" style="display:none;">
                                 
                       <div class="cy-excluded-options">
+    <p>days to exclude</p>
 
     <label>
         <input type="checkbox" name="excludedDays" value="Monday">
@@ -326,7 +354,12 @@ const chamaName = (typeof chama !== 'undefined' && chama && chama.chamaName)
 
                                 <div class="cy-m-list">
                                     <% roster.forEach(function(m) { %>
-                                        <input type="checkbox" class="cy-m-input" id="cym-<%= m.id %>" name="members" value="<%= m.id %>" checked>
+                                   <% if (m.isChairman) { %>
+    <input type="hidden" name="members" value="<%= m.id %>">
+    <input type="checkbox" class="cy-m-input" id="cym-<%= m.id %>" checked disabled>
+<% } else { %>
+    <input type="checkbox" class="cy-m-input" id="cym-<%= m.id %>" name="members" value="<%= m.id %>" checked>
+<% } %>
                                         <label for="cym-<%= m.id %>" class="cy-m-row">
                                             <span class="cy-m-av"><% if (m.photo) { %><img src="<%= m.photo %>" alt="<%= m.name %>"><% } else { %><%= initials(m.name) %><% } %></span>
                                             <span class="cy-m-info">
@@ -458,6 +491,39 @@ frequncySelect.addEventListener('change',twikExludedDays)
 
 twikExludedDays()
 
+document.querySelectorAll('.cy-delete-btn').forEach(function(button){
+
+    button.addEventListener('click', async function(){
+
+        let url = button.dataset.url;
+        let method = button.dataset.method;
+
+        try{
+
+            let response = await fetch(url, {
+                method: method
+            });
+
+            if(response.redirected){
+                window.location.href = response.url;
+            }
+
+        }catch(err){
+
+            console.log('Delete cycle error:', err);
+
+        }
+
+    });
+
+});
+
+
+
+
+
+
+
 
 
 
@@ -503,6 +569,62 @@ if (successMessage === 'created') {
 if (successMessage === 'you have an unfinished cycle already exists') {
     showMessage('you an existing cycle', 'success');
 }
+
+if (successMessage === 'cycle-started') {
+    showMessage('Cycle started successfully.', 'success');
+}
+if (errorMessage === 'cycle-not-found') {
+    showMessage('Cycle not found.', 'error');
+}
+
+if (errorMessage === 'cycle-not-ready') {
+    showMessage('This cycle is not ready to start.', 'error');
+}
+
+if (errorMessage === 'unfinished-cycle') {
+    showMessage('You already have an unfinished cycle.', 'error');
+}
+
+if (errorMessage === 'minimum-members') {
+    showMessage('Please select at least 3 members.', 'error');
+}
+
+if (errorMessage === 'invalid-name') {
+    showMessage('Please enter a valid cycle name.', 'error');
+}
+
+if (errorMessage === 'invalid-amount') {
+    showMessage('Contribution amount must be greater than zero.', 'error');
+}
+
+if (errorMessage === 'invalid-frequency') {
+    showMessage('Please select a valid contribution frequency.', 'error');
+}
+
+if (errorMessage === 'invalid-date') {
+    showMessage('Please select a valid start date.', 'error');
+}
+
+if (errorMessage === 'invalid-members') {
+    showMessage('Some selected members are invalid.', 'error');
+}
+
+if (errorMessage === 'invalid-slots') {
+    showMessage('Please enter valid slots for each selected member.', 'error');
+}
+
+if (errorMessage === 'cycle-not-found') {
+    showMessage('Cycle not found.', 'error');
+}
+
+if (errorMessage === 'cycle-cannot-be-deleted') {
+    showMessage('This cycle cannot be deleted because it is already active or completed.', 'error');
+}
+
+if (successMessage === 'cycle-deleted') {
+    showMessage('Cycle deleted successfully.', 'success');
+}
+
 </script>
 
 </body>

@@ -19,12 +19,15 @@ type:String,
 enum:['pending','active','suspended','exited','blocked'],
 default:'active'
 },
-
+suspensionReason:{
+    type:String,
+    enum:['not-selected','other',null],
+    default:null
+},
 memberNumber:{
 type:Number,
 required:true
 },
-
 requestedSlots:{
     type:Number,
     required:true,

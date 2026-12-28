@@ -2,6 +2,8 @@ let chamaModel = require('../model/chamaModel');
 
 let members= require('../model/chamaMemberModel');
 
+let cycleModel = require('../model/cycleModel')
+
 
 
 
@@ -17,6 +19,37 @@ let pendingMembers = await members.countDocuments({
   chama:req.params.id,
   status:'pending'
 })
+
+let registeredMembers = await members.countDocuments({
+  chama:chamaId
+})
+
+let activeCycle = await  cycleModel.findOne({
+  chama:chamaId,
+  status:'active'
+})
+.populate({
+  path:'rounds.member',
+  populate:{
+    path:'user',
+    select:'fullname'
+  }
+})
+
+let nextRound = null;
+
+if(activeCycle){
+  nextRound = activeCycle.rounds.find(function(round){
+    return round.status === 'upcoming' && round.member;
+  });
+
+  if(!nextRound){
+    nextRound = activeCycle.rounds.find(function(round){
+      return round.status === 'current' && round.member;
+    })
+  }
+
+}
 
 
  let totalMembers = await members.countDocuments({
@@ -37,7 +70,10 @@ return res.render('manager',{
 user:res.locals.user,
 chama:selectedChama,
 totalMembers:totalMembers,
-pendingMembers:pendingMembers
+pendingMembers:pendingMembers,
+activeCycle:activeCycle,
+registeredMembers:registeredMembers,
+nextRound:nextRound
 })
 
 }
@@ -70,6 +106,9 @@ return res.status(500).render('dashboard',{
 
 
 }
+
+
+
 
 module.exports.portal_get=async function(req,res){
 

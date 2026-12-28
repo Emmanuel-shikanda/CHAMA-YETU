@@ -5,6 +5,10 @@
    ========================================================== */
 
    /* Notification read statistics */
+   .nt-message {
+    white-space: pre-line;
+    line-height: 1.7;
+}
 .notifications-page .nt-read-stats {
     display: flex;
     flex-wrap: wrap;
