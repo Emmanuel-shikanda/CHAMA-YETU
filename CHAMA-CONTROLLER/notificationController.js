@@ -260,6 +260,11 @@ if(!selectedNotification){
     return res.status(404).send('notification-not-found')
 }
 
+if(selectedNotification.category === 'system'){
+    return res.redirect('/manager/' + chamaId + '/notification?error=system-cannot-be-deleted');
+}
+
+
 await notificationModel.deleteMany({
     batchId:selectedNotification.batchId,
     chama:chamaId

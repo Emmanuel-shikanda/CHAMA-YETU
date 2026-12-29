@@ -252,7 +252,7 @@ if(selectedSlots < 1){
    return res.redirect('/manager/' + chamaId + '/cycles?error=invalid-slots'); 
 }
 
-if(selectedSlots > member.requestedSlots){
+if(selectedSlots > chama.maxSlotsPerMember){
    return res.redirect('/manager/' + chamaId + '/cycles?error=invalid-slots'); 
 }
 
@@ -342,7 +342,6 @@ message:
 };
 
 
-
 });
 
 await notificationModel.insertMany(notifications)
@@ -364,8 +363,7 @@ message:
     'Frequency: ' + frequency + '\n' +
     'start date :' + selectedDate.toISOString('en-KE').slice(0,10) + '\n' +
     'total rounds : ' + totalRounds,
-
-
+    
     category:'membership'
 
 };
@@ -643,14 +641,59 @@ try{
 let cycle = await cyclemodel.findOne({
     chama:chamaId,
     cycleNumber:req.params.number
-});
+}).populate({
+    path:'members.member',
+    select:'user',
+    populate:{
+        path:'user',
+        select:'_id'
+    }
+})
 
 if(!cycle){
   return res.redirect('/manager/' +chamaId+ '/cycles?error=cycle-not-found');  
 }
 
-if(cycle.status === 'active'){
+if(cycle.status === 'active' || cycle.status === 'completed'){
     return res.redirect('/manager/' +chamaId+ '/cycles?error=cycle-cannot-be-deleted');
+}
+
+let batchId = new mongoose.Types.ObjectId();
+
+let notifications = cycle.members
+.filter(function(item){
+    return item.member && item.member.user;
+}).map(function(item){
+    return{
+        chama:chamaId,
+        batchId:batchId,
+        recipient:item.member.user._id,
+        audience:'member',
+        title:'Cycle Deleted',
+        message:'The cycle "' + cycle.name + '" has been deleted by the chairman.',
+        category:'system'
+    };
+});
+
+let chama = await chamaModel.findById(chamaId).select('chairman');
+
+if(chama && chama.chairman){
+    notifications.push({
+        chama:chamaId,
+        batchId:batchId,
+        recipient:chama.chairman,
+        audience:'chairman',
+        title:'Cycle Deleted',
+        message:'The cycle "' + cycle.name + '" has been deleted.',
+        category:'system'
+    })
+}
+
+
+
+
+if(notifications.length>0){
+    await notificationModel.insertMany(notifications);
 }
 
 await cyclemodel.findByIdAndDelete(cycle._id);
@@ -667,14 +710,6 @@ console.log(err)
  return res.status(500).send('unable to delete cycle');
 
 }
-
-
-
-
-
-
-
-
 
 
 }

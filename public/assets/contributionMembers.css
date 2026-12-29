@@ -2,6 +2,19 @@
    Adds only what the member page needs. */
 
 /* round progress bar */
+
+/* No contribution available */
+.cx-empty {
+    text-align: center;
+    padding: 30px 20px;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.cx-empty p {
+    margin: 0;
+}
 .contrib-page .cx-bar-wrap{ padding:4px 8px 16px; }
 .contrib-page .cx-bar{ height:10px; background:#e3f9ec; border-radius:99px; overflow:hidden; }
 .contrib-page .cx-bar span{ display:block; height:100%; background:linear-gradient(90deg,#16A34A,#15803d); border-radius:99px; }

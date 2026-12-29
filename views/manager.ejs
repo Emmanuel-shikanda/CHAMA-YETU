@@ -237,10 +237,14 @@
 
     <% } else { %>
 
-        <tr>
-            <td colspan="4">No active cycle rounds available.</td>
-        </tr>
-
+        <tr class="no-cycle-row">
+    <td colspan="4">
+        <div class="no-cycle-message">
+            <strong>No Active Cycle</strong>
+            <p>There are currently no active cycle rounds available.</p>
+        </div>
+    </td>
+</tr>
     <% } %>
 </tbody>
           </table>

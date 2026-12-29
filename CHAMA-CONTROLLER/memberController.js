@@ -474,7 +474,6 @@ catch(err){
 }
 
 
-
 module.exports.blocked_get = async function(req,res){
 try{
 
@@ -512,9 +511,6 @@ return res.redirect('/dashboard')
 }
 
 }
-
-
-
 
 
 module.exports.fellowMembers = async function(req, res) {

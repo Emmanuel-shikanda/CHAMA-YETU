@@ -1,6 +1,4 @@
 
-
-
 let chamaModel = require('../model/chamaModel');
 
 let chamaMemberModel = require('../model/chamaMemberModel');

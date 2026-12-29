@@ -138,29 +138,36 @@
       </div>
       <div class="st-mini">
        <div class="st-mini-i"><small>Contribution</small><b>KES <%= chama.contributionAmount %></b></div>
-       <div class="st-mini-i"><small>Cycles per year</small><b><%= chama.maxMembers %></b></div>
-       <div class="st-mini-i"><small>Late penalty</small><b>KES 200</b></div>
+
       </div>
-      <form action="/settings/cycles" method="POST">
-       <div class="st-grid">
-        <div class="st-field"><label for="cy-amt">Contribution Amount (KES)</label><input type="number" id="cy-amt" name="amount" value="<%= chama.contributionAmount %>" min="0"></div>
-        <div class="st-field"><label for="cy-freq">Cycle Frequency</label><select id="cy-freq" name="frequency">
-    <option value="daily" <%= chama.frequency === 'daily' ? 'selected' : '' %>>Daily</option>
-    <option value="weekly" <%= chama.frequency === 'weekly' ? 'selected' : '' %>>Weekly</option>
-    <option value="monthly" <%= chama.frequency === 'monthly' ? 'selected' : '' %>>Monthly</option>
-       </select>
-      </div>
-        <div class="st-field"><label for="cy-num">Number of Cycles per Year</label><input type="number" id="cy-num" name="cycles" value="<%= chama.maxMembers %>" min="1"></div>
-        <div class="st-field"><label for="cy-pen">Late Contribution Penalty (KES)</label><input type="number" id="cy-pen" name="penalty" value="200" min="0"></div>
-        <div class="st-field"><label for="cy-grace">Grace Period (days)</label><input type="number" id="cy-grace" name="grace" value="2" min="0"></div>
-        <div class="st-field st-full"><label for="cy-order">Payout Order</label><select id="cy-order" name="payoutOrder">
-    <option value="joining-order" <%= chama.payoutOrder === 'joining-order' ? 'selected' : '' %>>Joining Order</option>
-    <option value="random" <%= chama.payoutOrder === 'random' ? 'selected' : '' %>>Random Draw</option>
-    <option value="fixed" <%= chama.payoutOrder === 'fixed' ? 'selected' : '' %>>Set Manually</option>
-</select></div>
-       </div>
-       <div class="st-actions"><button type="submit" class="st-btn st-btn-green">Save Changes</button></div>
-      </form>
+     <form action="/manager/<%= chama.id %>/settings/editCyle" method="POST">
+
+    <div class="st-grid">
+
+      
+
+      
+
+        <div class="st-field">
+            <label for="cy-slots">Maximum Slots per Member</label>
+            <input
+                type="number"
+                id="cy-slots"
+                name="maxSlotsPerMember"
+                value="<%= chama.maxSlotsPerMember || 1 %>"
+                min="1"
+                max="5"
+                required
+            >
+        </div>
+
+    </div>
+
+    <div class="st-actions">
+        <button type="submit" class="st-btn st-btn-green">Save Changes</button>
+    </div>
+
+</form>
      </section>
 
      <!-- 3. MEMBER MANAGEMENT -->

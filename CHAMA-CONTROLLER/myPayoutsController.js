@@ -124,44 +124,100 @@ chama:req.params.id
 
 })
 
-    res.render('membersPayouts', {
-        chama: res.locals.chama,
-        user: res.locals.user,
+let cycle = await cycleModel.findOne({
+    chama:req.params.id,
+    status:'active'
+}).populate({
+    path:'rounds.member',
+    populate:{
+        path:'user',
+        select:'fullname profilePicture'
+    }
+})
+
+if(!cycle){
+    return res.render('membersPayouts',{
+        chama:res.locals.chama,
+        user:res.locals.user,
         membership:membership,
+        pot:0,
+        round:0,
+        totalRounds:0,
+        nextRecipient:'Not available',
+        payoutDate:'Not sheduled',
+        slots:[]
+    })
+}
 
-        pot: 'KES 9,000',
-        round: 2,
-        totalRounds: 12,
-        nextRecipient: 'John Doe',
-        payoutDate: '25 Dec 2026',
+let currentRound = cycle.rounds.find(function(round){
+    return round.status === 'current';
+});
+let nextRound = cycle.rounds.find(function(round){
+    return round.status === 'upcoming';
+});
 
-        slots: [
-            {
-                slot: 1,
-                name: 'John Doe',
-                status: 'paid',
-                amount: 'KES 9,000',
-                photo: '',
-                isMe: false
-            },
-            {
-                slot: 2,
-                name: 'Your Name',
-                status: 'current',
-                amount: 'KES 9,000',
-                photo: '',
-                isMe: true
-            },
-            {
-                slot: 3,
-                name: 'Jane Doe',
-                status: 'upcoming',
-                amount: 'KES 9,000',
-                photo: '',
-                isMe: false
-            }
-        ]
-    });
+let pot = cycle.contributionAmount * cycle.totalRounds;
+
+let slots = cycle.rounds.map(function(round){
+
+    let member = round.member;
+
+    let user = member ? member.user : null;
+
+    let status = round.status;
+
+    if(status === 'completed'){
+        status = 'paid'
+    }
+
+    return {
+        slot:round.roundNumber,
+        name:user ? user.fullname : 'UnKnown Member',
+        status:status,
+        amount:'KES ' + pot.toLocaleString('en-KE'),
+        photo:user ? user.profilePicture : '',
+        isMe:user && String(user._id) === String(res.locals.user._id)
+    }
+
+
+
+
+
+
+
+
+
+
+
+})
+
+let nextRecipient = nextRound && nextRound.member && nextRound.member.user
+   ? nextRound.member.user.fullname
+   :'Not available'
+
+let payoutDate = nextRound
+   ? new Date(nextRound.scheduledDate).toLocaleDateString('en-GB',{
+   day: '2-digit',
+   month:'short',
+   year:'numeric'
+   })
+   : 'Not sheduled'
+
+  res.render('membersPayouts',{
+    chama:res.locals.chama,
+    user:res.locals.user,
+    membership:membership,
+    pot:'KES ' + pot.toLocaleString('en-KE'),
+    round:currentRound ? currentRound.roundNumber : cycle.currentRound,
+    totalRounds:cycle.totalRounds,
+    nextRecipient:nextRecipient,
+    payoutDate:payoutDate,
+    slots:slots
+  })
+
+
+
+   
 };
 
 

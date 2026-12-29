@@ -63,7 +63,6 @@ return res.redirect('/manager/'+ req.params.id)
 
 
 
-
 module.exports.settings_post=async function(req,res){
 
 try{
@@ -301,8 +300,6 @@ console.log(err);
 
 
 
-
-
 module.exports.regenerate_code = async function(req,res){
 
     try{
@@ -392,7 +389,39 @@ return res.status(500).json({
 
 
 
+module.exports.editCycle_Post = async function(req,res){
 
+try{
+let chamaId = req.params.id;
+
+let maxSlotsPerMember = Number(req.body.maxSlotsPerMember);
+
+if(!Number.isInteger(maxSlotsPerMember) || maxSlotsPerMember < 1 || maxSlotsPerMember > 5){
+            return res.redirect('/manager/' + chamaId + '/settings?error=invalid-slots');
+}
+
+await chamaModel.findByIdAndUpdate(chamaId, {
+    maxSlotsPerMember: maxSlotsPerMember
+})
+
+
+
+return res.redirect('/manager/' + chamaId + '/settings?success=changes-saved');
+
+
+}
+catch(err){
+
+    console.log(err);
+
+
+    return res.redirect('/manager/' + req.params.id + '/settings?error=save-failed');
+
+
+
+}
+
+}
 
 
 

@@ -18,7 +18,9 @@
   const slotList = (typeof slots !== 'undefined' && slots) ? slots : [];
   const label = { paid:'Paid', current:'Current', upcoming:'Upcoming' };
   const initials = n => String(n || '?').trim().split(/\s+/).map(w => w[0]).join('').slice(0,2).toUpperCase();
-  const mine = slotList.find(s => s.isMe);
+  const mySlots = slotList.filter(function(s){
+    return s.isMe;
+  });
   const roundNo = (typeof round !== 'undefined') ? round : '-';
   const roundsTotal = (typeof totalRounds !== 'undefined') ? totalRounds : slotList.length;
 %>
@@ -69,25 +71,43 @@
     <span class="po-nav-dot"></span>
    </div>
 
-   <% if (mine) { %>
-   <!-- Your payout -->
-   <section class="po-me">
-    <span class="po-me-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 016-6h4a6 6 0 016 6v1"/></svg></span>
+   <% if (mySlots.length > 0) { %>
+
+<section class="po-me">
+
+    <span class="po-me-ic">
+         <% if (mySlots[0].photo) { %>
+        <img src="<%= mySlots[0].photo %>" alt="Your profile picture"  >
+    <% } else { %>
+        <%= initials(mySlots[0].name) %>
+    <% } %>
+    </span>
+
     <div class="po-me-text">
-     <h2>Your Payout</h2>
-     <p>
-      <% if (mine.status === 'current') { %>It is your turn to receive the pot this round.
-      <% } else if (mine.status === 'paid') { %>You have already received your payout.
-      <% } else { %>Your turn is coming. You will receive the pot in your slot.<% } %>
-     </p>
+        <h2>Your Payouts</h2>
+        <p>You have <%= mySlots.length %> payout slot(s) in this cycle.</p>
     </div>
+
     <div class="po-me-facts">
-     <div><small>Your Slot</small><b>Slot <%= mine.slot %></b></div>
-     <div><small>Expected Payout</small><b><%= mine.amount %></b></div>
-     <div><small>Status</small><span class="po-pill po-pill-<%= mine.status %> po-pill-t"><%= label[mine.status] %></span></div>
+
+        <% mySlots.forEach(function(s){ %>
+
+            <div>
+                <small>Slot <%= s.slot %></small>
+                <b><%= s.amount %></b>
+
+                <span class="po-pill po-pill-<%= s.status %> po-pill-t">
+                    <%= label[s.status] %>
+                </span>
+            </div>
+
+        <% }) %>
+
     </div>
-   </section>
-   <% } %>
+
+</section>
+
+<% } %>
 
    <% if (slotList.length === 0) { %>
 

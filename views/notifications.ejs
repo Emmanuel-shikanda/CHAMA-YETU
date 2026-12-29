@@ -170,7 +170,7 @@
     </form>
 <% } %>
 
-       <% if (canSend) { %>
+       <% if (canSend && n.type !== 'system') { %>
        <form action="/manager/<%= chama._id %>/notification/delete/<%= n.notificationId%>" method="POST"
         onsubmit="return confirm('when you delete this notification it will also be deleted in all members notification page')"
         >

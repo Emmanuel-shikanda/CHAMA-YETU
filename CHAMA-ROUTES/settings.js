@@ -27,6 +27,8 @@ settings.post('/manager/:id/settings/delete',checkUser,routerProtection,chairman
 
 settings.post('/manager/:id/settings/regeneratenewcode',checkUser,routerProtection,chairmanOnly,settingsController.regenerate_code);
 
+settings.post('/manager/:id/settings/editCyle',checkUser,routerProtection,chairmanOnly,settingsController.editCycle_Post);
+
 
 
 
