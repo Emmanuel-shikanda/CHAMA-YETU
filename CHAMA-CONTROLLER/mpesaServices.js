@@ -19,20 +19,24 @@ const baseUrl = process.env.MPESA_ENV === 'production'
         baseUrl + '/oauth/v1/generate?grant_type=client_credentials',
         {
             headers:{
-                Authorization:'Basic' + credentials
+            Authorization: 'Basic ' + credentials
             }
         }
     );
 
     cachedToken = response.data.access_token;
 
-    let expiresIn = Number(response.data.expires_In)|| 3599;
+    let expiresIn = Number(response.data.expires_in) || 3599;
 
     tokenExpiry = Date.now() + (expiresIn - 60) * 1000;
 
     return cachedToken
 
   }
+
+
+
+
 
   function genratePassword(){
 
@@ -71,7 +75,7 @@ const baseUrl = process.env.MPESA_ENV === 'production'
 
     return {
         password:password,
-        timeStamp:timestamp
+        timestamp:timestamp
     }
 
 
@@ -83,20 +87,19 @@ async function  initiateSTKPush(phoneNumber,amount){
 
     let credentials = genratePassword();
 
-     let payload = {
-        BusinessShotCode:process.env.MPESA_SHORTCODE,
-        password:credentials.password,
-        Timestamp:credentials.timestamp,
-
-TransactionType:'CustomerPayBillOnline',
-Amount:amount,
-partyA:phoneNumber,
-partyB:process.env.MPESA_SHORTCODE,
-phoneNumber:phoneNumber,
-callBackURL:process.env.MPESA_CALLBACKA_URL,
-AccountReference:'CHAMAYETU',
-TransactionDesc:'contibution'
- };
+let payload = {
+    BusinessShortCode: process.env.MPESA_SHORTCODE,
+    Password: credentials.password,
+    Timestamp: credentials.timestamp,
+    TransactionType: 'CustomerPayBillOnline',
+    Amount: amount,
+    PartyA: phoneNumber,
+    PartyB: process.env.MPESA_SHORTCODE,
+    PhoneNumber: phoneNumber,
+    CallBackURL: process.env.MPESA_CALLBACK_URL,
+    AccountReference: 'CHAMAYETU',
+    TransactionDesc: 'Contribution'
+};
 
  let response = await axios.post(
     baseUrl + '/mpesa/stkpush/v1/processrequest',payload,
@@ -114,13 +117,14 @@ return response.data;
 }
 
 
+
+
   module.exports={
     getAccessToken,
     genratePassword,
     initiateSTKPush,
     baseUrl
   }
-
 
 
 

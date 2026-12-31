@@ -10,10 +10,14 @@ let activeMembers = require('../middleware/activeMember')
 let {routerProtection,checkUser} = require('../middleware/routerprotection');
 
 
-let chairmanOnly = require('../middleware/chairmanOnly')
+let chairmanOnly = require('../middleware/chairmanOnly');
+
+let currentChama = require('../middleware/currentChama');
 
 
 contributions.get('/manager/:id/contributions',routerProtection,checkUser,chairmanOnly,contributionsController.contributions_get);
+
+
 
 
 
@@ -25,6 +29,12 @@ contributions.get('/dashMember/:id/memberPortal/:membershipId/contributions',rou
 
 
 contributions.post('/payments/callback',contributionsController.payment_callback);
+
+contributions.post('/payments/status/result',contributionsController.transaction_status_result);
+
+contributions.post('/payments/status/timeout',contributionsController.transaction_status_timeout);
+
+contributions.post('/payments/reversal',contributionsController.reversal_callback);
 
 
 

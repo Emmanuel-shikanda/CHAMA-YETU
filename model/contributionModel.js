@@ -5,18 +5,18 @@ let contributionSchema = new mongoose.Schema({
     chama:{
         type:mongoose.Schema.Types.ObjectId,
         ref:'chamaModel',
-        requird:true
+        required:true
     },
 
     cycle:{
           type:mongoose.Schema.Types.ObjectId,
-        ref:'cyclesModel',
-        requird:true
+        ref:'cyclemodel',
+        required:true
     },
     member:{
          type:mongoose.Schema.Types.ObjectId,
         ref:'members',
-        requird:true
+        required:true
     },
     roundNumber:{
         type:Number,
@@ -48,7 +48,7 @@ let contributionSchema = new mongoose.Schema({
 {timestamps:true}
 )
 
-let contributionModel = mongoose.model('contribution',contributionSchema);
+let contributionModel = mongoose.model('contributions',contributionSchema);
 
 module.exports = contributionModel ;
 

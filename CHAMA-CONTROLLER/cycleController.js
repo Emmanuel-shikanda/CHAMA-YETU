@@ -10,6 +10,8 @@ let mongoose = require('mongoose');
 
 let updateCycleRounds = require('../cycleScheduler');
 
+let contributionModel = require('../model/contributionModel');
+
 
 module.exports.cycles_get = async function(req,res){
 
@@ -505,6 +507,33 @@ for(let slot = 1; slot<=cycleMember.slots; slot++){
 
 cycle.rounds = rounds;
 
+let contributions = [];
+
+for(let round of rounds){
+
+for(let cycleMember of cycle.members){
+
+contributions.push({
+chama:chamaId,
+cycle:cycle._id,
+roundNumber:round.roundNumber,
+member:cycleMember.member,
+
+amountDue:cycle.contributionAmount,
+amount:0,
+balance:cycle.contributionAmount,
+status:'pending'
+
+})
+
+
+}
+
+}
+
+
+
+
 if(rounds.length > 0){
     cycle.endDate = rounds[rounds.length - 1].scheduledDate;
 }
@@ -514,6 +543,8 @@ cycle.status = 'active';
 cycle.currentRound = 0;
 
 await cycle.save();
+
+await contributionModel.insertMany(contributions);
 
 await updateCycleRounds();
 

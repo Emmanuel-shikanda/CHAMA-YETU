@@ -44,6 +44,8 @@ module.exports.contributions_get=async function(req,res){
 
 }
 
+
+
 module.exports.contributions_post=async function(req,res){
 
 try{
@@ -76,17 +78,17 @@ try{
     }
 
 
-    let phoneNumber = String(req.body.phone || '').replace(/\s+/g, '');
+  let phoneNumber = String(req.body.phone || '').replace(/\s+/g, '');
 
-    if(/^0[17][0-9]{8}/.test(phoneNumber)){
-        phoneNumber = '254'+ phoneNumber.slice(1);
-    }
-    else if(/^\+254[17][0-9]{8}$/.test(phoneNumber)){
-         phoneNumber = phoneNumber.slice(1);
-    }
-    else if(!/^\+254[17][0-9]{8}$/.test(phoneNumber)){
-             return res.redirect('/dashMember/' + req.body.chamaId +'/memberPortal/'+ req.body.membershipId +'/contributions?error=invalid-phone')
-    }
+if(/^0[17][0-9]{8}$/.test(phoneNumber)){
+    phoneNumber = '254' + phoneNumber.slice(1);
+}
+else if(/^\+254[17][0-9]{8}$/.test(phoneNumber)){
+    phoneNumber = phoneNumber.slice(1);
+}
+else if(!/^254[17][0-9]{8}$/.test(phoneNumber)){
+    return res.redirect('/dashMember/' + req.body.chamaId + '/memberPortal/' + req.body.membershipId + '/contributions?error=invalid-phone');
+}
 
     let activeCycle = await cyclemodel.findOne({
         _id:contribution.cycle,
@@ -119,6 +121,7 @@ try{
             amount
         );
     }catch(err){
+        console.log('STK PUSH ERROR:', err.response ? err.response.data : err.message);
 
 payment.status = 'failed';
 
@@ -144,7 +147,7 @@ payment.resultDescription = err.response && err.response.data
     }
 
 
-payment.checkoutRequestID = stkResponse.checkoutRequestID;
+payment.checkoutRequestID = stkResponse.CheckoutRequestID;
 
 await payment.save();
 
@@ -155,15 +158,16 @@ await payment.save();
 }
 catch(err){
 
-console.log('contribution payment error :',err);
+ console.log('MPESA PAYMENT ERROR:', err.response ? err.response.data : err.message);
+    return res.redirect('/dashboard?error=payment-request-failed');
 
-res.redirect('/contributionsMember');
+
+}
 
 
 }
 
 
-}
 
 module.exports.membercontributions_get = async function(req,res){
 
@@ -262,7 +266,10 @@ currentContribution:currentContribution,
 roundTotalPaid:roundTotalPaid,
 roundTotalDue:roundTotalDue,
 roundBalance:roundBalance,
-roundProgress:roundProgress
+roundProgress:roundProgress,
+success:req.query.success || null,
+error:req.query.error || null
+
 })
 
 }
@@ -304,10 +311,10 @@ if(!req.body || !req.body.Body || ! req.body.Body.stkCallback){
 
         let resultDescription = callbackData.ResultDesc;
 
-        let metadata = callbackData.callbackMetadata && callbackData.callbackMetadata.Item;
+        let metadata = callbackData.CallbackMetadata && callbackData.CallbackMetadata.Item;
 
         let receiptItem = metadata && metadata.find(function(item){
-            return item.Name === 'MpesaRecipientNumber';
+            return item.Name === 'MpesaReceiptNumber';
         })
 
         let amountItem = metadata && metadata.find(function(item){
@@ -377,6 +384,8 @@ if(!req.body || !req.body.Body || ! req.body.Body.stkCallback){
 
         let receiptNumber = receiptItem.Value;
 
+        console.log('ORIGINAL STK RECEIPT:', receiptNumber);
+
         let paidAmount = Number(amountItem.Value);
 
         let paidPhone = String(phoneItem.Value);
@@ -418,6 +427,8 @@ if(payment.amount > contribution.balance){
     payment.status = 'failed';
     payment.resultDescription = 'payment exceeds outstanding balance';
 
+    await payment.save();
+
       return res.status(200).json({
                 ResultCode:0,
                 ResultDesc:'payment exceeds contibution balance'
@@ -436,7 +447,7 @@ let claimedPayment = await paymentModel.findOneAndUpdate(
         }
     },
     {
-        new:true
+        returnDocument:'after'
     }
 );
 
@@ -446,6 +457,62 @@ if(!claimedPayment){
                 ResultDesc:'payment already being processed'
             });
 }
+
+let updatedContribution = await contributionModel.findOneAndUpdate(
+
+{
+    _id:contribution._id,
+    balance:{
+        $gte:payment.amount
+    }
+},
+{
+    $inc:{
+        amountPaid:payment.amount,
+        balance:-payment.amount
+    }
+},
+{
+   returnDocument:'after'
+}
+
+)
+
+if(!updatedContribution){
+    payment.status = 'failed';
+    payment.resultDescription = 'contribution balance could not be updated'
+
+    await payment.save();
+
+     return res.status(200).json({
+                ResultCode:0,
+                ResultDesc:'Contribution updated failed'
+            });
+    
+}
+
+updatedContribution.status=updatedContribution.balance === 0
+?'paid'
+:'partial';
+
+await updatedContribution.save();
+
+payment.status = 'success';
+
+payment.mpesaReceiptNumber = receiptNumber;
+
+payment.resultDescription = resultDescription;
+
+await payment.save();
+
+
+
+  return res.status(200).json({
+                ResultCode:0,
+                ResultDesc:'payment processed susccessfully'
+            });
+
+
 
 
 
@@ -463,6 +530,96 @@ if(!claimedPayment){
 
 }
 
+
+module.exports.reversal_callback = async function(req,res){
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+module.exports.transaction_status_result = async function(req,res){
+
+try{
+
+    let result = req.body.Result;
+
+    if(!result){
+         return res.status(200).json({
+        ResultCode:0,
+        ResultDesc:'invalid status callback'
+    })
+    }
+
+    console.log('RESULTS',result)
+
+  return res.status(200).json({
+        ResultCode:0,
+        ResultDesc:'status result received'
+    })
+
+
+    }
+catch(err){
+
+    console.log('error',err)
+
+      return res.status(200).json({
+        ResultCode:0,
+        ResultDesc:'callback received'
+    })
+
+
+
+
+}
+
+
+}
+
+module.exports.transaction_status_timeout = async function(req,res){
+
+try{
+
+    console.log('transaction status timeout',req.body);
+
+      return res.status(200).json({
+        ResultCode:0,
+        ResultDesc:'timeout notification recevied'
+    })
+
+    }
+catch(err){
+
+    console.log('transaction status timeout error',err);
+
+      return res.status(200).json({
+        ResultCode:0,
+        ResultDesc:'timeout callback recevied'
+    })
+
+
+
+
+
+
+}
+
+}
 
 
 

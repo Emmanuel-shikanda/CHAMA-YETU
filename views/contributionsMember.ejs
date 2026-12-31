@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="/assets/contributionMembers.css">
 <link rel="stylesheet" href="/assets/logout-modal.css">
 <link rel="stylesheet" href="/assets/sidebar.css">
+<link rel="stylesheet" href="/css/message-handler.css">
 </head>
 
 <body>
@@ -22,12 +23,16 @@
 
     <%- include('partials/dashSide', { activePage: 'contributions' }) %>
 
+    
+
     <div class="main">
 
         <%- include('partials/navbar',{
             portal:'member',
             membership:membership
         }) %>
+
+         <%-include('partials/global-message')%>
 
         <main class="members-page contrib-page dashboard">
 
@@ -434,27 +439,28 @@
 
                                     <td>
 
-                                        <% if(payment.status === 'success'){ %>
+    <% if(payment.status === 'success'){ %>
 
-                                            <span class="cx-st cx-st-paid">
-                                                Confirmed
-                                            </span>
+        <span class="cx-st cx-st-paid">
+            Confirmed
+        </span>
 
-                                        <% } else if(payment.status === 'pending'){ %>
 
-                                            <span class="cx-st cx-st-upcoming">
-                                                Pending
-                                            </span>
+    <% } else if(payment.status === 'pending'){ %>
 
-                                        <% } else { %>
+        <span class="cx-st cx-st-upcoming">
+            Pending
+        </span>
 
-                                            <span class="cx-st cx-st-partial">
-                                                Failed
-                                            </span>
+    <% } else { %>
 
-                                        <% } %>
+        <span class="cx-st cx-st-partial">
+            <%= payment.status === 'reversed' ? 'Reversed' : 'Failed' %>
+        </span>
 
-                                    </td>
+    <% } %>
+
+</td>
 
                                 </tr>
 
@@ -611,6 +617,110 @@
 <%- include('partials/logoout-modal') %>
 
 <script src="/assets/logoutModal.js"></script>
+
+<script src="/js/messgae-handler.js"></script>
+
+<script>
+    const successMessage = "<%= success || '' %>";
+    const errorMessage = "<%= error || '' %>";
+
+    // Success messages
+    if (successMessage === 'payment-prompt-sent') {
+        showMessage('M-Pesa payment prompt sent successfully. Check your phone to complete payment.', 'success');
+    }
+
+    if (successMessage === 'payment-success') {
+        showMessage('Your contribution has been received successfully.', 'success');
+    }
+
+    // Error messages
+    if (errorMessage === 'contribution-not-found') {
+        showMessage('Contribution record not found.', 'error');
+    }
+
+    if (errorMessage === 'invalid-amount') {
+        showMessage('Please enter a valid contribution amount.', 'error');
+    }
+
+    if (errorMessage === 'invalid-phone') {
+        showMessage('Please enter a valid M-Pesa phone number.', 'error');
+    }
+
+    if (errorMessage === 'invalid-payment-method') {
+        showMessage('Please select a valid payment method.', 'error');
+    }
+
+    if (errorMessage === 'payment-failed') {
+        showMessage('Payment could not be completed. Please try again.', 'error');
+    }
+
+    if (errorMessage === 'payment-exceeds-balance') {
+        showMessage('The payment amount exceeds your outstanding balance.', 'error');
+    }
+
+    if (errorMessage === 'no-active-cycle') {
+        showMessage('There is no active cycle available.', 'error');
+    }
+
+    if (errorMessage === 'access-denied') {
+        showMessage('You are not authorized to make this contribution.', 'error');
+    }
+
+    if (errorMessage === 'save-failed') {
+        showMessage('Failed to process your contribution. Please try again.', 'error');
+    }
+       // Success messages
+    if (successMessage === 'payment-prompt-sent') {
+        showMessage('M-Pesa payment prompt sent successfully. Check your phone to complete payment.', 'success');
+    }
+
+    // Error messages
+    if (errorMessage === 'invalid-membership') {
+        showMessage('Your membership is invalid or inactive.', 'error');
+    }
+
+    if (errorMessage === 'contibution-not-found') {
+        showMessage('Contribution record not found.', 'error');
+    }
+
+    if (errorMessage === 'invalid-amount') {
+        showMessage('Please enter a valid amount within your outstanding balance.', 'error');
+    }
+
+    if (errorMessage === 'invalid-phone') {
+        showMessage('Please enter a valid M-Pesa phone number.', 'error');
+    }
+
+    if (errorMessage === 'round-not-active') {
+        showMessage('This contribution round is not currently active.', 'error');
+    }
+
+    if (errorMessage === 'invalid-payment-method') {
+        showMessage('Please select a valid payment method.', 'error');
+    }
+
+    if (errorMessage === 'payment-request-falied') {
+        showMessage('Unable to send the M-Pesa payment request. Please try again.', 'error');
+
+    }
+
+    if (successMessage === 'status-check-sent') {
+    showMessage('Transaction status request sent successfully. Waiting for M-Pesa response.', 'success');
+}
+
+if (errorMessage === 'payment-not-found') {
+    showMessage('Payment record not found.', 'error');
+}
+
+if (errorMessage === 'transaction-receipt-not-found') {
+    showMessage('This payment has no M-Pesa receipt number.', 'error');
+}
+
+if (errorMessage === 'status-check-failed') {
+    showMessage('Unable to check transaction status. Please try again.', 'error');
+}
+</script>
+
 
 </body>
 </html>

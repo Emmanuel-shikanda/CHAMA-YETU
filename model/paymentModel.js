@@ -13,25 +13,37 @@ let paymentSchema = new mongoose.Schema({
     },
     amount:{
         type:Number,
-        requred:true,
+        required:true,
         min:1
     },
     phoneNumber:{
 type:String,
-requird:true
+required:true
     },
     checkoutRequestID:{
         type:String,
         unique:true,
         sparse:true,
     },
-    mpesaRecieptNumber:{
+    originatorConversationID:{
         type:String,
         default:null
     },
+    conversationID:{
+        type:String,
+        default:null
+    },
+    mpesaReceiptNumber:{
+    type:String,
+    default:null
+},
+reversalReceiptNumber:{
+    type:String,
+    default:null
+},
     status:{
         type:String,
-        enum:['pending','processing','success','failed'],
+        enum:['pending','processing','success','failed','reversed'],
         default:'pending'
     },
     resultDescription:{
